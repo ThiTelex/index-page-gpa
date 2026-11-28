@@ -337,3 +337,13 @@ Senha atual permanece no `config.json`.
 - Cartão de login mais compacto e centralizado, preservando a largura e a identidade visual.
 - Mantidos ajustes responsivos para desktop, celular vertical e celular horizontal.
 - Nenhuma regra do gerador de cartazes ou do modo Parcelamento foi modificada.
+
+
+## v73 — seleção de cartazes na etapa Tratamento
+- A pesquisa por PLU/descrição e o filtro por dinâmica passam a definir também quais produtos entram na fila de impressão.
+- Produtos ocultos pelos filtros mantêm suas quantidades originais; ao retirar o filtro, voltam a ficar disponíveis com as quantidades preservadas.
+- Os filtros de texto e dinâmica são combinados quando usados simultaneamente.
+- Incluídos os botões `LIMPAR`, que zera as quantidades de todos os produtos da fila, e `LIMPAR REGULAR`, que zera somente os produtos da dinâmica 10/REGULAR.
+- Os botões de limpeza atuam sobre toda a fila, inclusive produtos ocultos pelo filtro atual.
+- O resumo de cartazes e páginas A4 acompanha a seleção efetiva para impressão.
+- Mantidos os demais modos, cálculos, formatos de entrada, autenticação e recursos da versão v72.

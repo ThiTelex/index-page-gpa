@@ -167,7 +167,10 @@ function clearSelectedFile(){
 }
 $("processBtn").onclick=()=>processFile(false);
 $("processQaBtn").onclick=()=>processFile(true);
-$("search").oninput=renderTable;$("dynFilter").onchange=renderTable;
+$("search").oninput=()=>{renderTable();refreshTreatmentSelection();};
+$("dynFilter").onchange=()=>{renderTable();refreshTreatmentSelection();};
+$("clearAllQty").onclick=()=>clearCartazQuantities(()=>true);
+$("clearRegularQty").onclick=()=>clearCartazQuantities(r=>Number(r.dyn)===10||keyNorm(r.dynName)==="regular");
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;syncModeControls();if(mode==="percentual")refreshSuggestedPercentText();buildCarts();renderPrint();updateStats();});
 $("rebuild").onclick=()=>{buildCarts();showPage("impressao")};
 $("discount").addEventListener("input",()=>{if(mode==="percentual"){refreshSuggestedPercentText();buildCarts();renderPrint();updateStats()}});
@@ -434,7 +437,7 @@ function measureUnit(r){
   if(!/G$/.test(d)) return "kg";
   return "cada";
 }
-function buildCarts(){let out=[];rows.forEach(r=>{r.measureUnit=measureUnit(r);let n=Math.max(0,Math.floor(Number(r.cartazQty)||0));for(let i=0;i<n;i++){
+function buildCarts(){let out=[];getTreatmentFilteredRows().forEach(r=>{r.measureUnit=measureUnit(r);let n=Math.max(0,Math.floor(Number(r.cartazQty)||0));for(let i=0;i<n;i++){
   let specialMsg="";
   if(r.dyn===19||r.dyn===24) specialMsg=String(r.mensagemEtiqueta||"").trim();
   if(r.dyn===23){
@@ -495,11 +498,26 @@ function populateDyn(){
   }
   Object.entries(dynamics).forEach(([k,v])=>s.innerHTML+=`<option value="${k}">${k} · ${v}</option>`);
 }
-function renderTable(){let q=$("search").value.toLowerCase(),d=$("dynFilter").value;let a=rows.filter(r=>(!q||`${r.plu} ${r.desc}`.toLowerCase().includes(q))&&(!d||(source==="PBi"?String(r.dynName)===d:String(r.dyn)===d)));$("dataTable").innerHTML="<thead><tr><th>#</th><th>PLU</th><th>Descrição</th><th>Qtd. Cartaz</th><th>Dinâmica</th><th>De</th><th>Por</th></tr></thead><tbody>"+a.map((r,i)=>{const idx=rows.indexOf(r);const dynDisplay=source==="PBi"?String(r.dynName||""):String(dynamics[r.dyn]||r.dynName||"");return `<tr><td>${idx+1}</td><td>${r.plu}</td><td>${r.desc}</td><td><div class="qty-editor"><button type="button" class="qty-btn" data-qty="dec" data-row="${idx}" aria-label="Diminuir quantidade" title="Diminuir quantidade"><span class="material-symbols-rounded" aria-hidden="true">remove</span></button><input class="qty-cartaz-input" data-row="${idx}" type="number" min="0" step="1" value="${Math.max(0,Number(r.cartazQty)||0)}" aria-label="Quantidade de cartazes" title="0 = não imprimir este produto"><button type="button" class="qty-btn" data-qty="inc" data-row="${idx}" aria-label="Aumentar quantidade" title="Aumentar quantidade"><span class="material-symbols-rounded" aria-hidden="true">add</span></button></div></td><td>${esc(dynDisplay)}</td><td>${r.de?money(r.de):"—"}</td><td>${(r.por||r.fide)?money(r.por||r.fide):"—"}</td></tr>`}).join("")+"</tbody>";
+function getTreatmentFilteredRows(){
+ const q=keyNorm($("search").value), d=$("dynFilter").value;
+ return rows.filter(r=>(!q||keyNorm(`${r.plu} ${r.desc}`).includes(q))&&(!d||(source==="PBi"?String(r.dynName)===d:String(r.dyn)===d)));
+}
+function refreshTreatmentSelection(){
+ buildCarts();
+ currentPage=1;
+ updateStats();
+ renderPrint();
+}
+function clearCartazQuantities(predicate){
+ rows.forEach(r=>{if(predicate(r))r.cartazQty=0;});
+ renderTable();
+ refreshTreatmentSelection();
+}
+function renderTable(){let a=getTreatmentFilteredRows();$("dataTable").innerHTML="<thead><tr><th>#</th><th>PLU</th><th>Descrição</th><th>Qtd. Cartaz</th><th>Dinâmica</th><th>De</th><th>Por</th></tr></thead><tbody>"+a.map((r,i)=>{const idx=rows.indexOf(r);const dynDisplay=source==="PBi"?String(r.dynName||""):String(dynamics[r.dyn]||r.dynName||"");return `<tr><td>${idx+1}</td><td>${r.plu}</td><td>${r.desc}</td><td><div class="qty-editor"><button type="button" class="qty-btn" data-qty="dec" data-row="${idx}" aria-label="Diminuir quantidade" title="Diminuir quantidade"><span class="material-symbols-rounded" aria-hidden="true">remove</span></button><input class="qty-cartaz-input" data-row="${idx}" type="number" min="0" step="1" value="${Math.max(0,Number(r.cartazQty)||0)}" aria-label="Quantidade de cartazes" title="0 = não imprimir este produto"><button type="button" class="qty-btn" data-qty="inc" data-row="${idx}" aria-label="Aumentar quantidade" title="Aumentar quantidade"><span class="material-symbols-rounded" aria-hidden="true">add</span></button></div></td><td>${esc(dynDisplay)}</td><td>${r.de?money(r.de):"—"}</td><td>${(r.por||r.fide)?money(r.por||r.fide):"—"}</td></tr>`}).join("")+"</tbody>";
 $("dataTable").querySelectorAll(".qty-cartaz-input").forEach(inp=>inp.onchange=()=>setCartazQty(Number(inp.dataset.row),inp.value));
 $("dataTable").querySelectorAll(".qty-btn").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.row);const cur=Math.max(0,Number(rows[i].cartazQty)||0);setCartazQty(i,btn.dataset.qty==="inc"?cur+1:cur-1)});
 }
-function updateStats(){let qty=rows.reduce((a,r)=>a+Math.max(0,Number(r.cartazQty)||0),0),pages=Math.ceil(carts.length/8);$("stats").innerHTML=`<div><b>${rows.length}</b> produtos</div><div><b>${qty}</b> cartazes</div><div><b>${pages}</b> páginas A4</div>`;$("cartSummary").innerHTML=`<b>${carts.length}</b> cartazes gerados • <b>${Math.ceil(carts.length/8)}</b> páginas A4 • 8 cartazes por página.`} 
+function updateStats(){let pages=Math.ceil(carts.length/8);$("stats").innerHTML=`<div><b>${rows.length}</b> produtos</div><div><b>${carts.length}</b> cartazes</div><div><b>${pages}</b> páginas A4</div>`;$("cartSummary").innerHTML=`<b>${carts.length}</b> cartazes gerados • <b>${Math.ceil(carts.length/8)}</b> páginas A4 • 8 cartazes por página.`} 
 function setCartazQty(index,value){const parsed=Number(value);const n=Number.isFinite(parsed)?Math.max(0,Math.floor(parsed)):0;if(!rows[index])return;rows[index].cartazQty=n;buildCarts();currentPage=Math.min(currentPage,Math.max(1,Math.ceil(carts.length/8)));renderTable();updateStats();renderPrint();}
 function money(v){return v?Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"—"}
 function changePage(delta){let pages=Math.max(1,Math.ceil(carts.length/8));currentPage=Math.min(pages,Math.max(1,currentPage+delta));renderPrint()}

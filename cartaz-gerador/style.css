@@ -1119,3 +1119,19 @@ body.auth-locked { overflow: hidden; }
  #loginScreen #loginPassword{height:40px!important}
  #loginScreen .login-submit{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
 }
+
+/* v73 — ações de seleção da etapa Tratamento */
+.treatment-nav{gap:12px}
+.treatment-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.treatment-actions button{min-width:130px}
+.treatment-actions .treatment-clear{background:#fff;color:#b42318;border:1px solid #e4a5a1}
+.treatment-actions .treatment-clear:hover{background:#fff4f3;border-color:#c9362b}
+@media(max-width:800px){
+  .treatment-nav{align-items:stretch;flex-direction:column}
+  .treatment-actions{width:100%;justify-content:space-between}
+  .treatment-actions button{flex:1;min-width:0;padding-left:10px;padding-right:10px}
+}
+@media(max-width:480px){
+  .treatment-actions{gap:6px}
+  .treatment-actions button{font-size:11px}
+}
