@@ -336,34 +336,23 @@ hr { border: 0; border-top: 1px solid var(--mm-border); }
 
 /* ---------- Tipografia do projeto ---------- */
 
-@font-face {
-    font-family: "Kiro Bold";
-    src: url("Kiro_Bold.woff2") format("woff2");
+/* ---------- Tipografia padrão: Montserrat (normal e bold) ---------- */
+body {
+    font-family: "Montserrat", sans-serif;
     font-weight: 400;
-    font-style: normal;
-    font-display: swap;
 }
 
-@font-face {
-    font-family: "Kiro Extra Bold";
-    src: url("Kiro_ExtraBold.woff2") format("woff2");
+/* Faz toda a interface herdar Montserrat, preservando os ícones Material Icons. */
+body *:not(.material-icons):not([class*="material-icons"]) {
+    font-family: inherit;
+}
+
+b, strong, h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
-    font-style: normal;
-    font-display: swap;
 }
 
-body, input {
-    font-family: "Kiro Bold", sans-serif;
-}
-
-b,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: "Kiro Extra Bold", sans-serif;
+input, button, select, textarea {
+    font-family: "Montserrat", sans-serif;
 }
 
 /* ---------- Ícones ---------- */
@@ -754,4 +743,16 @@ a.btnemail:focus {
         bottom: 24px;
     }
     
+}
+
+
+/* Tipografia reutilizável Montserrat */
+.montserrat-400 {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 400 !important;
+}
+
+.montserrat-700 {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 700 !important;
 }
