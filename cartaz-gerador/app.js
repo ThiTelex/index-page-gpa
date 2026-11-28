@@ -168,9 +168,10 @@ function clearSelectedFile(){
 $("processBtn").onclick=()=>processFile(false);
 $("processQaBtn").onclick=()=>processFile(true);
 $("search").oninput=()=>{renderTable();refreshTreatmentSelection();};
+$("deptFilter").onchange=()=>{renderTable();refreshTreatmentSelection();};
 $("dynFilter").onchange=()=>{renderTable();refreshTreatmentSelection();};
 $("clearAllQty").onclick=()=>clearCartazQuantities(()=>true);
-$("clearRegularQty").onclick=()=>clearCartazQuantities(r=>Number(r.dyn)===10||keyNorm(r.dynName)==="regular");
+$("clearRegularQty").onclick=()=>clearCartazQuantities(r=>[10,17].includes(Number(r.dyn))||["regular","regular 100g"].includes(keyNorm(r.dynName)));
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;syncModeControls();if(mode==="percentual")refreshSuggestedPercentText();buildCarts();renderPrint();updateStats();});
 $("rebuild").onclick=()=>{buildCarts();showPage("impressao")};
 $("discount").addEventListener("input",()=>{if(mode==="percentual"){refreshSuggestedPercentText();buildCarts();renderPrint();updateStats()}});
@@ -423,17 +424,6 @@ function measureUnit(r){
   // Result: Depto. 2 = Perecíveis; 1 = Mercearia; 3 = Bazar.
   const depto = String(r.depto ?? "").trim();
   const dyn = Number(r.dyn)||0;
-  if(depto !== "2") return "cada";
-
-  // Dinâmica 17 identifica produtos vendidos pela referência de 100g,
-  // mesmo quando a descrição do PLU não termina com "100G".
-  if(dyn === 17) return "100g";
-
-  const d = String(r.desc||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().replace(/\s+/g," ").toUpperCase();
-  if(/L$/.test(d)) return "cada";
-  if(/GR$/.test(d)) return "cada";
-  if(/\sKG$/.test(d)) return "kg";
-  if(/100G$/.test(d)) return "100g";
   if(!/G$/.test(d)) return "kg";
   return "cada";
 }
@@ -499,8 +489,8 @@ function populateDyn(){
   Object.entries(dynamics).forEach(([k,v])=>s.innerHTML+=`<option value="${k}">${k} · ${v}</option>`);
 }
 function getTreatmentFilteredRows(){
- const q=keyNorm($("search").value), d=$("dynFilter").value;
- return rows.filter(r=>(!q||keyNorm(`${r.plu} ${r.desc}`).includes(q))&&(!d||(source==="PBi"?String(r.dynName)===d:String(r.dyn)===d)));
+ const q=keyNorm($("search").value), d=$("dynFilter").value, dept=$("deptFilter").value;
+ return rows.filter(r=>(!q||keyNorm(`${r.plu} ${r.desc}`).includes(q))&&(!d||(source==="PBi"?String(r.dynName)===d:String(r.dyn)===d))&&(!dept||String(r.depto??r.departamento??r.department??"").trim()===dept));
 }
 function refreshTreatmentSelection(){
  buildCarts();

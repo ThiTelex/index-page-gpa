@@ -347,3 +347,20 @@ Senha atual permanece no `config.json`.
 - Os botões de limpeza atuam sobre toda a fila, inclusive produtos ocultos pelo filtro atual.
 - O resumo de cartazes e páginas A4 acompanha a seleção efetiva para impressão.
 - Mantidos os demais modos, cálculos, formatos de entrada, autenticação e recursos da versão v72.
+
+
+## v74 — regras de unidade e limpeza
+- `LIMPAR REGULAR` agora zera as quantidades das dinâmicas 10 (REGULAR) e 17 (REGULAR 100G), inclusive itens ocultos pelos filtros.
+- Botão `LIMPAR` estilizado em preto.
+- Botão `LIMPAR REGULAR` estilizado em cinza escuro.
+- A unidade `100g` passa a ser determinada exclusivamente pela dinâmica 17.
+- Para produtos do Depto. 2 fora da dinâmica 17, a terminação `100G` na descrição não determina mais `100g`; esses produtos seguem a regra geral de classificação e ficam como `cada`.
+- Demais regras de unidade e funcionalidades da v73 preservadas.
+
+
+## v75 — filtro por departamento
+- Adicionado dropdown de departamento entre a busca de produto e o filtro de dinâmica na etapa Tratamento.
+- Opções: Todos os Deptos., 1 — MERCEARIA, 2 — PERECÍVEIS, 4 — ELETRO, 6 — TÊXTIL, 8 — PROJETOS ESPECIAIS e 11 — BAZAR.
+- O filtro de departamento é combinado com a busca e com o filtro de dinâmica para determinar os produtos considerados na impressão.
+- Produtos ocultos pelo filtro mantêm suas quantidades originais; os comandos de limpeza continuam atuando sobre toda a fila.
+- Demais funcionalidades e regras da v74 preservadas.

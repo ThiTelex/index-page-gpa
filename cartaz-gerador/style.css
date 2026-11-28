@@ -1135,3 +1135,19 @@ body.auth-locked { overflow: hidden; }
   .treatment-actions{gap:6px}
   .treatment-actions button{font-size:11px}
 }
+
+/* v74 — diferenciação visual dos comandos de limpeza */
+.treatment-actions #clearAllQty{
+  background:#111;color:#fff;border:1px solid #111;
+}
+.treatment-actions #clearAllQty:hover{background:#000;border-color:#000}
+.treatment-actions #clearRegularQty{
+  background:#4b5563;color:#fff;border:1px solid #4b5563;
+}
+.treatment-actions #clearRegularQty:hover{background:#374151;border-color:#374151}
+
+/* v75 — filtro de departamento na etapa Tratamento */
+#deptFilter{min-width:190px}
+@media(max-width:800px){
+  #deptFilter{min-width:0;flex:1}
+}

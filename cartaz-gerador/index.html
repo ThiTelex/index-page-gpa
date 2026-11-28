@@ -197,7 +197,16 @@
   <div class="stats" id="stats"></div></div>
   <div class="filters">
     <input id="search" placeholder="Pesquisar PLU ou descrição...">
-    <select id="dynFilter"><option value="">Todas as dinâmicas</option></select>
+    
+  <select id="deptFilter" aria-label="Filtrar por departamento">
+    <option value="">Todos os Deptos.</option>
+    <option value="1">1 — MERCEARIA</option>
+    <option value="2">2 — PERECÍVEIS</option>
+    <option value="4">4 — ELETRO</option>
+    <option value="6">6 — TÊXTIL</option>
+    <option value="8">8 — PROJETOS ESPECIAIS</option>
+    <option value="11">11 — BAZAR</option>
+  </select><select id="dynFilter"><option value="">Todas as dinâmicas</option></select>
   </div>
   <div class="table-wrap"><table id="dataTable"></table></div>
   <div class="page-nav treatment-nav"><button class="secondary" data-prev="entrada"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> RETROCEDER</button><div class="treatment-actions"><button class="secondary treatment-clear" id="clearAllQty" type="button">LIMPAR</button><button class="secondary treatment-clear" id="clearRegularQty" type="button">LIMPAR REGULAR</button><button class="primary" data-next="cartazes"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span> AVANÇAR</button></div></div>
