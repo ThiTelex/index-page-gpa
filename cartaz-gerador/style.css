@@ -1151,3 +1151,28 @@ body.auth-locked { overflow: hidden; }
 @media(max-width:800px){
   #deptFilter{min-width:0;flex:1}
 }
+
+/* v78 — cores sólidas e ícones dos botões da etapa Tratamento */
+#clearAllQty.treatment-clear{
+  background:#111!important;
+  color:#fff!important;
+  border:1px solid #111!important;
+}
+#clearAllQty.treatment-clear:hover{background:#000!important;border-color:#000!important}
+#clearRegularQty.treatment-clear{
+  background:#424242!important;
+  color:#fff!important;
+  border:1px solid #424242!important;
+}
+#clearRegularQty.treatment-clear:hover{background:#303030!important;border-color:#303030!important}
+#clearAllQty .material-symbols-rounded,
+#clearRegularQty .material-symbols-rounded,
+#resetTreatmentFilters .material-symbols-rounded{
+  font-size:1.15em;
+  vertical-align:middle;
+  margin-right:5px;
+}
+.treatment-filter-reset{white-space:nowrap;min-width:100px;flex:0 0 auto}
+@media(max-width:800px){
+  .treatment-filter-reset{min-height:42px;min-width:0;flex:0 0 auto}
+}

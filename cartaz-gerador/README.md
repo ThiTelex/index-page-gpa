@@ -1,3 +1,10 @@
+## v76 — correção da importação RESULT/CSV
+- Corrigida a referência a uma variável inexistente na classificação de unidade de medida, que interrompia o processamento após a leitura do CSV.
+- Dinâmica 17 mantém a unidade `100g`; descrição terminada em `100G`, isoladamente, não força essa unidade. Produtos unitários permanecem como `cada`.
+- `kg` é aplicado quando a descrição informa explicitamente a unidade KG.
+- Corrigida também a detecção de separador por tabulação no leitor CSV.
+- Base: v75, preservando o filtro de departamento, filtros de tratamento e demais recursos existentes.
+
 ## v68 — ajustes do modo Parcelamento (RESULT e PBi)
 - Texto da caixa preta reforçado em branco no SVG/HTML e nas regras de impressão, com preservação das cores na saída impressa.
 - Preço superior agora identifica a unidade do produto (`cada`, `kg` ou `100g`) usando a regra de unidade já existente.
@@ -364,3 +371,10 @@ Senha atual permanece no `config.json`.
 - O filtro de departamento é combinado com a busca e com o filtro de dinâmica para determinar os produtos considerados na impressão.
 - Produtos ocultos pelo filtro mantêm suas quantidades originais; os comandos de limpeza continuam atuando sobre toda a fila.
 - Demais funcionalidades e regras da v74 preservadas.
+
+
+## v78 — acabamento visual dos botões da etapa Tratamento
+- `ZERAR CARTAZ` agora tem fundo preto sólido, texto branco e ícone Material Symbols `clear_all`.
+- `ZERAR REGULAR` agora tem fundo cinza-escuro sólido, texto branco e ícone Material Symbols `clear_all`.
+- O botão de restauração geral `LIMPAR`, ao lado dos filtros, recebeu o ícone Material Symbols `refresh`.
+- Mantidas as funções de zeragem e restauração introduzidas na v77.

@@ -172,6 +172,14 @@ $("deptFilter").onchange=()=>{renderTable();refreshTreatmentSelection();};
 $("dynFilter").onchange=()=>{renderTable();refreshTreatmentSelection();};
 $("clearAllQty").onclick=()=>clearCartazQuantities(()=>true);
 $("clearRegularQty").onclick=()=>clearCartazQuantities(r=>[10,17].includes(Number(r.dyn))||["regular","regular 100g"].includes(keyNorm(r.dynName)));
+$("resetTreatmentFilters").onclick=()=>{
+ $("search").value="";
+ $("deptFilter").value="";
+ $("dynFilter").value="";
+ rows.forEach(r=>{r.cartazQty=1;});
+ renderTable();
+ refreshTreatmentSelection();
+};
 document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;syncModeControls();if(mode==="percentual")refreshSuggestedPercentText();buildCarts();renderPrint();updateStats();});
 $("rebuild").onclick=()=>{buildCarts();showPage("impressao")};
 $("discount").addEventListener("input",()=>{if(mode==="percentual"){refreshSuggestedPercentText();buildCarts();renderPrint();updateStats()}});
@@ -241,7 +249,7 @@ function parseCSV(text){
   return out;
 }
 function detectSeparator(line){
-  const candidates=[";","\\t",","];
+  const candidates=[";","\t",","];
   let best=";", max=-1;
   for(const sep of candidates){
     const n=parseCSVLine(line,sep).length;
@@ -421,9 +429,13 @@ function validityPhrase(r){
   return `Ofertas válidas de ${ini} a ${fim} ou enquanto durar nossos estoques.`;
 }
 function measureUnit(r){
-  // Result: Depto. 2 = Perecíveis; 1 = Mercearia; 3 = Bazar.
-  const depto = String(r.depto ?? "").trim();
+  // Dinâmica 17 identifica preço por 100g. A descrição terminada em 100G,
+  // sozinha, não altera a unidade: produtos unitários continuam como "cada".
   const dyn = Number(r.dyn)||0;
+  if(dyn===17) return "100g";
+  const d = String(r.desc ?? "").trim().toUpperCase();
+  // Mantém a regra anterior: descrições terminadas em G são unitárias;
+  // as demais seguem como kg.
   if(!/G$/.test(d)) return "kg";
   return "cada";
 }
