@@ -378,3 +378,9 @@ Senha atual permanece no `config.json`.
 - `ZERAR REGULAR` agora tem fundo cinza-escuro sólido, texto branco e ícone Material Symbols `clear_all`.
 - O botão de restauração geral `LIMPAR`, ao lado dos filtros, recebeu o ícone Material Symbols `refresh`.
 - Mantidas as funções de zeragem e restauração introduzidas na v77.
+
+
+## v79 — unidade de medida no modo ZEBRINHA
+- Todo produto importado pelo modo ZEBRINHA recebe a unidade `cada`, independentemente do texto da descrição.
+- A regra é aplicada na classificação central de unidade, refletindo tanto no preço DE quanto no POR.
+- RESULT, PBi e COD mantêm suas regras anteriores, incluindo a dinâmica 17 para `100g`.

@@ -429,6 +429,9 @@ function validityPhrase(r){
   return `Ofertas válidas de ${ini} a ${fim} ou enquanto durar nossos estoques.`;
 }
 function measureUnit(r){
+  // ZEBRINHA trabalha exclusivamente com produtos vendidos por unidade.
+  // Portanto, nunca deve herdar a classificação kg/100g dos demais modos.
+  if(source==="Zebrinha") return "cada";
   // Dinâmica 17 identifica preço por 100g. A descrição terminada em 100G,
   // sozinha, não altera a unidade: produtos unitários continuam como "cada".
   const dyn = Number(r.dyn)||0;
