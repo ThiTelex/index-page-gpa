@@ -429,25 +429,23 @@ function validityPhrase(r){
   return `Ofertas válidas de ${ini} a ${fim} ou enquanto durar nossos estoques.`;
 }
 function measureUnit(r){
-  // ZEBRINHA: todos os itens são vendidos por unidade.
+  // ZEBRINHA: todos os produtos são vendidos por unidade.
   if(source==="Zebrinha") return "cada";
 
-  // Regra específica de preço por 100g.
+  // Dinâmica 17: preço por 100g, regra prioritária já existente.
   const dyn = Number(r.dyn)||0;
   if(dyn===17) return "100g";
 
-  // Próximo ao vencimento é uma oferta de produto unitário (EAN), não pesável.
-  if(dyn===13) return "cada";
-
-  // KG é uma classificação exclusiva do Departamento 2 (Perecíveis).
-  // Dentro dele, mantém-se a regra existente: descrição terminada em G = cada;
-  // demais produtos = kg. Fora do Depto. 2, o padrão é sempre cada.
+  // Departamento 2 (Perecíveis): somente descrições terminadas
+  // exatamente em KG recebem unidade kg. Qualquer outro final = cada.
   const depto = String(r.depto ?? "").trim();
-  if(depto!=="2") return "cada";
+  if(depto==="2"){
+    const desc = String(r.desc ?? "").trim().toUpperCase();
+    return /KG$/.test(desc) ? "kg" : "cada";
+  }
 
-  const desc = String(r.desc ?? "").trim().toUpperCase();
-  if(/G$/.test(desc)) return "cada";
-  return "kg";
+  // Nos demais departamentos, o padrão é produto vendido por unidade.
+  return "cada";
 }
 function buildCarts(){let out=[];getTreatmentFilteredRows().forEach(r=>{r.measureUnit=measureUnit(r);let n=Math.max(0,Math.floor(Number(r.cartazQty)||0));for(let i=0;i<n;i++){
   let specialMsg="";

@@ -386,10 +386,9 @@ Senha atual permanece no `config.json`.
 - RESULT, PBi e COD mantêm suas regras anteriores, incluindo a dinâmica 17 para `100g`.
 
 
-## v80 — classificação de unidade por departamento
+## v81 — revisão definitiva da unidade do Depto. 2
 - ZEBRINHA permanece sempre `cada`.
 - Dinâmica 17 permanece `100g`.
-- Dinâmica 13 (PRÓXIMO AO VENCIMENTO) permanece `cada`, por ser produto unitário/EAN.
-- `kg` passa a ser exclusivo do Depto. 2 (PERECÍVEIS).
-- Dentro do Depto. 2, preservada a regra anterior: descrição terminada em `G` = `cada`; demais descrições = `kg`.
-- Todos os demais departamentos recebem `cada`, salvo regras específicas anteriores.
+- Depto. 2 (PERECÍVEIS): descrição terminada exatamente em `KG` = `kg`; qualquer outro final = `cada`.
+- As regras antigas do Depto. 2 (terminada em G = cada / demais = kg) foram removidas e substituídas integralmente.
+- Demais departamentos permanecem com unidade padrão `cada`.
