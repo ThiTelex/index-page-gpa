@@ -384,3 +384,12 @@ Senha atual permanece no `config.json`.
 - Todo produto importado pelo modo ZEBRINHA recebe a unidade `cada`, independentemente do texto da descrição.
 - A regra é aplicada na classificação central de unidade, refletindo tanto no preço DE quanto no POR.
 - RESULT, PBi e COD mantêm suas regras anteriores, incluindo a dinâmica 17 para `100g`.
+
+
+## v80 — classificação de unidade por departamento
+- ZEBRINHA permanece sempre `cada`.
+- Dinâmica 17 permanece `100g`.
+- Dinâmica 13 (PRÓXIMO AO VENCIMENTO) permanece `cada`, por ser produto unitário/EAN.
+- `kg` passa a ser exclusivo do Depto. 2 (PERECÍVEIS).
+- Dentro do Depto. 2, preservada a regra anterior: descrição terminada em `G` = `cada`; demais descrições = `kg`.
+- Todos os demais departamentos recebem `cada`, salvo regras específicas anteriores.
