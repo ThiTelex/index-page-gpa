@@ -1218,3 +1218,34 @@ body.format-a6 #impressao .cart-code{font-size:13px!important}
   body.printing-a6:not(.printing-cod) #impressao .measure-unit,body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .measure-unit{font-size:10pt!important}
   body.printing-a6:not(.printing-cod) #impressao .cart-code,body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .cart-code{font-size:11pt!important}
 }
+
+/* v100.2 — refinamento tipográfico e distribuição vertical do cartaz A6 */
+/* O preço DE fica visualmente subordinado ao preço POR, preservando o rótulo. */
+body.format-a6 #impressao .cart-pricing .de-price .price-value{
+  font-size:clamp(34px,4.4vw,50px)!important;
+  line-height:.92!important;
+}
+/* Mais respiro antes e depois da descrição, aproveitando a altura adicional do A6. */
+body.format-a6 #impressao .cart-desc{
+  margin-top:2.2em!important; /* aproximadamente duas linhas */
+  margin-bottom:1.1em!important; /* aproximadamente uma linha */
+}
+body.format-a6 #impressao .cart-pricing{
+  margin-top:0!important;
+}
+@media print{
+  body.printing-a6:not(.printing-cod) #impressao .cart-pricing .de-price .price-value,
+  body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .cart-pricing .de-price .price-value{
+    font-size:38pt!important;
+    line-height:.92!important;
+  }
+  body.printing-a6:not(.printing-cod) #impressao .cart-desc,
+  body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .cart-desc{
+    margin-top:2.2em!important;
+    margin-bottom:1.1em!important;
+  }
+  body.printing-a6:not(.printing-cod) #impressao .cart-pricing,
+  body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .cart-pricing{
+    margin-top:0!important;
+  }
+}

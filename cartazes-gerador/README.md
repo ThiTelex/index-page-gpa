@@ -1,3 +1,9 @@
+## v100.2 — refinamentos do modelo A6
+- Reduzido o tamanho do valor do preço DE (riscado), mantendo o POR como destaque principal.
+- Redistribuído o espaço vertical do A6: duas linhas aproximadas antes da descrição e uma linha após ela.
+- Ajustes aplicados tanto à pré-visualização quanto à impressão A6; o modelo A7 permanece inalterado.
+- Base: v100.1.
+
 ## v76 — correção da importação RESULT/CSV
 - Corrigida a referência a uma variável inexistente na classificação de unidade de medida, que interrompia o processamento após a leitura do CSV.
 - Dinâmica 17 mantém a unidade `100g`; descrição terminada em `100G`, isoladamente, não força essa unidade. Produtos unitários permanecem como `cada`.
