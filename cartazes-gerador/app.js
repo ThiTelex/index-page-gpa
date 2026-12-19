@@ -192,13 +192,14 @@ $("prevPage").onclick=()=>changePage(-1);
 $("nextPage").onclick=()=>changePage(1);
 document.querySelectorAll(".format-choice").forEach(btn=>btn.onclick=()=>{printFormat=btn.dataset.format;currentPage=1;document.body.classList.toggle("format-a6",printFormat==="A6");document.querySelectorAll(".format-choice").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});$("printFormatDescription").textContent=printFormat==="A6"?"A4 vertical • 4 cartazes A6 por página.":"A4 horizontal • 8 cartazes A7 por página.";renderPrint();updateStats()});
 $("codPrint").onclick=()=>printSection("cod");
-window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6");$("printAllArea").innerHTML="";printMode="current"});
+window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6","printing-a7");$("printAllArea").innerHTML="";printMode="current"});
 function applyPrintPageRule(){let style=document.getElementById("dynamicPrintPageRule");if(!style){style=document.createElement("style");style.id="dynamicPrintPageRule";document.head.appendChild(style)}style.textContent=`@media print{@page{size:A4 ${printFormat==="A6"?"portrait":"landscape"};margin:0}}`}
 function printSection(section){
   applyPrintPageRule();
   printMode="current";
   document.body.classList.toggle("printing-cod",section==="cod");
   document.body.classList.toggle("printing-a6",section==="impressao" && printFormat==="A6");
+  document.body.classList.toggle("printing-a7",section==="impressao" && printFormat==="A7");
   window.print();
 }
 async function processFile(qaOnly=false){
@@ -656,6 +657,7 @@ function printAllSections(){
   renderAllPrintPages();
   document.body.classList.add("printing-all");
   document.body.classList.toggle("printing-a6",printFormat==="A6");
+  document.body.classList.toggle("printing-a7",printFormat==="A7");
   window.print();
 }
 

@@ -1384,3 +1384,76 @@ body.format-a6 #impressao .cart-pricing{
     page-break-inside: avoid !important;
   }
 }
+
+
+/* v100.6 — geometria de impressão 1:1 por formato.
+   A folha e a grade usam as mesmas dimensões físicas em mm; não dependem
+   do zoom da pré-visualização nem de escala manual no diálogo do navegador. */
+@media print {
+  html, body,
+  body.printing-a7, body.printing-a7 main, body.printing-a7 main > #impressao {
+    width: 297mm !important; min-width: 297mm !important; max-width: 297mm !important;
+    margin: 0 !important; padding: 0 !important; background: #fff !important;
+  }
+  body.printing-a6, body.printing-a6 main, body.printing-a6 main > #impressao {
+    width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important;
+    margin: 0 !important; padding: 0 !important; background: #fff !important;
+  }
+  body.printing-a7 #impressao .a4,
+  body.printing-a7.printing-all #impressao #printAllArea .a4 {
+    display: grid !important;
+    width: 297mm !important; min-width: 297mm !important; max-width: 297mm !important;
+    height: 210mm !important; min-height: 210mm !important; max-height: 210mm !important;
+    grid-template-columns: repeat(4, 74.25mm) !important;
+    grid-template-rows: repeat(2, 105mm) !important;
+    gap: 0 !important; padding: 0 !important; margin: 0 !important;
+    box-sizing: border-box !important; overflow: hidden !important;
+    transform: none !important; box-shadow: none !important;
+    page-break-after: always !important; break-after: page !important;
+  }
+  body.printing-a7 #impressao .cartaz,
+  body.printing-a7.printing-all #impressao #printAllArea .cartaz {
+    width: 74.25mm !important; min-width: 74.25mm !important; max-width: 74.25mm !important;
+    height: 105mm !important; min-height: 105mm !important; max-height: 105mm !important;
+    box-sizing: border-box !important; margin: 0 !important; border: 0 !important;
+    overflow: hidden !important; break-inside: avoid !important; page-break-inside: avoid !important;
+  }
+  body.printing-a6 #impressao .a4,
+  body.printing-a6.printing-all #impressao #printAllArea .a4 {
+    display: grid !important;
+    width: 210mm !important; min-width: 210mm !important; max-width: 210mm !important;
+    height: 297mm !important; min-height: 297mm !important; max-height: 297mm !important;
+    grid-template-columns: repeat(2, 105mm) !important;
+    grid-template-rows: repeat(2, 148.5mm) !important;
+    gap: 0 !important; padding: 0 !important; margin: 0 !important;
+    box-sizing: border-box !important; overflow: hidden !important;
+    transform: none !important; box-shadow: none !important;
+    page-break-after: always !important; break-after: page !important;
+  }
+  body.printing-a6 #impressao .cartaz,
+  body.printing-a6.printing-all #impressao #printAllArea .cartaz {
+    width: 105mm !important; min-width: 105mm !important; max-width: 105mm !important;
+    height: 148.5mm !important; min-height: 148.5mm !important; max-height: 148.5mm !important;
+    box-sizing: border-box !important; margin: 0 !important; border: 0 !important;
+    overflow: hidden !important; break-inside: avoid !important; page-break-inside: avoid !important;
+  }
+  body.printing-a7 #impressao .a4:last-child,
+  body.printing-a6 #impressao .a4:last-child,
+  body.printing-all #impressao #printAllArea .a4:last-child {
+    page-break-after: auto !important; break-after: auto !important;
+  }
+  body.printing-all #impressao #printArea { display: none !important; }
+  body.printing-all #impressao #printAllArea {
+    display: block !important; position: static !important; visibility: visible !important;
+    width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.printing-a7 #impressao .print-format-selector,
+  body.printing-a6 #impressao .print-format-selector,
+  body.printing-a7 #impressao .section-head,
+  body.printing-a6 #impressao .section-head,
+  body.printing-a7 #impressao .print-controls,
+  body.printing-a6 #impressao .print-controls,
+  body.printing-a7 #impressao > .page-nav,
+  body.printing-a6 #impressao > .page-nav { display: none !important; }
+}
