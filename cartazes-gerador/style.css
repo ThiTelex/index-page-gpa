@@ -1315,3 +1315,66 @@ body.format-a6 #impressao .cart-pricing{
     width:auto !important; height:auto !important; margin:0 !important; padding:0 !important;
   }
 }
+
+
+/* v100.4 — A6: ocupar integralmente a folha A4 vertical na impressão.
+   A grade A6 usa duas colunas de 105 mm por duas linhas de 148,5 mm.
+   Regras aplicadas tanto à página atual quanto à impressão de todas as páginas. */
+@media print {
+  @page { size: A4 portrait !important; margin: 0 !important; }
+  body.printing-a6,
+  body.printing-a6 main,
+  body.printing-a6 main > #impressao {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.printing-a6:not(.printing-cod) #impressao .a4,
+  body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .a4 {
+    display: grid !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    grid-template-columns: repeat(2, 105mm) !important;
+    grid-template-rows: repeat(2, 148.5mm) !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    transform: none !important;
+  }
+  body.printing-a6:not(.printing-cod) #impressao .a4:last-child,
+  body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .a4:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  body.printing-a6:not(.printing-cod) #impressao .cartaz,
+  body.printing-a6.printing-all:not(.printing-cod) #impressao #printAllArea .cartaz {
+    display: flex !important;
+    width: 105mm !important;
+    min-width: 105mm !important;
+    max-width: 105mm !important;
+    height: 148.5mm !important;
+    min-height: 148.5mm !important;
+    max-height: 148.5mm !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 5mm !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
