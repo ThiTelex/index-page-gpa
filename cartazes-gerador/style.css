@@ -1621,3 +1621,40 @@ body.format-a6 #impressao .cart-pricing{
     break-after:auto!important; page-break-after:auto!important;
   }
 }
+
+/* v101.0 — restaura a visibilidade dos seletores A7/A6 na tela.
+   As regras de impressão continuam ocultando os controles somente ao imprimir. */
+@media screen {
+  #impressao .print-format-selector {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 5 !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 14px !important;
+  }
+  #impressao .print-format-selector .format-choice {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 74px !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 9px 20px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: #202124 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+  }
+  #impressao .print-format-selector .format-choice.active {
+    background: #111827 !important;
+    color: #fff !important;
+    border-color: #111827 !important;
+  }
+}
