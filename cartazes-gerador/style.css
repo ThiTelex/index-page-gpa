@@ -1457,3 +1457,36 @@ body.format-a6 #impressao .cart-pricing{
   body.printing-a7 #impressao > .page-nav,
   body.printing-a6 #impressao > .page-nav { display: none !important; }
 }
+
+
+/* v100.7 — corrige a largura do elemento raiz por formato. A regra anterior
+   deixava o html com 297 mm também no A6, causando escala/refluxo no print. */
+@media print {
+  html.printing-a7, html.printing-a7 body, body.printing-a7, body.printing-a7 main, body.printing-a7 main > #impressao {
+    width:297mm!important; min-width:297mm!important; max-width:297mm!important;
+  }
+  html.printing-a6, html.printing-a6 body, body.printing-a6, body.printing-a6 main, body.printing-a6 main > #impressao {
+    width:210mm!important; min-width:210mm!important; max-width:210mm!important;
+  }
+  html.printing-a7, html.printing-a6 { margin:0!important; padding:0!important; overflow:visible!important; }
+  body.printing-a7 #impressao .a4, body.printing-a7.printing-all #impressao #printAllArea .a4 {
+    width:297mm!important; min-width:297mm!important; max-width:297mm!important;
+    height:210mm!important; min-height:210mm!important; max-height:210mm!important;
+    grid-template-columns:repeat(4,74.25mm)!important; grid-template-rows:repeat(2,105mm)!important;
+    gap:0!important; padding:0!important; margin:0!important; box-sizing:border-box!important; transform:none!important;
+  }
+  body.printing-a6 #impressao .a4, body.printing-a6.printing-all #impressao #printAllArea .a4 {
+    width:210mm!important; min-width:210mm!important; max-width:210mm!important;
+    height:297mm!important; min-height:297mm!important; max-height:297mm!important;
+    grid-template-columns:repeat(2,105mm)!important; grid-template-rows:repeat(2,148.5mm)!important;
+    gap:0!important; padding:0!important; margin:0!important; box-sizing:border-box!important; transform:none!important;
+  }
+  body.printing-a7 #impressao .cartaz, body.printing-a7.printing-all #impressao #printAllArea .cartaz {
+    width:74.25mm!important; min-width:74.25mm!important; max-width:74.25mm!important;
+    height:105mm!important; min-height:105mm!important; max-height:105mm!important; margin:0!important; box-sizing:border-box!important;
+  }
+  body.printing-a6 #impressao .cartaz, body.printing-a6.printing-all #impressao #printAllArea .cartaz {
+    width:105mm!important; min-width:105mm!important; max-width:105mm!important;
+    height:148.5mm!important; min-height:148.5mm!important; max-height:148.5mm!important; margin:0!important; box-sizing:border-box!important;
+  }
+}
