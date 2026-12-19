@@ -26,7 +26,20 @@ function render(){const p=registros.filter(x=>x.tratado===0);$("total").textCont
 function label(x){return x.situacao==="vencido"?`VENCIDO · ${Math.abs(x.dias_restantes)} dia(s)`:x.situacao==="atencao"?`${x.dias_restantes} dia(s) · ATENÇÃO`:`${x.dias_restantes} dias restantes`}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 window.markTreated=async id=>{if(!confirm("Marcar este registro como tratado?"))return;try{const r=await fetch(`${API}/api/vencimentos/${id}/tratado`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({tratado:1})});if(!r.ok)throw Error();expiredRecords=expiredRecords.map(x=>Number(x.id)===Number(id)?{...x,tratado:1}:x);await load();if(expiredEl("expiredDialog").open)renderExpired()}catch{notice("Falha ao atualizar tratativa.")}};
-$("newBtn").onclick=()=>$("formDialog").showModal();$("closeDialog").onclick=$("cancel").onclick=()=>$("formDialog").close();
+$("newBtn").onclick=()=>$("formDialog").showModal();
+$("closeDialog").onclick=()=>$("formDialog").close();
+$("clearFormBtn").onclick=()=>$("clearFormDialog").showModal();
+$("cancelClearForm").onclick=()=>$("clearFormDialog").close();
+$("confirmClearForm").onclick=()=>{
+  $("entryForm").reset();
+  $("clearFormDialog").close();
+  notice("Formulário limpo. Pronto para um novo lançamento.");
+  $("entryForm").querySelector('[name="descricao"]').focus();
+};
+$("continueFormBtn").onclick=()=>{
+  $("successFormDialog").close();
+  $("entryForm").querySelector('[name="descricao"]').focus();
+};
 $("entryForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const form=e.currentTarget;
@@ -82,9 +95,9 @@ $("entryForm").addEventListener("submit",async e=>{
     const daysLeft=Math.round((Date.UTC(ya,mo-1,da)-Date.parse(todayKey+"T00:00:00Z"))/86400000);
     if(daysLeft<0)expiredRecords.push({id:j.id,descricao:b.descricao,plu_ean:b.plu_ean,validade:b.validade,quantidade:b.quantidade,responsavel:b.responsavel,setor:b.setor,tratado:0,dias_restantes:daysLeft});
     form.reset();
-    $("formDialog").close();
     notice("Cadastro realizado com sucesso.");
     await load();
+    $("successFormDialog").showModal();
   }catch(err){
     console.error("Erro ao cadastrar vencimento:",err);
     notice(err.message||"Falha ao cadastrar. Verifique a conexão com a API.");

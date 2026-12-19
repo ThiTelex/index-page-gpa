@@ -22,7 +22,28 @@
 <label>Descrição<input name="descricao" required maxlength="180" autocomplete="off"></label><label>PLU / EAN<div class="ean-row"><input id="eanInput" name="plu_ean" required inputmode="numeric" placeholder="Digite ou leia o código"><button type="button" id="openScanner" class="scan-btn"><span class="material-symbols-rounded">barcode_scanner</span><span>Ler código</span></button></div></label>
 <div class="two"><label>Validade<input name="validade" type="date" required></label><label>Quantidade (opcional)<input name="quantidade" type="number" min="0" step="1" inputmode="numeric" placeholder="Opcional"></label></div>
 <label>Responsável<input name="responsavel" required autocomplete="off"></label><label>Setor<select name="setor" required><option>Mercearia</option><option>Perecíveis</option></select></label>
-<div class="dialog-actions"><button type="button" id="cancel" class="ghost">Cancelar</button><button class="primary" type="submit">Cadastrar</button></div></form></dialog>
+<div class="dialog-actions"><button type="button" id="clearFormBtn" class="ghost">Limpar</button><button class="primary" type="submit">Cadastrar</button></div></form></dialog>
+<dialog id="clearFormDialog" class="feedback-dialog" aria-labelledby="clearFormTitle" aria-describedby="clearFormDescription">
+  <div class="feedback-content">
+    <span class="material-symbols-rounded feedback-icon">cleaning_services</span>
+    <h2 id="clearFormTitle">Limpar formulário?</h2>
+    <p id="clearFormDescription">Os dados preenchidos serão apagados. Deseja continuar?</p>
+    <div class="feedback-actions">
+      <button type="button" id="cancelClearForm" class="ghost">Voltar</button>
+      <button type="button" id="confirmClearForm" class="primary">Limpar dados</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="successFormDialog" class="feedback-dialog" aria-labelledby="successFormTitle" aria-describedby="successFormDescription">
+  <div class="feedback-content">
+    <span class="material-symbols-rounded feedback-icon success">check_circle</span>
+    <h2 id="successFormTitle">Registro realizado!</h2>
+    <p id="successFormDescription">O vencimento foi cadastrado com sucesso. O formulário está pronto para o próximo lançamento.</p>
+    <div class="feedback-actions single">
+      <button type="button" id="continueFormBtn" class="primary">Continuar lançamentos</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="importDialog" class="import-dialog"><div class="import-content"><div class="dialog-head"><div><h2>Conferir importação</h2><p id="importSummary">Selecione um arquivo CSV ou Excel (.xlsx).</p></div><button type="button" id="closeImport" class="ghost">✕</button></div><div id="importErrors" class="import-errors"></div><div id="importPreview" class="import-preview"></div><div class="import-progress"><div id="importProgressBar"></div></div><div id="importStatus" class="import-status" aria-live="polite"></div><div class="dialog-actions"><button type="button" id="cancelImport" class="ghost">Cancelar</button><button type="button" id="finishImport" class="primary" disabled>Finalizar importação</button></div></div></dialog>
 <dialog id="scannerDialog" class="scanner-dialog"><div class="scanner-content"><div class="dialog-head"><div><h2>Leitor de código de barras</h2><p>Aponte a câmera para o código EAN-13</p></div><button id="closeScanner" class="ghost">✕</button></div><div class="video-frame"><video id="scannerVideo" playsinline muted></video><div class="scan-guide"></div></div><div id="scannerStatus" class="scanner-status">Aguardando câmera…</div><button id="torchButton" class="ghost" type="button" hidden>Ativar lanterna</button><small>Permita o acesso à câmera quando o navegador solicitar.</small></div></dialog>
 <audio id="scanSound" preload="auto"><source src="barcode-bip.m4a" type="audio/mp4"></audio>
