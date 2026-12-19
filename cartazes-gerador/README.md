@@ -1,3 +1,11 @@
+## v100.3 — correção da impressão A7/A6
+
+- Corrigida a impressão A7 para A4 horizontal, com grade de 4 colunas × 2 linhas (8 cartazes por folha).
+- Corrigida a impressão A6 para A4 vertical, com grade de 2 colunas × 2 linhas (4 cartazes por folha).
+- Os seletores A7/A6, navegação de páginas e demais controles da etapa 4 ficam ocultos na impressão.
+- A impressão de uma página e a opção de imprimir todas as páginas usam a mesma geometria do formato selecionado.
+- Mantidos os refinamentos tipográficos e de espaçamento introduzidos na v100.2.
+
 ## v100.2 — refinamentos do modelo A6
 - Reduzido o tamanho do valor do preço DE (riscado), mantendo o POR como destaque principal.
 - Redistribuído o espaço vertical do A6: duas linhas aproximadas antes da descrição e uma linha após ela.
