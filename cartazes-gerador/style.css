@@ -1270,6 +1270,11 @@ body.format-a6 #impressao .cart-pricing{
     overflow:visible !important;
   }
   /* A7: A4 horizontal, quatro colunas por duas linhas. */
+  body:not(.printing-cod):not(.printing-a6),
+  body:not(.printing-cod):not(.printing-a6) main,
+  body:not(.printing-cod):not(.printing-a6) main > #impressao {
+    width:297mm !important; min-width:297mm !important; max-width:297mm !important;
+  }
   body:not(.printing-cod):not(.printing-a6) #impressao #printArea.a4,
   body.printing-all:not(.printing-cod):not(.printing-a6) #impressao #printAllArea .a4 {
     display:grid !important; width:297mm !important; height:210mm !important;
@@ -1317,11 +1322,12 @@ body.format-a6 #impressao .cart-pricing{
 }
 
 
-/* v100.4 — A6: ocupar integralmente a folha A4 vertical na impressão.
+/* v100.5 — orientação da folha controlada exclusivamente pelo formato selecionado em applyPrintPageRule().
+   A6 ocupa A4 retrato; A7 ocupa A4 paisagem. Evita @page fixo sobrescrevendo a seleção.
+   A6: ocupar integralmente a folha A4 vertical na impressão.
    A grade A6 usa duas colunas de 105 mm por duas linhas de 148,5 mm.
    Regras aplicadas tanto à página atual quanto à impressão de todas as páginas. */
 @media print {
-  @page { size: A4 portrait !important; margin: 0 !important; }
   body.printing-a6,
   body.printing-a6 main,
   body.printing-a6 main > #impressao {

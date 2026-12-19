@@ -417,3 +417,10 @@ Senha atual permanece no `config.json`.
 - A paginação, a pré-visualização e a impressão em lote acompanham o formato selecionado.
 - A borda preta dos cartazes permanece na pré-visualização e é removida na impressão.
 - O título do projeto passa a ser “GERADOR DE CARTAZES”, sem o prefixo A7.
+
+
+## v100.5 — correção de orientação e ocupação da folha na impressão
+- A orientação A4 é definida dinamicamente conforme o formato selecionado: A7 paisagem e A6 retrato.
+- Removida a regra @page fixa em retrato que podia sobrescrever a orientação A7.
+- Mantida a grade A6 em 2 × 2, com cartazes de 105 × 148,5 mm, ocupando a folha A4 vertical.
+- Reforçada a largura de impressão do A7 para 297 mm (A4 horizontal).
