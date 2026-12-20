@@ -1,3 +1,12 @@
+## v105 — correção das quebras de página e pré-visualização COD
+
+- Paginação COD calculada por linhas efetivas da grade de 4 colunas; o cabeçalho de cada categoria também é contabilizado, evitando que uma linha de cartões ultrapasse a área útil da folha.
+- Limite de 10 linhas de grade por A4, com espaço reservado para a numeração no rodapé.
+- Pré-visualização COD agora usa os mesmos cartões quadrados, código de barras, descrição e PLU da impressão, com uma folha A4 por página.
+- Removida a tabela em lista da tela COD para eliminar a diferença entre prévia e impressão.
+- Alterações restritas ao COD; regras de impressão A6/A7 dos cartazes não foram modificadas.
+- Base: v104.
+
 ## v104 — correção definitiva da impressão COD A4
 
 - Isolada a impressão COD em uma página A4 retrato nomeada, evitando conflito com regras antigas de orientação e dimensões.

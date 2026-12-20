@@ -2106,3 +2106,61 @@ body.format-a6 #impressao .cart-pricing{
     line-height: 1 !important;
   }
 }
+
+
+/* v105 — prévia COD usa os mesmos cartões quadrados da impressão. */
+.cod-preview-hint{margin:0 0 12px;color:#64748b;font-size:12px;font-weight:600}
+#codPrintArea.cod-print-area{
+  position:static;left:auto;top:auto;visibility:visible;display:flex;
+  flex-direction:column;align-items:center;gap:22px;width:100%;
+}
+#codPrintArea .cod-print-page{
+  position:relative;box-sizing:border-box;width:min(100%,794px);aspect-ratio:210/297;
+  height:auto;min-height:0;background:#fff;padding:6mm 5mm 13mm;
+  box-shadow:0 2px 14px #0002;overflow:hidden;
+}
+#codPrintArea .cod-print-grid{
+  display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:22mm;column-gap:2mm;row-gap:1.5mm;align-content:start;
+}
+#codPrintArea .cod-print-category{
+  grid-column:1/-1;display:flex;align-items:flex-end;box-sizing:border-box;
+  min-width:0;padding:1mm 0 .5mm;border-bottom:.25mm solid #555;
+  font-family:Montserrat,Arial,sans-serif;font-size:8pt;line-height:1.1;font-weight:800;
+  overflow-wrap:anywhere;
+}
+#codPrintArea .cod-print-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-sizing:border-box;width:auto;min-width:0;height:22mm;min-height:22mm;
+  padding:1mm 1.5mm;overflow:hidden;border:.2mm solid #888;background:#fff;
+}
+#codPrintArea .cod-print-desc{
+  display:-webkit-box;width:100%;max-height:8mm;margin:0 0 .5mm;padding:0;
+  overflow:hidden;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;
+  font-family:Montserrat,Arial,sans-serif;font-size:6.5pt;line-height:1.08;
+  font-weight:800;text-align:center;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+#codPrintArea .cod-print-item .barcode-svg{display:block;box-sizing:border-box;width:100%;max-width:43mm;height:8mm;min-height:8mm;max-height:8mm;flex:0 0 8mm}
+#codPrintArea .cod-print-plu{display:block;width:100%;margin:.5mm 0 0;font-family:Montserrat,Arial,sans-serif;font-size:6.5pt;line-height:1;font-weight:700;text-align:center}
+#codPrintArea .cod-print-page-number{position:absolute;left:5mm;right:5mm;bottom:5mm;text-align:center;font:700 8pt/1 Arial,sans-serif}
+@media(max-width:600px){#codPrintArea .cod-print-page{width:100%;padding:4mm 3mm 10mm}#codPrintArea .cod-print-grid{grid-auto-rows:18mm;gap:1mm}#codPrintArea .cod-print-item{height:18mm;min-height:18mm;padding:.7mm}#codPrintArea .cod-print-item .barcode-svg{height:6mm;min-height:6mm;max-height:6mm;flex-basis:6mm}#codPrintArea .cod-print-desc{font-size:5.5pt}}
+
+/* v105 — uma folha por seção, sem permitir que conteúdo interno crie páginas extras. */
+@media print{
+  @page{size:210mm 297mm;margin:0}
+  body.printing-cod #codPrintArea.cod-print-area{display:block!important;width:210mm!important;}
+  body.printing-cod #codPrintArea .cod-print-page{
+    display:block!important;position:relative!important;box-sizing:border-box!important;
+    width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;
+    aspect-ratio:auto!important;margin:0!important;padding:6mm 5mm 13mm!important;
+    overflow:hidden!important;break-after:page!important;page-break-after:always!important;
+  }
+  body.printing-cod #codPrintArea .cod-print-page:last-child{break-after:auto!important;page-break-after:auto!important}
+  body.printing-cod #codPrintArea .cod-print-grid{
+    display:grid!important;box-sizing:border-box!important;width:200mm!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:22mm!important;
+    column-gap:2mm!important;row-gap:1.5mm!important;align-content:start!important;
+  }
+  body.printing-cod #codPrintArea .cod-print-category{grid-column:1/-1!important;height:22mm!important;min-height:22mm!important;}
+  body.printing-cod #codPrintArea .cod-print-item{height:22mm!important;min-height:22mm!important;max-height:22mm!important;break-inside:avoid!important;page-break-inside:avoid!important;}
+}
