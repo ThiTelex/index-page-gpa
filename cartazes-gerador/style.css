@@ -1805,3 +1805,126 @@ body.format-a6 #impressao .cart-pricing{
     line-height: 1 !important;
   }
 }
+
+
+/* v103 — COD ocupa a largura física integral do A4.
+   Regras estritamente isoladas por .printing-cod; A6/A7 dos cartazes não são alterados. */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+
+  html.printing-cod,
+  html.printing-cod body,
+  body.printing-cod {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  body.printing-cod > header,
+  body.printing-cod > nav,
+  body.printing-cod > footer {
+    display: none !important;
+  }
+
+  body.printing-cod > main,
+  body.printing-cod main,
+  body.printing-cod main > #cod {
+    display: block !important;
+    position: static !important;
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  body.printing-cod #cod .section-head,
+  body.printing-cod #cod .table-wrap,
+  body.printing-cod #cod .page-nav {
+    display: none !important;
+  }
+
+  body.printing-cod #codPrintArea {
+    display: block !important;
+    position: static !important;
+    visibility: visible !important;
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  body.printing-cod #codPrintArea .cod-print-page {
+    display: block !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    padding: 8mm 8mm 14mm !important;
+    overflow: hidden !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+
+  body.printing-cod #codPrintArea .cod-print-page:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  body.printing-cod #codPrintArea .cod-print-grid {
+    display: grid !important;
+    box-sizing: border-box !important;
+    width: 194mm !important;
+    min-width: 194mm !important;
+    max-width: 194mm !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-auto-rows: 24mm !important;
+    column-gap: 1.5mm !important;
+    row-gap: 1.5mm !important;
+    align-content: start !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.printing-cod #codPrintArea .cod-print-item {
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 24mm !important;
+    min-height: 24mm !important;
+    max-height: 24mm !important;
+  }
+
+  body.printing-cod #codPrintArea .cod-print-page-number {
+    position: absolute !important;
+    left: 8mm !important;
+    right: 8mm !important;
+    bottom: 5mm !important;
+    text-align: center !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+  }
+}
