@@ -53,6 +53,8 @@ function syncStepLock(){
 }
 document.querySelectorAll(".step").forEach(b=>b.onclick=()=>{if(canAccessPage(b.dataset.page))showPage(b.dataset.page)});
 document.querySelectorAll(".page-nav button[data-prev], .page-nav button[data-next]").forEach(b=>b.onclick=()=>showPage(b.dataset.prev||b.dataset.next));
+$("treatmentScrollTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+$("treatmentScrollBottom").onclick=()=>window.scrollTo({top:Math.max(document.body.scrollHeight,document.documentElement.scrollHeight),behavior:"smooth"});
 function showPage(p){
   if(!canAccessPage(p)) return;
   document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));

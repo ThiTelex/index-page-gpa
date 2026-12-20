@@ -19,3 +19,9 @@
 - Não foram intencionalmente alteradas importação, tratamento geral ou regras A6/A7.
 
 Validação automatizada: sintaxe JavaScript e integridade do ZIP.
+
+
+## v113
+- Adicionados botões flutuantes de rolagem para topo e fim, visíveis somente na etapa Tratamento.
+- “Imprimir todas as páginas” passou a ser a ação azul em destaque; “Imprimir” ficou cinza.
+- Dropdown de seleção de páginas padronizado com fundo cinza e bordas arredondadas.

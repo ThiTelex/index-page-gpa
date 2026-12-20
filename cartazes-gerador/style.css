@@ -2172,3 +2172,19 @@ body.format-a6 #impressao .cart-pricing{
     display: none !important;
   }
 }
+
+
+/* v113 — atalhos flutuantes e padronização dos controles de impressão */
+.treatment-scroll-tools{display:none;position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:1200;flex-direction:column;gap:10px}
+#tratamento.active .treatment-scroll-tools{display:flex}
+.treatment-scroll-tools button{width:46px;height:46px;min-width:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e5e7eb!important;color:#59616b!important;border:1px solid #cbd0d6;box-shadow:0 2px 9px rgba(0,0,0,.16);transition:background .15s ease,transform .15s ease}
+.treatment-scroll-tools button:hover{background:#d5d9de!important;transform:scale(1.05)}
+.treatment-scroll-tools .material-symbols-rounded{font-size:25px}
+#printBtn{background:#6b7280!important;color:#fff!important;border:1px solid #6b7280!important}
+#printBtn:hover{background:#4b5563!important;border-color:#4b5563!important}
+#printAllBtn{background:var(--extra-blue)!important;color:#fff!important;border:1px solid var(--extra-blue)!important}
+#printAllBtn:hover{background:var(--extra-blue-dark)!important;border-color:var(--extra-blue-dark)!important}
+#pageSelect{appearance:auto;min-width:112px;padding:9px 32px 9px 12px!important;border:1px solid #cbd5e1!important;border-radius:9px!important;background:#f3f4f6!important;color:#374151!important;font:inherit;font-size:13px;font-weight:600;outline:none}
+#pageSelect:focus{border-color:#9ca3af!important;box-shadow:0 0 0 3px rgba(107,114,128,.12)}
+@media(max-width:600px){.treatment-scroll-tools{right:12px;gap:8px}.treatment-scroll-tools button{width:42px;height:42px;min-width:42px}}
+@media print{.treatment-scroll-tools{display:none!important}}

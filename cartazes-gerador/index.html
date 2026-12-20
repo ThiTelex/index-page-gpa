@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gerador de Cartazes</title>
 <link rel="icon" href="logo.ico">
-<link rel="stylesheet" href="style.css?v=112">
+<link rel="stylesheet" href="style.css?v=113">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
@@ -211,6 +211,7 @@
   </div>
   <div class="table-wrap"><table id="dataTable"></table></div>
   <div class="page-nav treatment-nav"><button class="secondary" data-prev="entrada"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> RETROCEDER</button><div class="treatment-actions"><button class="secondary treatment-clear" id="clearAllQty" type="button"><span class="material-symbols-rounded" aria-hidden="true">clear_all</span> ZERAR CARTAZ</button><button class="secondary treatment-clear" id="clearRegularQty" type="button"><span class="material-symbols-rounded" aria-hidden="true">clear_all</span> ZERAR REGULAR</button><button class="primary" data-next="cartazes"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span> AVANÇAR</button></div></div>
+  <div class="treatment-scroll-tools" aria-label="Navegação rápida da lista"><button type="button" id="treatmentScrollTop" title="Ir para o topo" aria-label="Ir para o topo"><span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span></button><button type="button" id="treatmentScrollBottom" title="Ir para o final" aria-label="Ir para o final"><span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span></button></div>
 </section>
 
 <section id="cartazes" class="page">
@@ -235,7 +236,7 @@
 
 <section id="impressao" class="page">
   <div class="section-head"><div><h2>Pré-visualização de impressão</h2><p id="printFormatDescription">A4 horizontal • 8 cartazes A7 por página.</p></div>
-  <button class="primary" id="printBtn"><span class="material-symbols-rounded" aria-hidden="true">print</span> Imprimir</button></div>
+  <button class="secondary" id="printBtn"><span class="material-symbols-rounded" aria-hidden="true">print</span> Imprimir</button></div>
   <div class="print-format-selector" role="group" aria-label="Formato do cartaz"><button type="button" class="format-choice active" data-format="A7" aria-pressed="true">A7</button><button type="button" class="format-choice" data-format="A6" aria-pressed="false">A6</button></div>
   <div class="print-controls">
     <button id="prevPage" type="button" aria-label="Página anterior"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span></button>
@@ -243,7 +244,7 @@
     <button id="nextPage" type="button" aria-label="Próxima página"><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button>
     <span id="pageInfo"></span>
     <div class="print-actions">
-      <button id="printAllBtn" type="button"><span class="material-symbols-rounded" aria-hidden="true">print</span> Imprimir todas as páginas</button>
+      <button class="primary" id="printAllBtn" type="button"><span class="material-symbols-rounded" aria-hidden="true">print</span> Imprimir todas as páginas</button>
     </div>
   </div>
   <div id="printArea" class="a4"></div>
@@ -260,6 +261,6 @@
 </section>
 </main>
 <footer>© 2026 By Thiago Teles</footer>
-<script src="app.js?v=112"></script>
+<script src="app.js?v=113"></script>
 </body>
 </html>
