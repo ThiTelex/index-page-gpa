@@ -1,3 +1,11 @@
+# Gerador de Cartazes — v112
+
+- Base funcional: v107 estável.
+- Mantida a impressão COD v111, incluindo agrupamento por Nome Subcateg., quebra entre linhas completas e paginação.
+- Corrigida somente a pré-visualização em tela: cartões em grade com categoria, descrição, SVG Code 39 e PLU.
+- Regras específicas limitadas a `@media screen`; não alteram a impressão.
+- A6/A7 e demais fluxos preservados.
+
 ## v111 — COD: quebra de página e subcategorias
 
 - Base integral: v107 estável.
