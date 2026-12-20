@@ -1,3 +1,9 @@
+## v106 — correção de compatibilidade da importação e cache
+
+- Restaura `#codTable` como âncora oculta de compatibilidade para versões antigas do JavaScript em cache.
+- Adiciona versionamento `?v=106` aos arquivos locais CSS e JS para evitar mistura de versões após publicação.
+- Mantém a pré-visualização COD em cartões e a paginação A4 da v105.
+
 ## v105 — correção das quebras de página e pré-visualização COD
 
 - Paginação COD calculada por linhas efetivas da grade de 4 colunas; o cabeçalho de cada categoria também é contabilizado, evitando que uma linha de cartões ultrapasse a área útil da folha.

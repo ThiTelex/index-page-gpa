@@ -674,7 +674,12 @@ function renderCOD(){
   }
   pushPage();
   const total=pages.length||1;
-  $("codPrintArea").innerHTML=pages.map((items,i)=>
+  const codPreview=$("codPrintArea");
+  if(!codPreview) {
+    console.error("Área de pré-visualização COD não encontrada (#codPrintArea).");
+    return;
+  }
+  codPreview.innerHTML=pages.map((items,i)=>
     `<section class="cod-print-page"><div class="cod-print-grid">${items.join("")}</div><div class="cod-print-page-number">${i+1}/${total}</div></section>`
   ).join("");
 }
