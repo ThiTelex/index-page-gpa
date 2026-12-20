@@ -666,7 +666,7 @@ function renderCOD(){
       pageItems.push(`<div class="cod-print-category">${esc(cat)}</div>`);
       last=cat;
     }
-    pageItems.push(`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,28)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`);
+    pageItems.push(`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,28,true)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`);
     pageCount++;
   }
   if(pageItems.length) pages.push(pageItems);
@@ -696,12 +696,12 @@ const CODE39={
   "U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn","X":"nwnnwnnnw","Y":"wwnnwnnnn","Z":"nwwnwnnnn",
   "-":"nwnnnnwnw",".":"wwnnnnwnn"," ":"nwwnnnwnn","$":"nwnwnwnnn","/":"nwnwnnnwn","+":"nwnnnwnwn","%":"nnnwnwnwn","*":"nwnnwnwnn"
 };
-function code39SVG(value,width=220,height=44){
+function code39SVG(value,width=220,height=44,preserveRatio=false){
   const text=`*${String(value).toUpperCase()}*`;
   let units=0; for(const ch of text){const p=CODE39[ch]||CODE39[" "]; for(const c of p)units+=c==="w"?3:1; units+=1;}
   const quiet=10, total=units+quiet*2, scale=Math.max(1,width/total);
   let x=quiet*scale, bars=[];
   for(const ch of text){const p=CODE39[ch]||CODE39[" "]; for(let i=0;i<p.length;i++){const w=(p[i]==="w"?3:1)*scale; if(i%2===0)bars.push(`<rect x="${x.toFixed(2)}" y="0" width="${w.toFixed(2)}" height="${height}"/>`); x+=w;} x+=scale;}
   const vb=total*scale;
-  return `<svg class="barcode-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb.toFixed(2)} ${height}" width="100%" height="${height}" preserveAspectRatio="none" aria-label="Code 39 ${String(value)}"><rect width="100%" height="100%" fill="white"/>${bars.join("")}</svg>`;
+  return `<svg class="barcode-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb.toFixed(2)} ${height}" width="100%" height="${height}" preserveAspectRatio="${preserveRatio?"xMidYMid meet":"none"}" aria-label="Code 39 ${String(value)}"><rect width="100%" height="100%" fill="white"/>${bars.join("")}</svg>`;
 }

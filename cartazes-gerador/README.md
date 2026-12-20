@@ -1,3 +1,12 @@
+## v104 — correção definitiva da impressão COD A4
+
+- Isolada a impressão COD em uma página A4 retrato nomeada, evitando conflito com regras antigas de orientação e dimensões.
+- A área de impressão COD passa a ocupar a largura física útil da folha, com grade de 4 colunas e cartões mais largos.
+- Descrições dos produtos podem quebrar em mais de uma linha, sem reticências ou corte forçado no fim da linha.
+- SVG Code 39 passa a preservar a proporção e centralizar o código dentro da área disponível.
+- Mantida a numeração de páginas no formato página atual/total.
+- Alterações restritas ao COD; regras de impressão A6 e A7 dos cartazes não foram modificadas.
+
 ## v100.3 — correção da impressão A7/A6
 
 - Corrigida a impressão A7 para A4 horizontal, com grade de 4 colunas × 2 linhas (8 cartazes por folha).
