@@ -652,14 +652,24 @@ function renderCOD(){
   }
   html+='</tbody>';
   $("codTable").innerHTML=html;
-  // A grade compacta continua separada para impressão do COD, mas segue a mesma ordenação.
-  let grid="",last=null;
-  for(const r of a){
-    const cat=String(r.category||"Sem categoria").trim()||"Sem categoria";
-    if(cat!==last){grid+=`<div class="cod-print-category">${esc(cat)}</div>`;last=cat;}
-    grid+=`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,28)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`;
-  }
-  $("codPrintArea").innerHTML=grid;
+  // Impressão COD: páginas A4 horizontais com grade fixa de 5 x 4 cartões.
+  const perPage=20;
+  const pages=[];
+  for(let i=0;i<a.length;i+=perPage) pages.push(a.slice(i,i+perPage));
+  if(!pages.length) pages.push([]);
+  const total=pages.length;
+  $("codPrintArea").innerHTML=pages.map((items,index)=>{
+    const cards=items.map(r=>`<div class="cod-print-item">
+      <div class="cod-print-category">${esc(r.category||"Sem categoria")}</div>
+      <div class="cod-print-desc">${esc(r.desc||"")}</div>
+      ${code39SVG(String(r.plu),190,34)}
+      <div class="cod-print-plu">PLU ${esc(r.plu)}</div>
+    </div>`).join("");
+    return `<section class="cod-print-page">
+      <div class="cod-print-grid">${cards}</div>
+      <div class="cod-print-page-number">${index+1}/${total}</div>
+    </section>`;
+  }).join("");
 }
 
 function printAllSections(){
