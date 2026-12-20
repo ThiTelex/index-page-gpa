@@ -67,16 +67,157 @@
   body.printing-cod main>#cod{display:block!important;width:297mm!important;max-width:none!important;min-height:210mm!important;padding:5mm!important;margin:0!important}
   body.printing-cod, body.printing-cod html{width:297mm!important;min-height:210mm!important}
   body.printing-cod #cod .table-wrap{display:none!important}
-  body.printing-cod #codPrintArea{position:absolute;left:-100000px;top:0;visibility:hidden}
-.cod-print-page{width:297mm;height:210mm;box-sizing:border-box;background:#fff;padding:7mm 8mm 12mm;position:relative;break-after:page;page-break-after:always;overflow:hidden}
-.cod-print-page:last-child{break-after:auto;page-break-after:auto}
-.cod-print-grid{height:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:3mm}
-.cod-print-item{min-width:0;min-height:0;box-sizing:border-box;border:1px solid #999;padding:2mm;display:flex;flex-direction:column;align-items:stretch;justify-content:center;overflow:hidden}
-.cod-print-category{font-size:6.5pt;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1mm}
-.cod-print-desc{font-size:8pt;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.3em}
-.cod-print-item .barcode-svg{display:block;width:100%;height:10mm;max-height:10mm;margin:1mm 0}
-.cod-print-plu{font-size:7pt;font-weight:800;line-height:1}
-.cod-print-page-number{position:absolute;bottom:3mm;right:8mm;font-size:8pt;font-weight:700}
+  body.printing-cod #codPrintArea{position:static!important;visibility:visible!important;display:grid!important;width:287mm!important;min-height:200mm!important;grid-template-columns:repeat(5,1fr)!important;grid-auto-rows:14mm!important;gap:2mm!important;padding:0!important}
+  body.printing-cod #codPrintArea .cod-print-category{grid-column:1/-1!important}
+  body.printing-cod #codPrintArea .cod-print-item{break-inside:avoid;page-break-inside:avoid}
+  body.printing-cod #codPrintArea .barcode-svg{height:7mm!important}
+  body.printing-cod #codPrintArea .cod-print-desc{font-size:6pt!important}
+
+}
+
+
+/* v7: preserva a paginação/Imprimir todas e corrige o COD. */
+.cod-desc{font-weight:700;white-space:normal!important;min-width:0}
+.cod-plu{font-weight:800;font-variant-numeric:tabular-nums}
+.cod-category td{font-weight:900;background:#eef2f7;border-top:2px solid #9ca3af;padding:7px 10px}
+@media print{
+  /* Impressão de uma única página: nunca pedir uma página adicional ao navegador. */
+    body.printing-cod #cod table{table-layout:fixed}
+  body.printing-cod #cod th:nth-child(1),body.printing-cod #cod td:nth-child(1){width:52%}
+  body.printing-cod #cod th:nth-child(2),body.printing-cod #cod td:nth-child(2){width:38%}
+  body.printing-cod #cod th:nth-child(3),body.printing-cod #cod td:nth-child(3){width:10%}
+  body.printing-cod #cod .cod-category td{padding-top:4px;padding-bottom:4px}
+  body.printing-cod #cod td{padding:5px 7px;vertical-align:middle}
+  body.printing-cod #cod .barcode-svg{height:42px!important;width:100%!important;max-width:260px}
+  body.printing-cod #codPrintArea .cod-print-item{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* v8 - somente Imprimir e Imprimir todas; a paginação continua apenas na pré-visualização. */
+.cod-print-desc{font-size:8pt!important;font-weight:800!important;white-space:normal!important;overflow:hidden;text-overflow:ellipsis}
+.cod-print-plu{font-size:6.5pt!important;font-weight:400!important;margin-top:.5mm}
+
+
+/* Modelo A7: hierarquia visual conforme o modelo físico enviado. */
+.cartaz{padding:9px 12px!important;gap:0!important}
+.cart-top{flex:0 0 auto}
+.cart-desc{font-size:14px;font-weight:800;line-height:1.12;margin-top:24px;min-height:42px}
+.cart-pricing{margin-top:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cart-pricing .from{align-self:flex-start;text-decoration:line-through;color:#666;font-size:12px;margin-bottom:10px}
+.promo-box{width:100%;background:#202124;color:#fff;font-size:22px;font-weight:900;line-height:1;padding:12px 6px;margin-bottom:7px}
+.promo-phrase{font-size:12px;color:#666;font-weight:700;line-height:1.1;margin-bottom:9px;text-transform:uppercase}
+.cart-pricing .price{font-size:42px;font-weight:950;line-height:.9;white-space:nowrap}
+.cart-code{margin-top:auto;padding-top:18px}
+.cart-code .plu{font-size:9px;margin-bottom:2px}
+.cart-code .barcode-svg{height:34px!important}
+.no-de-por .cart-pricing{justify-content:center;margin-top:0;flex:1}
+.no-de-por .cart-code{margin-top:12px}
+.has-de-por .cart-pricing{margin-top:4px}
+@media print{
+  .cartaz{border:0!important}
+  .promo-box{background:#202124!important;color:#fff!important}
+}
+
+
+/* v10: preços promocionais com DE/POR em tamanho discreto e uniforme. */
+.cart-pricing .de-price,.cart-pricing .por-price{align-self:flex-start;color:#202124;font-size:12px;font-weight:500;line-height:1.2;margin:2px 0}
+.cart-pricing .de-price s{color:#666}
+.cart-pricing .de-price span,.cart-pricing .por-price span{font-weight:600}
+.cart-pricing .por-price{margin-top:3px}
+.cart-pricing .price{font-size:42px;font-weight:950;line-height:.9;white-space:nowrap}
+@media print{.cart-pricing .de-price,.cart-pricing .por-price{font-size:12px!important}}
+
+
+/* v11: DE/POR seguem exatamente as colunas G/H/I/T da regra legada do Excel. */
+.cart-pricing .de-price,.cart-pricing .por-price{font-size:12px!important;font-weight:500!important;line-height:1.2!important;align-self:flex-start!important}
+.cart-pricing .de-price span,.cart-pricing .por-price span{font-size:12px!important;font-weight:500!important}
+.cart-pricing .por-price{margin-top:3px!important}
+.promo-box{font-size:22px!important;font-weight:900!important}
+@media print{.cart-pricing .de-price,.cart-pricing .por-price,.cart-pricing .de-price span,.cart-pricing .por-price span{font-size:12px!important}}
+
+
+/* v13: POR com leitura melhor e preços Result tolerantes a variações de cabeçalho. */
+.cart-pricing .de-price{font-size:12px!important;font-weight:500!important}
+.cart-pricing .por-price{font-size:16px!important;font-weight:700!important;line-height:1.2!important}
+.cart-pricing .de-price span{font-size:12px!important;font-weight:500!important}
+.cart-pricing .por-price span{font-size:12px!important;font-weight:500!important}
+@media print{.cart-pricing .de-price{font-size:12px!important}.cart-pricing .por-price{font-size:16px!important}.cart-pricing .de-price span,.cart-pricing .por-price span{font-size:12px!important}}
+
+/* v14: o valor do POR tem exatamente a mesma presença visual do preço regular. */
+.cart-pricing .por-price{
+  font-family:"Montserrat",Arial,sans-serif!important;
+  font-size:42px!important;
+  font-weight:950!important;
+  line-height:.9!important;
+  white-space:nowrap!important;
+}
+.cart-pricing .por-price span{
+  font-family:"Montserrat",Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+}
+@media print{
+  .cart-pricing .por-price{
+    font-family:"Montserrat",Arial,sans-serif!important;
+    font-size:42px!important;
+    font-weight:950!important;
+    line-height:.9!important;
+  }
+  .cart-pricing .por-price span{
+    font-size:12px!important;
+    font-weight:500!important;
+  }
+}
+
+/* v15: DE em cartazes com DE/POR */
+.cart-pricing .de-price{
+  font-family:"Montserrat",Arial,sans-serif!important;
+  font-size:24px!important;
+  font-weight:950!important;
+  line-height:.9!important;
+  white-space:nowrap!important;
+}
+.cart-pricing .de-price span{
+  font-family:"Montserrat",Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+}
+@media print{
+  .cart-pricing .de-price{
+    font-family:"Montserrat",Arial,sans-serif!important;
+    font-size:24px!important;
+    font-weight:950!important;
+    line-height:.9!important;
+  }
+  .cart-pricing .de-price span{
+    font-size:12px!important;
+    font-weight:500!important;
+  }
+}
+
+
+/* v16: validade das ofertas abaixo do preço POR. */
+.validity-phrase{
+  width:100%;
+  margin-top:8px;
+  text-align:center;
+  font-family:"Montserrat",Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  line-height:1.15!important;
+  color:#202124;
+}
+@media print{.validity-phrase{font-size:12px!important;font-weight:400!important}}
+
+
+/* v17: identidade Extra Mercado + fluxo controlado */
+:root{--extra-red:#e1251b;--extra-blue:#0067b1;--extra-blue-dark:#00528d;--extra-red-dark:#b91c16;--ink:#202124}
+header{background:var(--extra-red)!important;min-height:76px;height:auto!important;padding:8px 28px!important}
+.header-brand{display:flex;align-items:center;gap:16px;min-width:0}.brand-logo{width:132px;height:auto;display:block;object-fit:contain}.brand-copy{min-width:0}.brand{font-size:22px!important}.subtitle{color:#fff!important;opacity:.9}.status{border-color:rgba(255,255,255,.55)!important;background:rgba(0,0,0,.12);color:#fff}
+.steps{background:#fff!important}.step.active{background:var(--extra-blue)!important;color:#fff!important}.step:not(.active):hover{background:#eaf4fb}.step.locked{opacity:.45;cursor:not-allowed}.step:disabled{pointer-events:none}
+.primary{background:var(--extra-blue)!important}.primary:hover{background:var(--extra-blue-dark)!important}.secondary{background:var(--extra-red)!important;color:#fff!important}.secondary:hover{background:var(--extra-red-dark)!important}
+.page-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #e5e7eb}.page-nav button{min-width:150px;text-transform:uppercase;letter-spacing:.3px}.page-nav button:only-child{margin-left:auto}
 @media(max-width:800px){header{padding:8px 14px!important}.brand-logo{width:108px}.header-brand{gap:10px}.brand{font-size:18px!important}.brand span{font-size:10px!important}.subtitle{display:none}.page-nav button{min-width:125px}}
 
 footer{max-width:1300px;margin:0 auto;padding:18px 28px 24px;text-align:center;color:#6b7280;font-size:12px}
@@ -1519,17 +1660,148 @@ body.format-a6 #impressao .cart-pricing{
 }
 
 
-/* v101.1 — COD: A4 horizontal, margens controladas e paginação explícita */
-@media print{
-  @page { size: A4 landscape; margin: 0 }
-  body.printing-cod{margin:0!important;padding:0!important;background:#fff!important}
-  body.printing-cod *{box-sizing:border-box}
-  body.printing-cod main>#cod{display:block!important;width:297mm!important;max-width:297mm!important;min-height:0!important;margin:0!important;padding:0!important}
-  body.printing-cod #cod .table-wrap{display:none!important}
-  body.printing-cod #codPrintArea{position:static!important;left:auto!important;top:auto!important;visibility:visible!important;display:block!important;width:297mm!important;margin:0!important;padding:0!important}
-  body.printing-cod #codPrintArea .cod-print-page{display:block!important;width:297mm!important;height:210mm!important;min-height:210mm!important;margin:0!important;padding:7mm 8mm 12mm!important;break-after:page!important;page-break-after:always!important;overflow:hidden!important}
-  body.printing-cod #codPrintArea .cod-print-page:last-child{break-after:auto!important;page-break-after:auto!important}
-  body.printing-cod #codPrintArea .cod-print-grid{display:grid!important;width:281mm!important;height:191mm!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;gap:3mm!important}
-  body.printing-cod #codPrintArea .cod-print-item{break-inside:avoid!important;page-break-inside:avoid!important;overflow:hidden!important}
-  body.printing-cod #codPrintArea .cod-print-desc{font-size:8pt!important;white-space:normal!important}
+/* v102 — impressão COD: área segura A4 retrato, sem corte lateral/superior,
+   com paginação explícita página atual/total. */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  body.printing-cod {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-cod main {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-cod main > #cod {
+    display: block !important;
+    width: 194mm !important;
+    max-width: 194mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.printing-cod #cod .section-head,
+  body.printing-cod #cod .table-wrap,
+  body.printing-cod #cod .page-nav {
+    display: none !important;
+  }
+  body.printing-cod #codPrintArea {
+    display: block !important;
+    position: static !important;
+    visibility: visible !important;
+    width: 194mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-page {
+    position: relative !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 194mm !important;
+    height: 280mm !important;
+    min-height: 280mm !important;
+    max-height: 280mm !important;
+    margin: 0 !important;
+    padding: 2mm 1mm 10mm !important;
+    overflow: hidden !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-page:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-grid {
+    display: grid !important;
+    width: 192mm !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-auto-rows: 24mm !important;
+    column-gap: 1.5mm !important;
+    row-gap: 1.5mm !important;
+    align-content: start !important;
+    box-sizing: border-box !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-category {
+    grid-column: 1 / -1 !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    padding: 1mm 0 .5mm !important;
+    margin: 0 !important;
+    border-bottom: .25mm solid #555 !important;
+    font-size: 8pt !important;
+    line-height: 1.1 !important;
+    font-weight: 800 !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-item {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    height: 24mm !important;
+    min-width: 0 !important;
+    min-height: 24mm !important;
+    max-height: 24mm !important;
+    padding: 1mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border: .2mm solid #888 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-desc {
+    display: block !important;
+    width: 100% !important;
+    max-height: 7mm !important;
+    margin: 0 0 1mm !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    font-size: 6.5pt !important;
+    line-height: 1.05 !important;
+    text-align: center !important;
+  }
+  body.printing-cod #codPrintArea .barcode-svg {
+    display: block !important;
+    width: 100% !important;
+    max-width: 33mm !important;
+    height: 8mm !important;
+    max-height: 8mm !important;
+    flex: 0 0 8mm !important;
+    overflow: visible !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-plu {
+    width: 100% !important;
+    margin-top: .5mm !important;
+    font-size: 6pt !important;
+    line-height: 1 !important;
+    text-align: center !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-page-number {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 2mm !important;
+    text-align: center !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+  }
 }

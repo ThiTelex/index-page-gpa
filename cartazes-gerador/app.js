@@ -652,24 +652,27 @@ function renderCOD(){
   }
   html+='</tbody>';
   $("codTable").innerHTML=html;
-  // Impressão COD: páginas A4 horizontais com grade fixa de 5 x 4 cartões.
-  const perPage=20;
+
+  // Impressão COD paginada em folhas A4 retrato, com margem segura.
+  // Cada página recebe até 35 códigos (7 linhas x 5 colunas), preservando a categoria.
+  const perPage=35;
   const pages=[];
-  for(let i=0;i<a.length;i+=perPage) pages.push(a.slice(i,i+perPage));
-  if(!pages.length) pages.push([]);
-  const total=pages.length;
-  $("codPrintArea").innerHTML=pages.map((items,index)=>{
-    const cards=items.map(r=>`<div class="cod-print-item">
-      <div class="cod-print-category">${esc(r.category||"Sem categoria")}</div>
-      <div class="cod-print-desc">${esc(r.desc||"")}</div>
-      ${code39SVG(String(r.plu),190,34)}
-      <div class="cod-print-plu">PLU ${esc(r.plu)}</div>
-    </div>`).join("");
-    return `<section class="cod-print-page">
-      <div class="cod-print-grid">${cards}</div>
-      <div class="cod-print-page-number">${index+1}/${total}</div>
-    </section>`;
-  }).join("");
+  let pageItems=[], pageCount=0, last=null;
+  for(const r of a){
+    const cat=String(r.category||"Sem categoria").trim()||"Sem categoria";
+    if(pageCount>=perPage){pages.push(pageItems);pageItems=[];pageCount=0;last=null;}
+    if(cat!==last){
+      pageItems.push(`<div class="cod-print-category">${esc(cat)}</div>`);
+      last=cat;
+    }
+    pageItems.push(`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,28)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`);
+    pageCount++;
+  }
+  if(pageItems.length) pages.push(pageItems);
+  const total=pages.length||1;
+  $("codPrintArea").innerHTML=pages.map((items,i)=>
+    `<section class="cod-print-page"><div class="cod-print-grid">${items.join("")}</div><div class="cod-print-page-number">${i+1}/${total}</div></section>`
+  ).join("");
 }
 
 function printAllSections(){
