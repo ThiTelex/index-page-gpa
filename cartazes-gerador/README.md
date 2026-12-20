@@ -1,27 +1,3 @@
-## v106 — correção de compatibilidade da importação e cache
-
-- Restaura `#codTable` como âncora oculta de compatibilidade para versões antigas do JavaScript em cache.
-- Adiciona versionamento `?v=106` aos arquivos locais CSS e JS para evitar mistura de versões após publicação.
-- Mantém a pré-visualização COD em cartões e a paginação A4 da v105.
-
-## v105 — correção das quebras de página e pré-visualização COD
-
-- Paginação COD calculada por linhas efetivas da grade de 4 colunas; o cabeçalho de cada categoria também é contabilizado, evitando que uma linha de cartões ultrapasse a área útil da folha.
-- Limite de 10 linhas de grade por A4, com espaço reservado para a numeração no rodapé.
-- Pré-visualização COD agora usa os mesmos cartões quadrados, código de barras, descrição e PLU da impressão, com uma folha A4 por página.
-- Removida a tabela em lista da tela COD para eliminar a diferença entre prévia e impressão.
-- Alterações restritas ao COD; regras de impressão A6/A7 dos cartazes não foram modificadas.
-- Base: v104.
-
-## v104 — correção definitiva da impressão COD A4
-
-- Isolada a impressão COD em uma página A4 retrato nomeada, evitando conflito com regras antigas de orientação e dimensões.
-- A área de impressão COD passa a ocupar a largura física útil da folha, com grade de 4 colunas e cartões mais largos.
-- Descrições dos produtos podem quebrar em mais de uma linha, sem reticências ou corte forçado no fim da linha.
-- SVG Code 39 passa a preservar a proporção e centralizar o código dentro da área disponível.
-- Mantida a numeração de páginas no formato página atual/total.
-- Alterações restritas ao COD; regras de impressão A6 e A7 dos cartazes não foram modificadas.
-
 ## v100.3 — correção da impressão A7/A6
 
 - Corrigida a impressão A7 para A4 horizontal, com grade de 4 colunas × 2 linhas (8 cartazes por folha).

@@ -643,46 +643,42 @@ function renderCOD(){
     const ca=String(x.category||"Sem categoria").trim().localeCompare(String(y.category||"Sem categoria").trim(),"pt-BR",{sensitivity:"base"});
     if(ca!==0)return ca;
     return String(x.desc||"").localeCompare(String(y.desc||""),"pt-BR",{sensitivity:"base"});
-  }).slice(0,1000);
+  });
+  let html='<thead><tr><th>DESCRIÇÃO</th><th>CÓDIGO DE BARRAS</th><th>PLU</th></tr></thead><tbody>';
+  let lastCat=null;
+  for(const r of a.slice(0,1000)){
+    const cat=String(r.category||"Sem categoria").trim()||"Sem categoria";
+    if(cat!==lastCat){html+=`<tr class="cod-category"><td colspan="3">${esc(cat)}</td></tr>`;lastCat=cat;}
+    html+=`<tr><td class="cod-desc">${esc(r.desc||"")}</td><td class="code39-cell">${code39SVG(String(r.plu),260,42)}</td><td class="cod-plu">${esc(r.plu)}</td></tr>`;
+  }
+  html+='</tbody>';
+  const codTableEl=$("codTable");
+  if(codTableEl) codTableEl.innerHTML=html;
 
-  // Paginação por linhas reais da grade (4 colunas). O cabeçalho da categoria
-  // também consome uma linha, evitando que o navegador divida uma linha de cartões.
-  const columns=4, maxRows=10, pages=[];
-  let pageItems=[], usedRows=0;
-  const pushPage=()=>{if(pageItems.length){pages.push(pageItems);pageItems=[];usedRows=0;}};
-  const groups=[];
+  // Impressão COD paginada em folhas A4 retrato, com margem segura.
+  // Cada página recebe até 35 códigos (7 linhas x 5 colunas), preservando a categoria.
+  const perPage=35;
+  const pages=[];
+  let pageItems=[], pageCount=0, last=null;
   for(const r of a){
     const cat=String(r.category||"Sem categoria").trim()||"Sem categoria";
-    let g=groups[groups.length-1];
-    if(!g||g.category!==cat){g={category:cat,items:[]};groups.push(g)}
-    g.items.push(r);
-  }
-  for(const group of groups){
-    let offset=0;
-    while(offset<group.items.length){
-      if(maxRows-usedRows<2)pushPage();
-      const availableRows=maxRows-usedRows-1; // reserva uma linha para o título da categoria
-      const capacity=availableRows*columns;
-      const chunk=group.items.slice(offset,offset+capacity);
-      if(!chunk.length){pushPage();continue;}
-      pageItems.push(`<div class="cod-print-category">${esc(group.category)}</div>`);
-      pageItems.push(...chunk.map(r=>`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,28,true)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`));
-      usedRows+=1+Math.ceil(chunk.length/columns);
-      offset+=chunk.length;
-      if(offset<group.items.length)pushPage();
+    if(pageCount>=perPage){pages.push(pageItems);pageItems=[];pageCount=0;last=null;}
+    if(cat!==last){
+      pageItems.push(`<div class="cod-print-category">${esc(cat)}</div>`);
+      last=cat;
     }
+    pageItems.push(`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,28)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`);
+    pageCount++;
   }
-  pushPage();
+  if(pageItems.length) pages.push(pageItems);
   const total=pages.length||1;
-  const codPreview=$("codPrintArea");
-  if(!codPreview) {
-    console.error("Área de pré-visualização COD não encontrada (#codPrintArea).");
-    return;
-  }
-  codPreview.innerHTML=pages.map((items,i)=>
+  const codPrintEl=$("codPrintArea");
+  if(!codPrintEl) { console.error("Área COD não encontrada (#codPrintArea)."); return; }
+  codPrintEl.innerHTML=pages.map((items,i)=>
     `<section class="cod-print-page"><div class="cod-print-grid">${items.join("")}</div><div class="cod-print-page-number">${i+1}/${total}</div></section>`
   ).join("");
 }
+
 function printAllSections(){
   applyPrintPageRule();
   if(!carts.length){alert("Gere os cartazes primeiro.");return}
@@ -703,12 +699,12 @@ const CODE39={
   "U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn","X":"nwnnwnnnw","Y":"wwnnwnnnn","Z":"nwwnwnnnn",
   "-":"nwnnnnwnw",".":"wwnnnnwnn"," ":"nwwnnnwnn","$":"nwnwnwnnn","/":"nwnwnnnwn","+":"nwnnnwnwn","%":"nnnwnwnwn","*":"nwnnwnwnn"
 };
-function code39SVG(value,width=220,height=44,preserveRatio=false){
+function code39SVG(value,width=220,height=44){
   const text=`*${String(value).toUpperCase()}*`;
   let units=0; for(const ch of text){const p=CODE39[ch]||CODE39[" "]; for(const c of p)units+=c==="w"?3:1; units+=1;}
   const quiet=10, total=units+quiet*2, scale=Math.max(1,width/total);
   let x=quiet*scale, bars=[];
   for(const ch of text){const p=CODE39[ch]||CODE39[" "]; for(let i=0;i<p.length;i++){const w=(p[i]==="w"?3:1)*scale; if(i%2===0)bars.push(`<rect x="${x.toFixed(2)}" y="0" width="${w.toFixed(2)}" height="${height}"/>`); x+=w;} x+=scale;}
   const vb=total*scale;
-  return `<svg class="barcode-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb.toFixed(2)} ${height}" width="100%" height="${height}" preserveAspectRatio="${preserveRatio?"xMidYMid meet":"none"}" aria-label="Code 39 ${String(value)}"><rect width="100%" height="100%" fill="white"/>${bars.join("")}</svg>`;
+  return `<svg class="barcode-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb.toFixed(2)} ${height}" width="100%" height="${height}" preserveAspectRatio="none" aria-label="Code 39 ${String(value)}"><rect width="100%" height="100%" fill="white"/>${bars.join("")}</svg>`;
 }
