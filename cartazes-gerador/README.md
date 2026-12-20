@@ -1,9 +1,13 @@
-## v110 — COD A4 horizontal: correção de cache e área de impressão
+## v111 — COD: quebra de página e subcategorias
 
-- Corrigido o versionamento dos assets no index.html: app.js?v=110 e style.css?v=110. A v109 ainda apontava para v108 e podia carregar o JavaScript antigo em cache.
-- Regra final de impressão COD consolidada no fim do CSS para sobrepor regras legadas conflitantes.
-- A4 paisagem com 5 mm de margem e área útil de 287 × 200 mm.
-- Grade de cinco colunas, cartões de 39 mm e paginação X/Y visível.
-- Pré-visualização, importação e formatos A6/A7 mantidos sem alteração intencional.
+- Base integral: v107 estável.
+- A categoria COD passa a usar a coluna `Nome Subcateg.` (com aliases de cabeçalho); no PBi, `NOM_SUBCATEG` tem prioridade.
+- Mantida a ordenação alfabética por categoria e por descrição.
+- Paginação COD calculada por altura e por linhas completas de cinco cartões.
+- Um cartão/linha não é dividido entre páginas.
+- Quando uma subcategoria continua na página seguinte, seu título não é repetido.
+- Numeração de páginas X/Y preservada.
+- Pré-visualização COD da v107 preservada.
+- Não foram intencionalmente alteradas importação, tratamento geral ou regras A6/A7.
 
-Validação: node --check e integridade do ZIP. A impressão real ainda precisa ser conferida no navegador/PDF.
+Validação automatizada: sintaxe JavaScript e integridade do ZIP.

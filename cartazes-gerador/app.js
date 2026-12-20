@@ -369,7 +369,7 @@ function zebrinhaValidityPhrase(r){
   return `Oferta válida de ${today} a ${end} ou enquanto durar nossos estoques`;
 }
 function normalize(){
- if(source==="Result"){rows=rows.map(r=>{const dyn=Number(val(r,["Cod. Dinâmica","COD DINAMICA","Código Dinâmica"]))||10; const deResult=calcDeResult(r,dyn); const porResult=calcPorResult(r,dyn); return {raw:r,category:val(r,["Nome Categ.","Nome Categoria","NOME CATEG.","Categoria"]),depto:val(r,["Depto.","Depto","DEPTO.","Departamento"]),deptName:val(r,["Nome Depto.","Nome Depto","NOME DEPTO.","Nome Departamento"]),plu:val(r,["PLU","Plu","plu"]),desc:val(r,["Descrição PLU","Descricao PLU","Descrição","DESCRIÇÃO"]),qtd:Number(val(r,["Quantidade Coletada","Quantidade","QTD"]))||1,cartazQty:Number(val(r,["Quantidade Coletada","Quantidade","QTD"]))||1,dyn,dynName:val(r,["Dinâmica","DINAMICA"]),de:deResult,por:porResult,fide:num(val(r,["Preço Fide/Promo","Preço Fidelidade","POR FIDE"])),ean:val(r,["EAN","Código EAN","CODIGO EAN"]),mensagemEtiqueta:val(r,["Mensagem Etiqueta","MENSAGEM ETIQUETA","Mensagem etiqueta"]),dataInicioFidePromo:val(r,["Data Inicio Fide/Promo","DATA INICIO FIDE/PROMO","Data Início Fide/Promo"]),dataFimFidePromo:val(r,["Data Fim Fide/Promo","DATA FIM FIDE/PROMO","Data Fim Fide/Promo"])} }).filter(r=>r.plu||r.desc)}
+ if(source==="Result"){rows=rows.map(r=>{const dyn=Number(val(r,["Cod. Dinâmica","COD DINAMICA","Código Dinâmica"]))||10; const deResult=calcDeResult(r,dyn); const porResult=calcPorResult(r,dyn); return {raw:r,category:val(r,["Nome Subcateg.","Nome Subcategoria","NOME SUBCATEG.","NOM_SUBCATEG","Nome Subcateg","Subcategoria","SUBCATEGORIA"]),depto:val(r,["Depto.","Depto","DEPTO.","Departamento"]),deptName:val(r,["Nome Depto.","Nome Depto","NOME DEPTO.","Nome Departamento"]),plu:val(r,["PLU","Plu","plu"]),desc:val(r,["Descrição PLU","Descricao PLU","Descrição","DESCRIÇÃO"]),qtd:Number(val(r,["Quantidade Coletada","Quantidade","QTD"]))||1,cartazQty:Number(val(r,["Quantidade Coletada","Quantidade","QTD"]))||1,dyn,dynName:val(r,["Dinâmica","DINAMICA"]),de:deResult,por:porResult,fide:num(val(r,["Preço Fide/Promo","Preço Fidelidade","POR FIDE"])),ean:val(r,["EAN","Código EAN","CODIGO EAN"]),mensagemEtiqueta:val(r,["Mensagem Etiqueta","MENSAGEM ETIQUETA","Mensagem etiqueta"]),dataInicioFidePromo:val(r,["Data Inicio Fide/Promo","DATA INICIO FIDE/PROMO","Data Início Fide/Promo"]),dataFimFidePromo:val(r,["Data Fim Fide/Promo","DATA FIM FIDE/PROMO","Data Fim Fide/Promo"])} }).filter(r=>r.plu||r.desc)}
  else if(source==="PBi"){
    rows=rows.map(r=>{
      const dynName=String(val(r,["DINÂMICA","DINAMICA","Dinâmica"])||"").trim();
@@ -380,7 +380,7 @@ function normalize(){
      const dynInfo=parsePBiDynamic(dynName,de,promo);
      return {
        raw:r,
-       category:val(r,["DEPTO_NOVO","NOM_SUBCATEG","NOM_GRUPO"]),
+       category:val(r,["NOM_SUBCATEG","Nome Subcateg.","Nome Subcategoria","DEPTO_NOVO","NOM_GRUPO"]),
        depto:val(r,["DEPTO_NOVO"]),
        plu:val(r,["COD_PLU","PLU","Plu"]),
        desc:val(r,["NOM_PROD","DESCRICAO","Descrição","DESCRIÇÃO"]),
@@ -655,29 +655,30 @@ function renderCOD(){
   const codTableEl=$("codTable");
   if(codTableEl) codTableEl.innerHTML=html;
 
-  // Impressão COD A4 paisagem: cartões maiores em cinco colunas e paginação por altura real.
+  // Impressão COD v111: agrupar por Nome Subcateg. e quebrar somente entre linhas completas.
+  // Um cartão/linha de cinco produtos nunca é dividido entre folhas.
   const columns = 5;
-  const cardHeight = 39;       // mm
-  const rowGap = 2;            // mm
-  const headingHeight = 7;     // mm
-  const sectionGap = 3;        // mm
-  const usableHeight = 184;    // mm, reserva espaço para rodapé/paginação
+  const pageUsableHeight = 275; // A4 retrato: 297 mm menos margens/paginação
+  const cardRowHeight = 24;
+  const rowGap = 1.5;
+  const categoryHeadingHeight = 5;
+  const categoryBlockGap = 2;
   const pages = [];
-  let pageSections = [];
+  let pageBlocks = [];
   let usedHeight = 0;
 
-  const pushPage = () => {
-    if (pageSections.length) pages.push(pageSections);
-    pageSections = [];
+  const pushCodPage = () => {
+    if (pageBlocks.length) pages.push(pageBlocks);
+    pageBlocks = [];
     usedHeight = 0;
   };
 
   const groups = [];
   for (const r of a) {
-    const cat = String(r.category || "Sem categoria").trim() || "Sem categoria";
+    const category = String(r.category || "Sem categoria").trim() || "Sem categoria";
     let group = groups[groups.length - 1];
-    if (!group || group.category !== cat) {
-      group = { category: cat, items: [] };
+    if (!group || group.category !== category) {
+      group = { category, items: [] };
       groups.push(group);
     }
     group.items.push(r);
@@ -685,15 +686,26 @@ function renderCOD(){
 
   for (const group of groups) {
     let offset = 0;
+    let showHeading = true;
+
     while (offset < group.items.length) {
-      const gapBefore = pageSections.length ? sectionGap : 0;
-      let remaining = usableHeight - usedHeight - gapBefore;
-      let rowsFit = Math.floor((remaining - headingHeight + rowGap) / (cardHeight + rowGap));
+      const gapBefore = pageBlocks.length ? categoryBlockGap : 0;
+      const headingHeight = showHeading ? categoryHeadingHeight : 0;
+      const minHeight = gapBefore + headingHeight + cardRowHeight;
+
+      // Se não couber ao menos uma linha inteira, começa uma nova página.
+      if (usedHeight + minHeight > pageUsableHeight && pageBlocks.length) {
+        pushCodPage();
+      }
+
+      const currentGap = pageBlocks.length ? categoryBlockGap : 0;
+      const currentHeading = showHeading ? categoryHeadingHeight : 0;
+      const remainingHeight = pageUsableHeight - usedHeight - currentGap - currentHeading;
+      const rowsFit = Math.floor((remainingHeight + rowGap) / (cardRowHeight + rowGap));
 
       if (rowsFit < 1) {
-        pushPage();
-        remaining = usableHeight;
-        rowsFit = Math.floor((remaining - headingHeight + rowGap) / (cardHeight + rowGap));
+        pushCodPage();
+        continue;
       }
 
       const remainingItems = group.items.length - offset;
@@ -705,36 +717,41 @@ function renderCOD(){
       const cards = batch.map(r =>
         `<div class="cod-print-item">
           <div class="cod-print-desc">${esc(r.desc || "")}</div>
-          ${code39SVG(String(r.plu), 220, 46)}
+          ${code39SVG(String(r.plu), 150, 28)}
           <div class="cod-print-plu">PLU ${esc(r.plu)}</div>
         </div>`
       ).join("");
 
-      pageSections.push(
+      pageBlocks.push(
         `<section class="cod-print-category-block">
-          <div class="cod-print-category">${esc(group.category)}</div>
+          ${showHeading ? `<div class="cod-print-category">${esc(group.category)}</div>` : ""}
           <div class="cod-print-items-grid">${cards}</div>
         </section>`
       );
 
       const rowsUsed = Math.ceil(batch.length / columns);
-      usedHeight += gapBefore + headingHeight + rowsUsed * cardHeight + Math.max(0, rowsUsed - 1) * rowGap;
-      offset += take;
+      usedHeight += currentGap + currentHeading +
+        rowsUsed * cardRowHeight + Math.max(0, rowsUsed - 1) * rowGap;
 
-      if (offset < group.items.length) pushPage();
+      offset += take;
+      showHeading = false; // Se a categoria continuar na próxima folha, não repetir o título.
+
+      if (offset < group.items.length) {
+        pushCodPage();
+      }
     }
   }
 
-  if (pageSections.length) pages.push(pageSections);
+  if (pageBlocks.length) pages.push(pageBlocks);
   const total = pages.length || 1;
   const codPrintEl = $("codPrintArea");
   if (!codPrintEl) {
     console.error("Área COD não encontrada (#codPrintArea).");
     return;
   }
-  codPrintEl.innerHTML = pages.map((sections, i) =>
+  codPrintEl.innerHTML = pages.map((blocks, i) =>
     `<section class="cod-print-page">
-      <div class="cod-print-page-content">${sections.join("")}</div>
+      <div class="cod-print-page-content">${blocks.join("")}</div>
       <div class="cod-print-page-number">${i + 1}/${total}</div>
     </section>`
   ).join("");
