@@ -655,44 +655,88 @@ function renderCOD(){
   const codTableEl=$("codTable");
   if(codTableEl) codTableEl.innerHTML=html;
 
-  // Impressão COD A4 paisagem: sete colunas, cartões inteiros e cabeçalho por categoria.
-  // Cada página comporta até cinco faixas de grade; cabeçalhos também consomem uma faixa.
-  const columns=7, maxGridRows=5;
-  const pages=[];
-  let pageItems=[], usedRows=0;
-  const pushPage=()=>{ if(pageItems.length){pages.push(pageItems);pageItems=[];usedRows=0;} };
-  const groups=[];
-  for(const r of a){
-    const cat=String(r.category||"Sem categoria").trim()||"Sem categoria";
-    let group=groups[groups.length-1];
-    if(!group || group.category!==cat){group={category:cat,items:[]};groups.push(group);}
+  // Impressão COD A4 paisagem: cartões maiores em cinco colunas e paginação por altura real.
+  const columns = 5;
+  const cardHeight = 39;       // mm
+  const rowGap = 2;            // mm
+  const headingHeight = 7;     // mm
+  const sectionGap = 3;        // mm
+  const usableHeight = 184;    // mm, reserva espaço para rodapé/paginação
+  const pages = [];
+  let pageSections = [];
+  let usedHeight = 0;
+
+  const pushPage = () => {
+    if (pageSections.length) pages.push(pageSections);
+    pageSections = [];
+    usedHeight = 0;
+  };
+
+  const groups = [];
+  for (const r of a) {
+    const cat = String(r.category || "Sem categoria").trim() || "Sem categoria";
+    let group = groups[groups.length - 1];
+    if (!group || group.category !== cat) {
+      group = { category: cat, items: [] };
+      groups.push(group);
+    }
     group.items.push(r);
   }
-  for(const group of groups){
-    let offset=0;
-    while(offset<group.items.length){
-      if(usedRows>=maxGridRows) pushPage();
-      // Keep category heading with at least one product row; repeat it after a page break.
-      if(usedRows===maxGridRows) pushPage();
-      const availableRows=maxGridRows-usedRows-1;
-      if(availableRows<1) { pushPage(); continue; }
-      const take=Math.min(group.items.length-offset, availableRows*columns);
-      pageItems.push(`<div class="cod-print-category">${esc(group.category)}</div>`);
-      const batch=group.items.slice(offset,offset+take);
-      for(const r of batch){
-        pageItems.push(`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,34)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`);
+
+  for (const group of groups) {
+    let offset = 0;
+    while (offset < group.items.length) {
+      const gapBefore = pageSections.length ? sectionGap : 0;
+      let remaining = usableHeight - usedHeight - gapBefore;
+      let rowsFit = Math.floor((remaining - headingHeight + rowGap) / (cardHeight + rowGap));
+
+      if (rowsFit < 1) {
+        pushPage();
+        remaining = usableHeight;
+        rowsFit = Math.floor((remaining - headingHeight + rowGap) / (cardHeight + rowGap));
       }
-      usedRows += 1 + Math.ceil(batch.length/columns);
+
+      const remainingItems = group.items.length - offset;
+      const rowsNeeded = Math.ceil(remainingItems / columns);
+      const rowsThisChunk = Math.min(rowsNeeded, rowsFit);
+      const take = Math.min(remainingItems, rowsThisChunk * columns);
+      const batch = group.items.slice(offset, offset + take);
+
+      const cards = batch.map(r =>
+        `<div class="cod-print-item">
+          <div class="cod-print-desc">${esc(r.desc || "")}</div>
+          ${code39SVG(String(r.plu), 220, 46)}
+          <div class="cod-print-plu">PLU ${esc(r.plu)}</div>
+        </div>`
+      ).join("");
+
+      pageSections.push(
+        `<section class="cod-print-category-block">
+          <div class="cod-print-category">${esc(group.category)}</div>
+          <div class="cod-print-items-grid">${cards}</div>
+        </section>`
+      );
+
+      const rowsUsed = Math.ceil(batch.length / columns);
+      usedHeight += gapBefore + headingHeight + rowsUsed * cardHeight + Math.max(0, rowsUsed - 1) * rowGap;
       offset += take;
-      if(offset<group.items.length) pushPage();
+
+      if (offset < group.items.length) pushPage();
     }
   }
-  if(pageItems.length) pages.push(pageItems);
-  const total=pages.length||1;
-  const codPrintEl=$("codPrintArea");
-  if(!codPrintEl) { console.error("Área COD não encontrada (#codPrintArea)."); return; }
-  codPrintEl.innerHTML=pages.map((items,i)=>
-    `<section class="cod-print-page"><div class="cod-print-grid">${items.join("")}</div><div class="cod-print-page-number">${i+1}/${total}</div></section>`
+
+  if (pageSections.length) pages.push(pageSections);
+  const total = pages.length || 1;
+  const codPrintEl = $("codPrintArea");
+  if (!codPrintEl) {
+    console.error("Área COD não encontrada (#codPrintArea).");
+    return;
+  }
+  codPrintEl.innerHTML = pages.map((sections, i) =>
+    `<section class="cod-print-page">
+      <div class="cod-print-page-content">${sections.join("")}</div>
+      <div class="cod-print-page-number">${i + 1}/${total}</div>
+    </section>`
   ).join("");
 }
 
