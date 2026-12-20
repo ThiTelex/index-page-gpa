@@ -1,803 +1,265 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta http-equiv="content-type" content="text/html" charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-		<link rel="icon" href="logo.ico">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-		<link type="text/css" rel="stylesheet" href="materialize.min.css" media="screen,projection">
-		<link type="text/css" rel="stylesheet" href="materialize_modern.css" media="screen,projection">
-	
-		<style>
-			/* Modal de ferramentas próprias */
-			#modalTools { width: 92%; max-width: 1040px; max-height: 88%; border-radius: 16px; overflow: hidden; }
-			#modalTools .modal-content { padding: 28px 30px 32px; }
-			#modalTools .modal-header { padding: 0 42px 18px 0; margin-bottom: 22px; border-bottom: 1px solid #e8ebef; }
-			#modalTools .modal-header h4 { margin: 0 0 7px; color: #263746; font-size: 1.75rem; font-weight: 700; }
-			#modalTools .modal-subtitle { margin: 0; color: #718096; font-size: .98rem; }
-			#modalTools .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-			#modalTools .tool-card { --tool-color: #607d8b; --tool-rgb: 96,125,139; position: relative; display: flex; align-items: flex-start; gap: 17px; min-height: 172px; padding: 23px 22px; border: 1px solid rgba(var(--tool-rgb), .18); border-radius: 13px; background: linear-gradient(135deg, #fff 0%, rgba(var(--tool-rgb), .075) 100%); color: #334155; text-decoration: none; box-shadow: 0 3px 12px rgba(30, 45, 62, .055); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-			#modalTools .tool-card:hover { transform: translateY(-3px); border-color: rgba(var(--tool-rgb), .42); box-shadow: 0 8px 20px rgba(30, 45, 62, .10); }
-			#modalTools .tool-icon { flex: 0 0 58px; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: rgba(var(--tool-rgb), .12); color: var(--tool-color); }
-			#modalTools .tool-icon i { font-size: 2.15rem; }
-			#modalTools .tool-copy { flex: 1; min-width: 0; }
-			#modalTools .tool-copy h5 { margin: 2px 0 9px; color: var(--tool-color); font-size: 1.12rem; line-height: 1.3; font-weight: 700; }
-			#modalTools .tool-copy p { margin: 0; color: #586575; font-size: .92rem; line-height: 1.55; text-transform: none; }
-			#modalTools .tool-arrow { align-self: center; color: rgba(var(--tool-rgb), .72); font-size: 1.55rem; }
-			#modalTools .tool-red { --tool-color: #c62828; --tool-rgb: 198,40,40; }
-			#modalTools .tool-purple { --tool-color: #7042a5; --tool-rgb: 112,66,165; }
-			#modalTools .tool-blue { --tool-color: #1769aa; --tool-rgb: 23,105,170; }
-			#modalTools .tool-orange { --tool-color: #c77816; --tool-rgb: 199,120,22; }
-			@media (max-width: 650px) {
-				/* No celular, o próprio modal vira a área rolável para exibir os quatro cards. */
-				#modalTools { width: 96%; max-height: 90vh; max-height: 90dvh; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-				#modalTools .modal-content { max-height: none; overflow: visible; padding: 22px 17px 25px; }
-				#modalTools .modal-header h4 { font-size: 1.35rem; }
-				#modalTools .tools-grid { grid-template-columns: 1fr; gap: 12px; }
-				#modalTools .tool-card { min-height: 0; padding: 18px 16px; gap: 13px; }
-				#modalTools .tool-icon { flex-basis: 48px; width: 48px; height: 48px; }
-				#modalTools .tool-icon i { font-size: 1.8rem; }
-			}
-
-            /* Ajustes responsivos do portal principal — preserva o layout desktop */
-            .banner-principal { width: 100%; margin: 0 auto 18px; line-height: 0; }
-            .banner-principal img { display: block; width: 100%; height: auto; }
-            #atalho { display: flex; align-items: center; justify-content: flex-end; flex-wrap: nowrap; }
-            #atalho > .col { float: none; flex: 1 1 0; min-width: 0; padding: 0 3px; text-align: center; }
-            #atalho a { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; min-height: 48px; }
-            #atalho .material-icons { font-size: 2.45rem; }
-            .sumario-topo { display: flex; align-items: center; }
-            .sumario-topo > .col { min-width: 0; }
-            .sumario-titulo { margin: 0; white-space: nowrap; }
-
-            @media only screen and (max-width: 900px) {
-                .container { width: 94%; }
-                .sumario-titulo { font-size: 2rem; }
-                #atalho .material-icons { font-size: 2.15rem; }
-            }
-            @media only screen and (max-width: 600px) {
-                body { overflow-x: hidden; }
-                .banner-principal { margin-bottom: 14px; }
-                .container { width: 100%; max-width: 100%; padding: 0 12px; box-sizing: border-box; }
-                .sumario-topo.row { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 8px; }
-                .sumario-topo > .col { width: 100%; margin-left: 0; padding: 0; }
-                .sumario-titulo { display: flex; align-items: center; justify-content: flex-start; gap: 7px; margin: 0; padding: 0; text-align: left; white-space: nowrap; font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.15; }
-                .sumario-titulo .material-icons { flex: 0 0 auto; font-size: 2rem !important; }
-                #atalho { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center; justify-content: start; gap: 0; margin: 2px 0 0; padding: 0; }
-                #atalho > .col { width: auto; margin: 0; padding: 0; }
-                #atalho a, #atalho a.collection-item { display: flex; width: 100%; min-width: 0; min-height: 42px; align-items: center; justify-content: center; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
-                #atalho a:hover, #atalho a:focus { background: transparent !important; box-shadow: none !important; }
-                #atalho .material-icons { font-size: clamp(1.65rem, 7vw, 2.1rem); color: #1976d2; }
-                .sumario-busca { margin-top: 10px; }
-                #sumarioAcesso.collection { margin: 12px 0 20px; border-radius: 12px; overflow: hidden; }
-                #sumarioAcesso.collection a.collection-item { min-height: 46px; padding: 12px 11px !important; font-size: .91rem !important; line-height: 1.35; overflow-wrap: anywhere; }
-                #sumarioAcesso.collection a.collection-item:hover { padding-left: 13px !important; }
-                .mais-acessados { margin: 12px 0; }
-                .mais-acessados-titulo { font-size: .95rem; }
-                .mais-acessados-lista { grid-template-columns: 1fr !important; gap: 7px; }
-                .mais-acessado-item { min-height: 44px; padding: 9px 10px; }
-                #modalTools { width: calc(100% - 16px); max-height: 90vh; max-height: 90dvh; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-                #modalTools .modal-content { max-height: none; overflow: visible; padding: 20px 15px calc(26px + env(safe-area-inset-bottom)); }
-                .fixed-action-btn.fab-fixed { right: 16px; bottom: 18px; }
-                #btnTopoContainer { right: 16px !important; bottom: 86px !important; }
-                .btn-floating.btn-large { width: 48px; height: 48px; line-height: 48px; }
-                .btn-floating.btn-large i { line-height: 48px; }
-                footer .container { padding-left: 16px; padding-right: 16px; }
-            }
-            @media only screen and (max-width: 360px) {
-                .container { padding-left: 9px; padding-right: 9px; }
-                #atalho { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-                #atalho a { min-height: 40px; }
-                .sumario-titulo { font-size: 1.4rem; }
-            }
-
-            /* V3 — cabeçalho mobile alinhado e compacto */
-            @media only screen and (max-width: 600px) {
-                .sumario-topo.row { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: center !important; column-gap: 8px !important; row-gap: 5px !important; margin: 0 0 7px !important; }
-                .sumario-topo > .col { float: none !important; width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
-                .sumario-titulo { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 5px !important; margin: 0 !important; padding: 0 !important; text-align: left !important; white-space: nowrap !important; font-size: clamp(1.22rem, 5vw, 1.55rem) !important; line-height: 1.1 !important; }
-                .sumario-titulo .material-icons { flex: 0 0 auto !important; font-size: 1.8rem !important; }
-                #atalho { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; justify-content: flex-end !important; gap: 2px !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
-                #atalho > .col { flex: 0 1 auto !important; width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
-                #atalho a, #atalho a.collection-item { display: flex !important; align-items: center !important; justify-content: center !important; width: auto !important; min-width: 25px !important; min-height: 38px !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
-                #atalho .material-icons { font-size: 1.65rem !important; color: #1976d2 !important; }
-                .sumario-busca { margin-top: 7px !important; }
-            }
-            /* Em celulares mais estreitos, título e atalhos ficam em linhas próprias, ambos à esquerda. */
-            @media only screen and (max-width: 390px) {
-                .sumario-topo.row { grid-template-columns: minmax(0, 1fr) !important; row-gap: 3px !important; }
-                #atalho { justify-content: flex-start !important; }
-                #atalho a, #atalho a.collection-item { min-width: 31px !important; }
-                #atalho .material-icons { font-size: 1.8rem !important; }
-            }
-        
-            /* Desktop: preserva a estrutura Materialize e mantém os 7 ícones em uma única linha */
-            @media only screen and (min-width: 601px) {
-                #atalho {
-                    display: block !important;
-                    width: 100%;
-                    overflow: hidden;
-                }
-                /* Coluna 1: atalho de ferramentas (1/3 da linha) */
-                #atalho > .col:nth-child(1) {
-                    display: block !important;
-                    float: left !important;
-                    width: 33.333333% !important;
-                    min-width: 0;
-                    padding: 0 0.75rem;
-                    box-sizing: border-box;
-                }
-                /* Coluna 2: seis atalhos restantes (2/3 da linha) */
-                #atalho > .col:nth-child(2) {
-                    display: block !important;
-                    float: left !important;
-                    width: 66.666667% !important;
-                    min-width: 0;
-                    padding: 0 0.75rem;
-                    box-sizing: border-box;
-                }
-                /* O primeiro grupo contém somente o ícone de ferramentas */
-                #atalho > .col:nth-child(1) > .col {
-                    display: block;
-                    float: left;
-                    width: 50% !important;
-                    padding: 0 0.75rem;
-                    box-sizing: border-box;
-                }
-                /* Seis atalhos: 6 x 1/6 = 100% do segundo grupo */
-                #atalho > .col:nth-child(2) > .col {
-                    display: block;
-                    float: left;
-                    width: 16.666667% !important;
-                    padding: 0 0.35rem;
-                    box-sizing: border-box;
-                }
-                #atalho a.collection-item {
-                    display: flex;
-                    width: 100%;
-                    min-width: 0;
-                    align-items: center;
-                    justify-content: center;
-                }
-            }
-
-		
-            /* V8 — links do Sumário e últimos acessos em Montserrat Bold */
-            #sumarioAcesso.collection a.collection-item,
-            .mais-acessado-item {
-                font-family: 'Montserrat', sans-serif !important;
-                font-weight: 700 !important;
-            }
-
-		</style>
-	</head>
-	<body>
-		<div class="banner-principal"><img class="responsive-img" src="banner_extravc.png" alt="Um Extra pra você e pro seu bolso"></div>
-		<div class="container">
-
-			<!-- Botão voltar ao topo -->
-			<div id="btnTopoContainer" class="fixed-action-btn" style="bottom: 120px; right: 24px;">
-				<a id="btnTopo" class="btn-floating btn-large blue-grey lighten-1">
-					<i class="material-icons">keyboard_arrow_up</i>
-				</a>
-			</div>
-			<!-- Botão flutuante e-mail red accent-4 -->
-			<div class="fixed-action-btn fab-fixed" title="ACESSAR CAIXA DE E-MAIL">
-				<a href="https://outlook.office.com/" class="btn-floating btn-large red accent-4 btnemail">
-					<i class="large material-icons">email</i>
-				</a>
-			</div>
-
-			<div class="row sumario-topo">
-				<!-- <div class="col s6">
-					<h2 class="blue-text text-darken-3 sumario-titulo">
-						
-						<b> SUMÁRIO A-Z</b>
-					</h2>
-				</div>-->
-				
-				<div id="atalho" class="col s12">
-					<div class="col s4">
-						<div class="col s6"> <a href="#modalTools" class="collection-item modal-trigger" title="ACESSAR MODAL DE FERRAMENTAS PRÓPRIAS"><i class="material-icons medium ">apps</i></a> </div>
-						<div class="col s6"> </div>
-					</div>
-					<div class="col s8">
-						<div class="col s2"> <a href="https://gpa.pricefy.com.br/Store/Cartazes/Cartaz" class="collection-item" title="CRIAR CARTAZ DIGITAL (PRICEFY)"> <i class="material-icons medium">print</i> </a> </div>
-					    <div class="col s2"> <a href="https://gprweb.gpacorp.com.br/loja/1833/" class="collection-item" title="ACESSAR GPR WEB"> <i class="material-icons medium">store</i> </a> </div>
-						<div class="col s2"> <a href="http://gpradmin.gpabr.com/GPA.GPRAdmin" class="collection-item" title="ACESSAR GPR 2.0 (ZEBRINHA)"> <i class="material-icons medium">ballot</i> </a> </div>
-						<div class="col s2"> <a href="http://paw08/if10v2/inicio/inicio.asp" class="collection-item" title="ACESSAR SISTEMA AC34"> <i class="material-icons medium">room_preferences</i> </a> </div>
-					    <div class="col s2"> <a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/MovimentacaoDiariadeItens/MovimentacaoDiariadeItens.xdo" class="collection-item"  title="CONSULTAR ESTOQUE (PLU)"> <i class="material-icons medium">shopping_cart</i> </a> </div>
-					    <div class="col s2"> <a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/MovimentacaoAcumuladaProdutoLojaMA/MovimentacaoAcumuladaProdutoLojaMA.xdo" class="collection-item"  title="CONSULTAR ESTOQUE ACUMULADO (M.A.)"> <i class="material-icons medium">unarchive</i> </a> </div>
-				</div>
-			</div>
-		</div>
-			
-			<!-- Modal | Ferramentas próprias -->
-			<div id="modalTools" class="modal">
-				<div class="modal-content">
-					<a href="#!" class="modal-close" aria-label="Fechar modal" style="position:absolute; top:18px; right:20px; color:#607080;">
-						<i class="material-icons">close</i>
-					</a>
-					<div class="modal-header">
-						<h4>FERRAMENTAS PRÓPRIAS</h4>
-						<p class="modal-subtitle">Acesse as ferramentas e recursos desenvolvidos para apoiar as rotinas da loja.</p>
-					</div>
-					<div class="tools-grid">
-						<a class="tool-card tool-red" href="cartazes-gerador">
-							<span class="tool-icon"><i class="material-icons">pages</i></span>
-							<span class="tool-copy">
-								<h5>GERADOR DE CARTAZ</h5>
-								<p>Geração de cartazes por planilhas Excel Cockpit (result.csv) e Power BI (data.xlsx), além do e-mail Libeprec de rebaixa de preço (zebrinha).</p>
-							</span>
-							<i class="material-icons tool-arrow">arrow_forward_ios</i>
-						</a>
-						<a class="tool-card tool-purple" href="controle-vencimento">
-							<span class="tool-icon"><i class="material-icons">event</i></span>
-							<span class="tool-copy">
-								<h5>CONTROLE DE VENCIMENTO</h5>
-								<p>Gestão de vencimentos por importação de planilha Pró-Ativo do Excel Cockpit (.csv), utilização de modelo padrão ou registro manual.</p>
-							</span>
-							<i class="material-icons tool-arrow">arrow_forward_ios</i>
-						</a>
-						<a class="tool-card tool-blue" href="radio-anuncios">
-							<span class="tool-icon"><i class="material-icons">radio</i></span>
-							<span class="tool-copy">
-								<h5>RÁDIO ANÚNCIOS</h5>
-								<p>Central de rádio independente com autoanúncios e músicas (.mp3) do dispositivo, além de anúncios por texto falado. Controle a quantidade de reproduções e os intervalos durante o turno.</p>
-							</span>
-							<i class="material-icons tool-arrow">arrow_forward_ios</i>
-						</a>
-						<a class="tool-card tool-orange" href="central_atalhos.html">
-							<span class="tool-icon"><i class="material-icons">web_stories</i></span>
-							<span class="tool-copy">
-								<h5>CENTRAL DE ATALHOS WINDOWS</h5>
-								<p>Central de atalhos para agilizar processos e tarefas do pacote Office e do ambiente Windows.</p>
-							</span>
-							<i class="material-icons tool-arrow">arrow_forward_ios</i>
-						</a>
-					</div>
-				</div>
-			</div>
-
-			<!-- Busca exclusiva do Sumário A-Z -->
-			<div class="sumario-busca">
-				<div class="input-field">
-					<i class="material-icons prefix">search</i>
-					<input id="buscaSumario" type="text" autocomplete="off" placeholder="Buscar no Sumário A-Z...">
-				</div>
-			</div>
-
-			<!-- Acessos mais utilizados: preenchido automaticamente pelo histórico deste navegador -->
-			<div id="maisAcessados" class="mais-acessados" style="display: none;">
-				<div class="mais-acessados-titulo">
-					<span style="font-size: 1.1rem"><i class="material-icons" style="vertical-align: middle; margin-right: 4px;">star</i> <b>ÚLTIMOS ACESSOS</b></span>
-				</div>
-				<div id="maisAcessadosLista" class="mais-acessados-lista"></div>
-			</div>
-
-			<div id="sumarioAcesso" class="collection">
-					<a href="https://selfbooking.lemontech.com.br/gpa" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Agiliza</a>
-					<a href="https://hcm19.sapsf.com/login?_s.crb=MpRnyl9h2gtL35%252flQstivPE6UNp9KNI8k6La41ZQEoU%253d#/login" class="collection-item blue-text "><i class="tiny material-icons">link</i> &nbsp;Avance</a>
-					<a href="https://www.benuerp.com.br/new/informacoesClienteDocumentos.benu" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Benu ERP | Software de Gestão (Grupo Expansão)</a>
-					<a href="http://10.100.30.98:8080/casi/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Casi (Produção)</a>
-					<a href="https://cdm.gpacorp.com.br/pt-BR/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;CDM (Central de Monitoramento)</a>
-					<a href="https://gpabr.coupahost.com/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;COUPA (Novo Ariba)</a>
-				    <a href="https://cvp2-customer.crm.gpa.digital/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;CVP2 – Cadastro de Cliente Não Fidelidade (Frente de Caixa)</a>
-				    <a href="https://cvp2-customer.crm.gpa.digital/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Disktrans | Portal do Cliente (Paleteiras)
-					<a href="http://nfecd-gpa.unisys.com.br/eFormseMonitor/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;E-monitor | Nota Fiscal Loja (Portaria)</a>
-				    <a href="http://172.16.22.21/eForms_NFCeeMonitor/ProcessDocument/Index" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;E-monitor | Nota Fiscal PDV (Frente de Caixa)</a>
-					<a href="https://admin.oms.gpa.digital/authentication/login?form=false#" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;E-commerce | OMS - Admin</a>
-					<a href="https://www.performaxxi.com.br/PerforMAXXI/LoginPerforMAXXI.aspx" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;E-commerce | PerforMAXXI</a>
-					<a href="https://picking-admin.backoffice.gpa.digital/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;E-commerce | Picking Admin</a>
-				    <a href="https://app.pipefy.com/organizations/300387909/interfaces/8bb783b8-5659-4f77-9ef2-6c61a1b0b2d6/pages/021381fa-9413-4dad-a03f-7aa6862c86ad" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;E-commerce | Pipefy E-Commerce Lojas</a>
-					<a href="https://app.pipefy.com/organizations/300387909/interfaces/a7569740-f2ab-4d77-8b37-7b8be2171566/pages/da42861a-0a24-4c4c-8090-9fe585064729" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;E-commerce | Pipefy Parceiro IFood - Operações</a>
-				
-					<a href="https://web.eloverde.com.br/dashboard" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Elo verde (Manifesto)</a>
-					<a href="https://parceiro.foodtosave.com.br/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i>  &nbsp;Food To Save | Parceiros </a>
-					<a href="https://folheteria.clubeextra.com.br/home/sites/mercado/index.html" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Folheteria Clube Extra (Encarte)</a>
-					<a href="file://pafs05/GEO_Indicadores$/Indicadores_Geo/HTML/GPR_INDICADORES.html" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;GEO Indicadores</a>
-					<a href="file://pafs05/geo_indicadores$/Indicadores_Geo/FRENTE_CXA/Demais_Indicadores/Treinamento%20Xcash/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;GEO Indicadores | Fechamento Frente de Caixa (Novo)</a>
-					<a href="file://pafs05/geo_indicadores$/Indicadores_Geo/GESTAO_A_VISTA/#4-PAINEL_LOJA.xlsb" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;GEO Indicadores | Gestão a vista</a>
-					<a href="https://www.gpativa.com.br/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;GPA Ativa</a>
-					<a href="http://gpradmin.gpabr.com/GPA.GPRCockpit/Indicadores/Execucao#" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;GPR Admin | Cockpit (GPR Indicadores)</a>
-					<a href="http://gpradmin.gpabr.com/GPA.GPRAdmin" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;GPR Admin | GPR 2.0 (Próximo vencimento)</a>
-					<a href="https://psgpa-frontend-prd.corporativo.gpacorp.com.br" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;GPR Web</a>
-					<a href="https://gpa.gupy.io/companies/signin" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Gupy (Empresas)</a>
-					<a href="https://separador.ifood.com.br/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Ifood | App Separador</a>
-					<a href="https://portal.ifood.com.br/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Ifood | Portal do Parceiro</a>
-					<a href="https://mtr.inea.rj.gov.br/index.jsp" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;INEA (Antigo Manifesto)</a>
-					<a href="https://am1.wa.ironmountain.com/im40035/203WPT/Portal/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Iron Mountain (Documentos RH)</a>
-					<a href="https://m17group.espacoclientes.com.br/entrar" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;M17 Group (Dedetização)</a>
-					<a href="https://app.midfy.io/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Midfy | JBPHub</a>
-				    <a href="https://missionbrasil.app/missions" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Mission Brasil (Temporários)</a>
-				    <a href="https://gpa.escalamoavi.com.br/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Moavi (Escala)</a>
-					<a href="https://moki.app/pt/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Moki</a>
-					<a href="http://rmsprd/xmlpserver/servlet/report" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Oracle RMS (Relatórios)</a>
-					<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/EntradaseSaidasdeNFporOperacao/EntradaseSaidasdeNFporOperacao.xdo" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Oracle RMS | Entradas e Saídas de Nf (Agenda)</a>
-					<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/ListadeItensparaContagemCD/ListadeItensparaContagemCD.xdo" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Oracle RMS | Lista de Contagem CD</a>
-					<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/ResumodaContagemeRecontagemCD/ResumodaContagemeRecontagemCD.xdo" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Oracle RMS | Resumo de Contagem CD</a>
-					<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/ResumodaContagemeRecontagemFornecedor/ResumodaContagemeRecontagemFornecedor.xdo" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Oracle RMS | Resumo de Contagem Fornecedor</a>
-					<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/MovimentacaoDiariadeItens/MovimentacaoDiariadeItens.xdo" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Oracle RMS | Movimentação de Itens (Consulta Estoque Plu)</a>
-					<a href="https://outlook.office.com/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Outlook | E-mail</a>
-					<a href="https://gpa.qwst.co/v1/lojas-1" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Painel NPS GPA</a>
-					<a href="https://app.pipefy.com/organizations/300387909/interfaces/fed18e5e-f966-45ed-803c-2764a4a6a055/pages/145ac85d-43f2-406f-8aa8-34d8c33512d7" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Pipefy | GPA Ecommerce</a>
-				    <a href="https://launcher.myapps.microsoft.com/api/signin/60611130-9eda-43ef-8f5b-796e5d6e8987" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Portal de RH - ADP</a>
-					<a href="https://www.gpapp.com.br/home" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Portal GPApp (Comunidade)</a>
-
-					<a href="https://app.powerbi.com/groups/me/apps/91631a75-5166-4864-9fce-e76700f13915/reports/55e4706a-1eb3-4ded-ad8c-d8c9c2315951/afd7cc8be4b72b438480?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Acuracidade de Estoque</a>
-					<a href="https://app.powerbi.com/groups/me/apps/91631a75-5166-4864-9fce-e76700f13915/reports/6fecda92-f459-485c-90c5-8e10ea3f66d2/f070b885ce078016b30b?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Armazenado Não Exposto</a>
-				    <a href="https://app.powerbi.com/groups/me/reports/2918b4dc-d9bb-49b8-865a-d30838c061c5/ReportSectiondf40029e906f36496d48?experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | CCI - Suprimentos (ADM)</a>
-					<a href="https://app.powerbi.com/groups/me/reports/e5ff2826-27b8-43a1-b34d-ea849b3d251e/ReportSection?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&openReportSource=ReportInvitation&experience=power-bi" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Power Bi | DDE - Dias De Estoque</a>
-					<a href="https://app.powerbi.com/groups/me/reports/35cf1a22-004a-41c1-bbaf-f76a3c1e7146/ReportSectionfe0099f6cc4fa8067a13?experience=power-bi" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Power Bi | DDE - Dias de Estoque (Perecíveis)</a>
-					<a href="https://app.powerbi.com/groups/me/reports/d75bbfbf-da28-4085-9a27-97bf1a3357d2/c6dd825a75c5d926e804?experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Estoque Mercearia</a>
-				    <a href="https://app.powerbi.com/groups/me/apps/9190d269-d305-4cb8-bbb1-a63a633498a6/reports/7cf5d11d-06f8-4e38-afa7-85bca14bdde9/ReportSection352ad66d10e81ea63c0b?experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | GEO Indicadores</a>
-					<a href="https://app.powerbi.com/groups/me/reports/f19f9678-5603-4d0b-ae3d-ce8b4cb8f2ce/ReportSectionfe0099f6cc4fa8067a13?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&openReportSource=ReportInvitation&experience=power-bi&bookmarkGuid=Bookmarka2e3959fa6c50b76c57a" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Heat Map (Giro de Estoque) - 30 dias</a>
-					<a href="https://app.powerbi.com/groups/me/apps/698e3ff6-804a-48ac-b352-991b249a669f/reports/a59e0bd3-a923-46a5-b5e8-7764b775a702/ReportSectionb4e51904a1badc4b39aa?experience=power-bi" class="collection-item blue-text "><i class="tiny material-icons">link</i>  &nbsp;Power Bi | Indicadores de Quebras - Lojas</a>
-					<a href="https://gpabr.sharepoint.com/:x:/r/sites/IndicadoresdocumentaodeRH/_layouts/15/Doc.aspx?sourcedoc=%7B92962FE2-4DBB-48DC-8FE5-846AB7D83D6E%7D&file=Relat%25u00f3rio%20Status%20-%20LOJAS%20INTEGRA_TODOS.xlsb&action=default&mobileredirect=true" class="collection-item blue-text "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Indicadores Comportamental - RH</a>
-					<a href="https://app.powerbi.com/groups/me/reports/968d44b3-c17c-4d91-8bf6-6071f1e4b98b/ReportSection?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Ofertas</a>
-					<a href="https://app.powerbi.com/groups/me/apps/698e3ff6-804a-48ac-b352-991b249a669f/reports/8072b7a6-b285-4627-9b70-38fb39dad312/ReportSectionb4e51904a1badc4b39aa?experience=power-bi" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Power Bi | One Page (Indicadores de Quebra)</a>
-					<a href="https://app.powerbi.com/groups/me/apps/0a36da17-a6f8-4089-9068-a615048fcf36/reports/9798cefb-e5d2-4852-989e-b86de13d9f23/ReportSection63a19a9f65906907c9a9?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Operação E-commerce</a>
-					<a href="https://app.powerbi.com/groups/me/reports/b7390b06-24f3-4b71-9939-614c9d5bbcaf/ReportSection?experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Painel de Status da Quebra (Papa Quebras)</a>
-					<a href="https://app.powerbi.com/groups/me/reports/1a1d0382-083a-4275-a441-d324da7616c0/ReportSection?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&openReportSource=ReportInvitation&experience=power-bi" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;Power Bi | Painel Gestão a Vista</a>
-					<a href="https://app.powerbi.com/groups/me/reports/c10e8c29-42c0-412a-bfea-aa52c8832ea1/ReportSection578a195ccf6fbca7e787?experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Painel Pique Motivos</a>
-					<a href="https://app.powerbi.com/groups/me/reports/3152913b-8637-45f1-8625-57eacac7113d/ReportSection1ebc7bf6215264300142?experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Painel Quebra Produtos</a>
-					<a href="https://app.powerbi.com/groups/me/reports/ab66e09a-b7cf-4347-9da6-d13e9d9027fa/e86e0462ff027a95c91f?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&openReportSource=ReportInvitation&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Painel Risco de Vencimento (4L6)</a>
-					<a href="https://app.powerbi.com/groups/me/reports/eab8e65f-614b-446b-a0db-a909165a0cf3/9159eb3babcbae2c11bf?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&openReportSource=ReportInvitation&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Painel SIRO</a>
-					<a href="https://app.powerbi.com/groups/me/apps/9190d269-d305-4cb8-bbb1-a63a633498a6/reports/076382ad-de8a-471a-9eee-c6875aa18a06/ReportSection8627ba3149e71bb4609e?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Planejamento de Produção Perecíveis (Guia)</a>
-					<a href="https://app.powerbi.com/groups/me/reports/9a401ed0-ab7a-4296-b55f-eaed379f1283/ReportSection4d6fca801067c01bb2ad?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Portal GPA</a>
-					<a href="https://app.powerbi.com/groups/me/apps/3f1a907f-e09a-4315-8f03-e531f96e2da8/reports/83264715-a62c-4dfd-9458-65be56e49f95/ReportSection5598f671e6b4571795a4?experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Projeto Revitalização - LJ06</a>
-					<a href="https://app.powerbi.com/groups/me/apps/9190d269-d305-4cb8-bbb1-a63a633498a6/reports/4f4f0dc3-67cf-4a4c-accc-d0afeaeff807/ReportSection?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Quadro Ativo x Orçado (RH)</a>
-					<a href="https://app.powerbi.com/groups/me/reports/804c584f-3884-46b9-a392-fc288c521c6a/ReportSectionb7e2cdf0d01ddb903d26?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&experience=power-bi" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Power Bi | Relatório de Despesas (Gerência)</a>
-					<a href="https://app.powerbi.com/groups/me/reports/6c003941-1ebd-4f68-afba-093e889a53c8/ReportSection?experience=power-bi" class="collection-item blue-text"><i class="tiny material-icons">link</i>  &nbsp;Power Bi | Tabela One Page Lojas</a>
-				
-					<a href="https://gpa.pricefy.com.br/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Pricefy (Cartaz Digital)</a>
-					<a href="https://gpa.app.profitshield.com.br/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Profitshield (Gerência)</a>
-					<a href="http://pap102/GPA.SAP.Apresentacao/(S(eogrnheeaa5gl055tvch5s45))/Relatorio/RelatorioRazaoDLPDivisional.aspx?REL=1&UserId=252346" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Razão (Despesas) </a>
-					<a href="http://10.101.1.31:8084/adm/login.xhtml" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Scope NCR</a>
-				    <a href="https://sistema.soc.com.br/WebSoc/sp/711698/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SESMT | SOC - Saúde e Segurança do Trabalho (RH)</a>
-					<a href="https://app.salu.com.vc/login?cliente=gpa" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SESMT | Salú (RH)</a>
-					
-					<a href="https://gpabr.service-now.com/esc" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Central de Serviços GPA</a>
-					<a href="https://gpabr.service-now.com/blsp" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal Casa do Cliente (Gerência)</a>
-					<a href="https://gpabr.service-now.com/esc?id=emp_taxonomy_topic&topic_id=3c9312521bbe6150c04942ece54bcbc2" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal Financeiro (Administração)</a>
-					<a href="https://gpabr.service-now.com/esc?id=emp_taxonomy_topic&topic_id=609312521bbe6150c04942ece54bcb75" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal Logístico (Automação)</a>
-					<a href="https://gpabr.service-now.com/esc?id=sc_cat_item&sys_id=e0e2ffb31b6c791068e8db51f54bcbaf" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal Manutenção (Loja)</a>
-					<a href="https://gpabr.service-now.com/esc?id=emp_taxonomy_topic&topic_id=8a95fdfa1b07615068e8db51f54bcb87" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal Recursos Humanos (RH)</a>
-					<a href="https://gpabr.service-now.com/sp" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal Tecnologia da Informação (TI)</a>
-					<a href="https://gpabr.service-now.com/sp?id=sc_cat_item&sys_id=e31b8d66fb89561020c8fe374eefdce9" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal TI - Coletor Android (Chamado)</a>
-					<a href="https://gpabr.service-now.com/sp?id=sc_cat_item&sys_id=7fd56d68fb74f61020c8fe374eefdc97&sysparm_category=1fa9915a1b67dc50f4da21f1f54bcb9b" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Service Now | Portal TI - Notificação/Intimação</a>
-
-                    <a href="https://gpabr.sharepoint.com/sites/Comunicacaointerna/ComunicacaoOperacional/Forms/AllItems.aspx?cid=ce7b6e43%2D22b9%2D4a8b%2Da8e8%2Da866565d040b&csf=1&e=q6FBvA&FolderCTID=0x0120006673C9E019AF994F97CB00F5F16E1E8B&web=1&id=%2Fsites%2FComunicacaointerna%2FComunicacaoOperacional%2FExtra%20Mercado&viewid=bc80a6e1%2D97b1%2D4403%2Dae3b%2Dfaf13a247b15" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SharePoint | Comunicação Operacional</a>
-					<a href="https://gpabr-my.sharepoint.com/:x:/r/personal/anapaula_santos_gpabr_com/_layouts/15/Doc.aspx?sourcedoc=%7B42919E1D-0724-4271-B3BA-2AE0D1D923D4%7D&file=Consolidado_Vendas%20-Supermercado.xlsb&fromShare=true&action=default&mobileredirect=true&share=cQodnpFCJAdxQrO6KuDR2SPUEgUDhXGJzfZ1uHUf9YvEbOqGrQ" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SharePoint | Consolidado Vendas - Supermercado</a>
-					<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?csf=1&web=1&e=xpeMt6&CID=6f496089%2D36bb%2D4613%2Db7e3%2Dfa91c9091f7b&FolderCTID=0x012000EBF8FDE488D5714EB2B0820F4110D01E&id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FMCE%2FItens%20Ofensores&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;SharePoint | Itens Ofensores</a>
-					<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?FolderCTID=0x012000EBF8FDE488D5714EB2B0820F4110D01E&id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FGPA%2FOne%20Page%20Loja&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;SharePoint | One Page - Loja</a>
-					<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FGPA%2FPain%C3%A9is%20Gerenciais&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059&CT=1713554395590&OR=OWA%2DNT%2DMail&CID=82facf8e%2D173a%2Da72c%2D2994%2De6981f5cb758" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SharePoint | Painéis Gerenciais</a>
-					<a href="https://gpabr.sharepoint.com/sites/MEX/Documentos%20Compartilhados/Forms/AllItems.aspx?newTargetListUrl=%2Fsites%2FMEX%2FDocumentos%20Compartilhados&viewpath=%2Fsites%2FMEX%2FDocumentos%20Compartilhados%2FForms%2FAllItems%2Easpx&id=%2Fsites%2FMEX%2FDocumentos%20Compartilhados%2FATUALIZADO%20PLANOGRAMAS%20E%20DOCS%20MEX%2F1%20%2D%20PLANOGRAMAS%2F1%2E3%20RJ%2F1%2E3%2E1%20MERCEARIA&viewid=9c320b30%2Db32e%2D42f8%2D81e2%2D3d71f1a40414" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SharePoint | Planograma MEX</a>
-					<a href="http://nb02298643/share_point/quebras.php" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SharePoint | Prevenção de Perdas</a>
-					<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FGovernan%C3%A7a%20de%20Invent%C3%A1rio%20e%20Preven%C3%A7%C3%A3o%20de%20Perdas%2FPrograma%C3%A7%C3%A3o%20de%20Invent%C3%A1rio&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059&csf=1&web=1&e=6xbIqO&cid=612ac24a%2Dacec%2D4804%2Dbe41%2D19f79161cd50&FolderCTID=0x012000EBF8FDE488D5714EB2B0820F4110D01E" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SharePoint | Programação de Inventário</a>
-				    <a href="https://gpabr-my.sharepoint.com/personal/eder_jesus_gpabr_com/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Feder%5Fjesus%5Fgpabr%5Fcom%2FDocuments%2FENTRADAS%20FISCAIS%20%2D%20CONSULTA%20STATUS%20DE%20NOTAS&ga=1" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SharePoint | Status Notas Fiscais (ADM)
-					<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FMCE%2FAcompanhamento%20PIQue%20Sem%20A%C3%A7%C3%A3o&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059" class="collection-item blue-text"><i class="tiny material-icons">link</i> &nbsp;SharePoint | Vencimento e Maturação</a>
-			
-					<a href="http://10.141.0.46/siac/do/Login?method=Default" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SIAC Store</a>
-					<a href="http://10.141.3.109/siacxcash/Login.xhtml" class="collection-item blue-text "><i class="tiny material-icons">link</i> &nbsp;SIAC XCash</a>
-					<a href="http://pa02704497/siro/" class="collection-item blue-text "><i class="tiny material-icons">link</i> &nbsp;SIRO</a>
-					<a href="https://10.101.2.16/sispag-gpa" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;SISPAG GPA</a>
-					<a href="http://paw08/if10v2/inicio/inicio.asp" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Sistemas Corporativos - AC34 (PAW08)</a>
-					<a href="file://pafs03/automate2$/PROD_CSC/ATUAL/FIS/RECEB_FIS/ATUALIZA_STATUS_NF/DATA/SAIDAS/" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Status Notas Fiscais (ADM)</a>
-					<a href="https://universidadedovarejogpa.com.br/app/home/canal/gpa-capacita?section=eficiencia-em-acao&trail=cqc-combate-a-quebra-no-caixa" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Universidade do Varejo GPA | Combate a Quebra de Caixa</a>
-					<a href="https://universidadedovarejogpa.com.br/app/home/canal/home/sessao/treinamentos-obrigatorios" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Universidade do Varejo GPA | Treinamentos Obrigatórios</a>
-					<a href="https://visibilidade.cbdnet.com.br/login" class="collection-item blue-text  "><i class="tiny material-icons">link</i> &nbsp;Visibilidade GPA</a>
-			</div><br>
-
-			<!-- card seleção portaria vs prevenção -->
-			<div class="card" id="utilitarios">
-				<div class="card-content red" style="padding-bottom: 0;">
-					<h4 class="white-text center-align" style="margin: 0;"><i class="material-icons" style="font-size: 1.8rem">content_paste</i> <b>&nbsp;ROTINAS OPERACIONAIS</b></h4><br>
-				</div>
-				<div class="card-tabs">
-					<ul class="tabs tabs-fixed-width">
-						<li class="tab"><b><a class="active red-text montserrat-700" href="#card_portaria">PORTARIA/NFs</a></b></li>
-						<li class="tab"><b><a class="red-text montserrat-700" href="#card_prevencao">BOOK PREVENÇÃO</a></b></li>
-					</ul>
-				</div>
-				<div class="card-content grey lighten-4">
-					<div id="card_portaria">
-						<div class="collection">
-							<a href="http://nfecd-gpa.unisys.com.br/eFormseMonitor/" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;E-MONITOR | NOTA FISCAL LOJA (2ª VIA)</a>
-							<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/EntradaseSaidasdeNFporOperacao/EntradaseSaidasdeNFporOperacao.xdo" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;ORACLE SIM | ENTRADAS E SAÍDAS DE NF (AGENDA)</a>
-							<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/ListadeItensparaContagemCD/ListadeItensparaContagemCD.xdo" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;ORACLE SIM | LISTA DE CONTAGEM CD</a>
-							<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/ResumodaContagemeRecontagemCD/ResumodaContagemeRecontagemCD.xdo" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;ORACLE SIM | RESUMO DE CONTAGEM CD</a>
-							<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/ResumodaContagemeRecontagemFornecedor/ResumodaContagemeRecontagemFornecedor.xdo" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;ORACLE SIM | RESUMO DE CONTAGEM FORNECEDOR</a>
-							<a href="http://rmsprd/xmlpserver/Guest/SIM/GPA/MovimentacaoDiariadeItens/MovimentacaoDiariadeItens.xdo" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;ORACLE SIM | MOVIMENTAÇÃO DE ITENS (CONSULTA ESTOQUE PLU)</a>
-							<a href="https://gpabr.service-now.com/esc?id=my_requests" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;SERVICE NOW | MINHAS SOLICITAÇÕES (CHAMADOS)</a>
-							<a href="https://gpabr.service-now.com/esc?id=sc_cat_item&sys_id=34ed1d5b1bb2e550c04942ece54bcb8c" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;SERVICE NOW | ABERTURA DE OCORRÊNCIA</a>
-							<a href="https://gpabr.service-now.com/esc?id=sc_cat_item&sys_id=d82a59e41b7aa51068e8db51f54bcbee" class="collection-item red-text montserrat-700"><i class="mini material-icons">label</i> &nbsp;SERVICE NOW | ANÁLISE DE NOTAS FISCAL</a>
-						</div>
-					</div>
-					<div id="card_prevencao">
-						<div class="collection">
-							<a href="https://app.powerbi.com/groups/me/apps/698e3ff6-804a-48ac-b352-991b249a669f/reports/8072b7a6-b285-4627-9b70-38fb39dad312/ReportSectionb4e51904a1badc4b39aa?experience=power-bi" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;POWER BI | ONE PAGE</a>
-							<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?FolderCTID=0x012000EBF8FDE488D5714EB2B0820F4110D01E&id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FGPA%2FOne%20Page%20Loja&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;SHAREPOINT | ONE PAGE - LOJA</a>
-							<a href="https://app.powerbi.com/groups/me/reports/6c003941-1ebd-4f68-afba-093e889a53c8/ReportSection?experience=power-bi" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i>  &nbsp;POWER BI | TABELA ONE PAGE - LOJA</a>
-							<a href="https://app.powerbi.com/groups/me/reports/1a1d0382-083a-4275-a441-d324da7616c0/ReportSection?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&openReportSource=ReportInvitation&experience=power-bi" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;POWER BI | PAINEL GESTÃO A VISTA</a>
-							<a href="https://app.powerbi.com/groups/me/reports/e5ff2826-27b8-43a1-b34d-ea849b3d251e/ReportSection?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&openReportSource=ReportInvitation&experience=power-bi" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;POWER BI | DDE - DIAS DE ESTOQUE</a>
-							<a href="https://app.powerbi.com/groups/me/reports/35cf1a22-004a-41c1-bbaf-f76a3c1e7146/ReportSectionfe0099f6cc4fa8067a13?experience=power-bi" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;POWER BI | DDE - DIAS DE ESTOQUE (PERECÍVEIS)</a>
-							<!-- <a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?FolderCTID=0x012000EBF8FDE488D5714EB2B0820F4110D01E&id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FGPA%2FPain%C3%A9is%20Gerenciais&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;SHAREPOINT | EVOLUÇÃO PIQUE - <i> descontinuado </i></a> -->
-							<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?csf=1&web=1&e=xpeMt6&CID=6f496089%2D36bb%2D4613%2Db7e3%2Dfa91c9091f7b&FolderCTID=0x012000EBF8FDE488D5714EB2B0820F4110D01E&id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FMCE%2FItens%20Ofensores&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;SHAREPOINT | ITENS OFENSORES</a>
-							<a href="https://gpabr.sharepoint.com/sites/SharePoint-PrevenodePerdas-GPA/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FSharePoint%2DPrevenodePerdas%2DGPA%2FDocumentos%20Compartilhados%2FMCE%2FAcompanhamento%20PIQue%20Sem%20A%C3%A7%C3%A3o&viewid=d84ef93a%2D8c8a%2D4d91%2Dbae9%2De726bb8c4059" class="collection-item red-text montserrat-700"><i class="mini material-icons">folder</i> &nbsp;SHAREPOINT | VENCIMENTO E MATURAÇÃO</a>
-						</div>
-					</div>
-				</div>
-			</div><br>
-
-
-
-			<!-- card gestão de senha -->
-			<div class="card">
-				<div class="card-content teal">
-					<h4 class="center-align white-text" style="margin-top:0; margin-bottom:0;"><i class="material-icons" style="font-size: 2rem;">admin_panel_settings</i>&nbsp;GESTÃO DE SENHA DE REDE </h4>
-				</div>
-				<div class="card-content grey lighten-4">
-					<div class="row" style="margin-bottom: 0;">
-						<div class="col s6">
-							<div class="card">
-								<div class="card-content">
-									<h5 class="header teal-text text-darken-1" style="margin-top: 0;">PASSO 1: </h5>
-									<p> Acesse com sua conta e senha de rede > em “Continuar Conectado?” clique em “não” > Clique em configurar agora > Informe cód. país + DDD + nº celular, clique enviar por SMS, verifique em seu celular e volte para digitar o cód. recebido > Clique em “verificar” > Clique em concluir. </p><br>
-								</div>
-								<div class="card-action"><a class="montserrat-700" href="https://aka.ms/ssprsetup"><i class="mini material-icons" id="card_password">settings</i> &nbsp;Pré-requisito (Cadastro)</a></div>
-							</div>
-						</div>
-						<div class="col s6">
-							<div class="card">
-								<div class="card-content">
-									<h5 class="header teal-text text-darken-1" style="margin-top: 0;"> PASSO 2: </h5>
-									<p> Informe seu e-mail e o código captcha e clique em “Avançar” > Clique em “Esqueci minha senha” e depois em “Avançar” > Insira o número de telefone cadastrado e clique em “Enviar SMS” > Insira o código recebido e clique em “Avançar” > Insira uma nova senha e clique em “Concluir”. </p>
-								</div>
-								<div class="card-action"><a class="montserrat-700" href="https://aka.ms/sspr"><i class="mini material-icons" id="card_password">settings</i> &nbsp;Desbloqueio / troca de senha</a></div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div><br>
-
-			<!-- card listagem IPs balanças/CPU -->
-			<div class="card" id="IP">
-				<div class="card-content blue" style="padding-bottom: 0;">
-					<h4 class="white-text center-align" style="margin: 0;"><i class="material-icons" style="font-size: 1.8rem">devices</i> <b>&nbsp;RELAÇÃO DE DISPOSITIVOS IP</b></h4><br>
-				</div>
-				<div class="card-tabs">
-					<ul class="tabs tabs-fixed-width">
-						<li class="tab"><b><a class="active montserrat-700 blue-text" href="#card_balanca">BALANÇA</a></b></li>
-						<li class="tab"><b><a class="montserrat-700 blue-text" href="#card_cpu">CPU</a></b></li>
-						<li class="tab"><b><a class="montserrat-700 blue-text" href="#card_impressora">IMPRESSORA</a></b></li>
-					</ul>
-				</div>
-				<div class="card-content grey lighten-4">
-					<div id="card_balanca">
-						<ul class="collection">
-							<span class="blue-text text-darken-1">
-								<li class="collection-item"><b>[10.42.181.13] BALANÇA 02:</b> PADARIA - SALA</li>
-								<li class="collection-item"><b>[10.42.181.14] BALANÇA 05:</b> PADARIA - BALCÃO</li>
-								<li class="collection-item"><b>[10.42.181.16] BALANÇA 06:</b> AÇOUGUE - SALA</li>
-								<li class="collection-item"><b>[10.42.181.22] BALANÇA 08:</b> FRIOS - SALA</li>
-								<li class="collection-item"><b>[10.42.181.11] BALANÇA 09:</b> AÇOUGUE - BALCÃO</li>
-								<li class="collection-item"><b>[10.42.181.18] BALANÇA 10:</b> FRIOS - BALCÃO</li>
-								<li class="collection-item"><b>[10.42.181.23] BALANÇA 12:</b> FRENTE DE CAIXA - SELF</li>
-								<li class="collection-item"><b>[10.42.181.24] BALANÇA 13:</b> FLV - SALA</li>
-								<li class="collection-item"><b>[10.42.181.25] BALANÇA 14:</b> PEIXARIA - BALCÃO</li>
-								<li class="collection-item"><b>[10.42.181.#] BALANÇA 16:</b> FLV - SALÃO</li>
-							</span>
-						</ul>
-						<p class="center-align blue-grey-text text-darken-3" style="font-size: 1rem;"><i class="tiny material-icons" style="vertical-align: middle;">info</i> &nbsp; CARGA NA BALANÇA :: CPU CPD I >> MGV7.exe >> USER: ADMINL // SENHA: LOJA1833</p>
-					</div>
-					<div id="card_cpu">
-						<ul class="collection">
-							<span class="blue-text text-darken-1">
-								<li class="collection-item"><b>[10.18.33.20] CPU: </b> GERENTE </li>
-								<li class="collection-item"><b>[10.18.33.14] CPU: </b> SUBGERENTE </li>
-								<li class="collection-item"><b>[10.18.33.23] CPU: </b> ADM </li>
-								<li class="collection-item"><b>[10.18.33.18] CPU: </b> RH</li>
-								<li class="collection-item"><b>[10.18.33.17] CPU (MGV7-BALANÇA): </b> CPD I </li>
-								<li class="collection-item"><b>[10.18.33.3] CPU (TIRA-TEIMA): </b> CPD II </li>
-								<li class="collection-item"><b>[10.18.33.13] CPU: </b> DEPÓSITO </li>
-								<li class="collection-item"><b>[10.18.33.21] CPU: </b> THIAGO </li>
-								<li class="collection-item"><b>[10.18.33.15] CPU: </b> PORTARIA </li>
-								<li class="collection-item"><b>[10.18.33.22] CPU: </b> FRENTE DE CAIXA </li>
-								<li class="collection-item"><b>[10.18.33.19] CPU: </b> E-COMMERCE </li>
-							</span>
-						</ul>
-						<p class="center-align blue-grey-text text-darken-3" style="font-size: 1rem;"><i class="tiny material-icons" style="vertical-align: middle;">warning</i> &nbsp; CPU DE APLICAÇÕES NÃO PODEM SER DESLIGADAS! CASO AO CONTRÁRIO, O SISTEMA NÃO SUBIRÁ AS INFORMAÇÕES.</p>
-						<p class="center-align blue-grey-text text-darken-3" style="font-size: 1rem;"><i class="tiny material-icons" style="vertical-align: middle;">info</i> &nbsp; CARGA NA BALANÇA :: CPU I CPD >> MGV7.exe >> USER: ADMINL // SENHA: LOJA1833</p>
-					</div>
-					<div id="card_impressora">
-						<ul class="collection">
-							<span class="blue-text text-darken-1">
-								<li class="collection-item"><b>[10.42.181.51] IMPRESSORA ZEBRA: </b> PORTÁTIL 51 </li>
-								<li class="collection-item"><b>[10.42.181.52] IMPRESSORA ZEBRA: </b> PORTÁTIL 52 </li>
-								<li class="collection-item"><b>[\\CORP-GCE-PRD-W3\Q_1833_RT_01] [10.18.33.221] IMPRESSORA LEXMARK: </b> DEPÓSITO </li>
-								<li class="collection-item"><b>[\\CORP-GCE-PRD-W3\Q_1833_RT_02] [10.18.33.222] IMPRESSORA LEXMARK: </b> PORTARIA </li>
-								<li class="collection-item"><b>[\\CORP-GCE-PRD-W3\Q_1833_RT_03] [10.18.33.223] IMPRESSORA LEXMARK: </b> FRENTE DE CAIXA </li>
-								<li class="collection-item"><b>[\\CORP-GCE-PRD-W3\Q_1833_RT_06] [10.18.33.226] IMPRESSORA RICOH: </b> CPD (CARTAZ) </li>
-							</span>
-						</ul>
-						<p class="center-align blue-grey-text text-darken-3" style="font-size: 1rem;"><i class="tiny material-icons" style="vertical-align: middle;">info</i> &nbsp; GPR WEB >> CONFIGURAÇÕES >> IMPRESSORA >> \\CORP-GCE-PRD-W3.cbd.root.gpa\Q_1833_RT_01</p>
-					</div>
-				</div>
-			</div><br>
-
-		</div><br> <!-- fecha o container -->
-
-		<!-- rodapé -->
-		<footer class="page-footer blue darken-2">
-			<div class="container white-text">
-				<h5 style="margin-top: 0"><i class="material-icons tiny"> contact_phone</i> &nbsp;SUPORTE NAUS</h5>
-				<h4 style="margin: 0;"><b><a href="tel:+551151168268" class="blue-text text-lighten-4"> (11) 5116 8268 </a></b></h4>
-			</div><br>
-			<div class="footer-copyright">
-				<div class="container">
-					<div class="left">CNPJ: 47.508.411/1681-70 :: ABC CB 1833 | Rua México, 160, Centro, Araruama-RJ</div>
-					<div class="right">© 2023 By <a href="mailto: thiago.vieira1@gpabr.com" class="white-text">Thiago Teles</a> | Atualizado: 19/12/2026</div>
-				</div>
-			</div>
-		</footer>
-
-
-
-		<!-- Scripts: abas, busca do Sumário A-Z e últimos acessos -->
-		<script>
-			document.addEventListener('DOMContentLoaded', function () {
-
-				/* ABAS DOS CARDS */
-				document.querySelectorAll('.tabs').forEach(function (tabs) {
-					var links = tabs.querySelectorAll('.tab a');
-					var card = tabs.closest('.card');
-					if (!card) return;
-
-					var contents = card.querySelectorAll('.card-content.grey.lighten-4 > div');
-
-					function activate(id) {
-						links.forEach(function (link) {
-							link.classList.toggle('active',
-								link.getAttribute('href') === '#' + id);
-						});
-
-						contents.forEach(function (content) {
-							content.style.display =
-								content.id === id ? 'block' : 'none';
-						});
-					}
-
-					links.forEach(function (link) {
-						link.addEventListener('click', function (event) {
-							event.preventDefault();
-							var href = this.getAttribute('href');
-							if (href) activate(href.substring(1));
-						});
-					});
-
-					var active = tabs.querySelector('.tab a.active');
-					if (active) {
-						activate(active.getAttribute('href').substring(1));
-					} else if (links.length) {
-						activate(links[0].getAttribute('href').substring(1));
-					}
-				});
-
-
-				/* BUSCA DO SUMÁRIO A-Z + ÚLTIMOS ACESSOS */
-				var campo = document.getElementById('buscaSumario');
-				var sumario = document.getElementById('sumarioAcesso');
-				var label = document.querySelector('label[for="buscaSumario"]');
-				var ultimosAcessos = document.getElementById('maisAcessados');
-				var ultimosAcessosLista = document.getElementById('maisAcessadosLista');
-
-				var STORAGE_KEY = 'gpa_ultimos_acessos';
-				var LIMITE = 6;
-
-				if (!campo || !sumario) return;
-
-				function normalizar(texto) {
-					return String(texto || '')
-						.toLocaleLowerCase('pt-BR')
-						.normalize('NFD')
-						.replace(/[\u0300-\u036f]/g, '');
-				}
-
-				function atualizarLabel() {
-					if (label) {
-						label.classList.toggle('active',
-							campo === document.activeElement ||
-							campo.value.length > 0);
-					}
-				}
-
-				function lerUltimosAcessos() {
-					try {
-						var dados = JSON.parse(
-							localStorage.getItem(STORAGE_KEY) || '[]'
-						);
-
-						return Array.isArray(dados) ? dados : [];
-					} catch (e) {
-						return [];
-					}
-				}
-
-				function salvarUltimosAcessos(lista) {
-					try {
-						localStorage.setItem(
-							STORAGE_KEY,
-							JSON.stringify(lista.slice(0, LIMITE))
-						);
-					} catch (e) {}
-				}
-
-				function chaveDoLink(link) {
-					try {
-						return new URL(link.href, window.location.href).href;
-					} catch (e) {
-						return link.getAttribute('href') || '';
-					}
-				}
-
-				/* Obtém somente o texto do link, sem o conteúdo textual
-				   dos ícones Material Icons (ex.: "link"). */
-				function tituloDoLink(link) {
-					var clone = link.cloneNode(true);
-					clone.querySelectorAll('.material-icons').forEach(function (icone) {
-						icone.remove();
-					});
-					return clone.textContent
-						.replace(/^\s*🔗\s*/, '')
-						.trim();
-				}
-
-				function registrarAcesso(link) {
-					var chave = chaveDoLink(link);
-					if (!chave) return;
-
-					var lista = lerUltimosAcessos();
-
-					/* Remove o item se ele já estiver na lista.
-					   Assim ele volta para o topo sem criar duplicidade. */
-					lista = lista.filter(function (item) {
-						return item.url !== chave;
-					});
-
-					lista.unshift({
-						url: chave,
-						titulo: tituloDoLink(link)
-					});
-
-					salvarUltimosAcessos(lista);
-				}
-
-				function atualizarUltimosAcessos() {
-					if (!ultimosAcessos || !ultimosAcessosLista) return;
-
-					var lista = lerUltimosAcessos();
-					var links = Array.prototype.slice.call(
-						sumario.querySelectorAll('a.collection-item')
-					);
-
-					/* Usa os dados atuais do Sumário para garantir que
-					   o título exibido esteja sempre atualizado. */
-					var itens = lista.map(function (item) {
-						var link = links.find(function (atual) {
-							return chaveDoLink(atual) === item.url;
-						});
-
-						if (!link) return null;
-
-						return {
-							link: link,
-							titulo: tituloDoLink(link)
-						};
-					}).filter(function (item) {
-						return item !== null;
-					}).slice(0, LIMITE);
-
-					ultimosAcessosLista.innerHTML = '';
-
-					if (!itens.length) {
-						ultimosAcessos.style.display = 'none';
-						return;
-					}
-
-					ultimosAcessos.style.display = '';
-
-					itens.forEach(function (item) {
-						var botao = document.createElement('a');
-
-						botao.href = item.link.href;
-						botao.className =
-							'blue-text text-darken-1 mais-acessado-item';
-						botao.title = 'Último acesso';
-
-						var icone = document.createElement('i');
-						icone.className = 'material-icons';
-						icone.style.fontSize = '1rem';
-						icone.textContent = 'history';
-
-						botao.appendChild(icone);
-                        var texto = document.createElement('span');
-                        texto.textContent = item.titulo;
-                        botao.appendChild(texto);
-
-						/* Se o usuário clicar novamente em um item dos
-						   últimos acessos, ele também deve ser atualizado. */
-						botao.addEventListener('click', function () {
-							registrarAcesso(item.link);
-						});
-
-						ultimosAcessosLista.appendChild(botao);
-					});
-				}
-
-				function filtrarSumario() {
-					var termo = normalizar(campo.value.trim());
-					var links = sumario.querySelectorAll('a.collection-item');
-
-					links.forEach(function (link) {
-						var texto = normalizar(link.textContent);
-
-						link.style.display =
-							(!termo || texto.indexOf(termo) !== -1)
-								? ''
-								: 'none';
-					});
-
-					atualizarLabel();
-				}
-
-				campo.addEventListener('focus', atualizarLabel);
-				campo.addEventListener('blur', atualizarLabel);
-				campo.addEventListener('input', filtrarSumario);
-
-				/* Registra somente os links do Sumário A-Z. */
-				sumario.querySelectorAll('a.collection-item').forEach(function (link) {
-					link.addEventListener('click', function () {
-						registrarAcesso(link);
-					});
-				});
-
-				atualizarUltimosAcessos();
-				atualizarLabel();
-			});
-		</script>
-		<script>
-			const btnTopo = document.getElementById('btnTopo');
-			const btnTopoContainer = document.getElementById('btnTopoContainer');
-
-			window.addEventListener('scroll', function () {
-				if (window.scrollY > 300) {
-					btnTopoContainer.classList.add('mostrar');
-				} else {
-					btnTopoContainer.classList.remove('mostrar');
-				}
-			});
-
-			btnTopo.addEventListener('click', function (e) {
-				e.preventDefault();
-
-				window.scrollTo({
-					top: 0,
-					behavior: 'smooth'
-				});
-			});
-		</script>
-		<script src="materialize.min.js"></script>
-				<script>
-			document.addEventListener('DOMContentLoaded', function () {
-				if (window.M && M.Modal) {
-					var modals = document.querySelectorAll('.modal');
-					M.Modal.init(modals, { dismissible: true, opacity: 0.5, inDuration: 250, outDuration: 200 });
-				}
-			});
-		</script>
-	</body>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Cartazes</title>
+<link rel="icon" href="logo.ico">
+<link rel="stylesheet" href="style.css?v=112">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<style id="v32-ajustes-espaco">
+/* v32: compactação vertical para cartazes DE+POR */
+.cartaz .barcode-svg,
+.cartaz svg.barcode-svg {
+  max-height: 18px !important;
+  height: 18px !important;
+}
+.cartaz .validade-oferta,
+.cartaz .validade,
+.cartaz .offer-validity {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+}
+@media print {
+  .cartaz .barcode-svg,
+  .cartaz svg.barcode-svg {
+    max-height: 18px !important;
+    height: 18px !important;
+  }
+  .cartaz .validade-oferta,
+  .cartaz .validade,
+  .cartaz .offer-validity {
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+}
+</style>
+
+
+<style id="v40-qtd-cartaz-ui">
+.qtd-cartaz-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+.qtd-cartaz-control button {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 6px !important;
+  line-height: 1 !important;
+}
+.qtd-cartaz-control button .material-icons {
+  font-size: 20px !important;
+  line-height: 1 !important;
+}
+.qtd-cartaz-control input[type="number"] {
+  width: 58px !important;
+  height: 34px !important;
+  box-sizing: border-box !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  text-align: center !important;
+  font: inherit !important;
+  font-weight: 600 !important;
+  border: 1px solid #c7c7c7 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #222 !important;
+  -moz-appearance: textfield;
+}
+.qtd-cartaz-control input[type="number"]::-webkit-outer-spin-button,
+.qtd-cartaz-control input[type="number"]::-webkit-inner-spin-button {
+  margin: 0;
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .qtd-cartaz-control button {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+  }
+  .qtd-cartaz-control input[type="number"] {
+    width: 62px !important;
+    height: 36px !important;
+  }
+}
+</style>
+
+</head>
+<body>
+<div id="loginScreen" class="login-screen" aria-modal="true" role="dialog" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <div class="login-logo-wrap"><img src="login-logo-extra-mercado.png" alt="Extra Mercado" class="login-logo"></div>
+    <div class="login-icon"><span class="material-symbols-rounded" aria-hidden="true">lock</span></div>
+    <h1 id="loginTitle">Acesso ao Gerador</h1>
+  <form id="loginForm" autocomplete="off">
+    <div class="login-input-wrap">
+      <span class="material-symbols-rounded login-field-icon" aria-hidden="true">lock</span>
+      <input id="loginPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
+      <button id="loginBtn" class="login-submit" type="submit" aria-label="Entrar" title="Entrar">
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+    <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+  </form>
+  </div>
+</div>
+<header>
+  <div class="header-brand">
+    <img class="brand-logo" src="logo-extra-mercado.png" alt="Extra Mercado">
+    <div class="brand-copy">
+      <div class="brand">GERADOR DE CARTAZES</div>
+      <div class="subtitle">Substituto do fluxo de planilhas • Result / PBi / Zebrinha / COD</div>
+    </div>
+  </div>
+  <div class="status" id="status">Aguardando arquivo</div>
+</header>
+
+<nav class="steps">
+  <button class="step active" data-page="entrada">1 · Entrada</button>
+  <button class="step" data-page="tratamento">2 · Tratamento</button>
+  <button class="step" data-page="cartazes">3 · Cartazes</button>
+  <button class="step" data-page="impressao">4 · Impressão</button>
+  <button class="step" data-page="cod">5 · COD</button>
+</nav>
+
+<main>
+<section id="entrada" class="page active">
+  <div class="hero">
+    <h1>Central de Cartazes</h1>
+    <p>Carregue o arquivo da empresa e deixe o sistema organizar os dados para você.</p>
+  </div>
+  <div class="source-grid">
+    <label class="source-card selected"><input type="radio" name="source" value="Result" checked>
+      <strong>RESULT</strong><span>Arquivo (.csv) de tarefas do Cockpit.</span>
+    </label>
+    <label class="source-card"><input type="radio" name="source" value="PBi">
+      <strong>PBi</strong><span>Arquivo (data.xlsx) do Power Bi Ofertas.</span>
+    </label>
+    <label class="source-card"><input type="radio" name="source" value="Zebrinha">
+      <strong>ZEBRINHA</strong><span>Tabela (ctrl+c) da solicitação de rebaixa automática via e-mail</span>
+    </label>
+  </div>
+  <div id="fileInputArea">
+  <div class="drop" id="drop">
+    <input type="file" id="file" accept=".xlsx,.xls,.csv">
+    <div class="drop-icon"><span class="material-symbols-rounded" aria-hidden="true">upload_file</span></div>
+    <h2>Solte o arquivo aqui</h2>
+    <p>ou toque/clique para selecionar XLSX, XLS ou CSV</p>
+    <small>O arquivo fica vinculado a esta sessão até você removê-lo.</small>
+  </div>
+
+  <div class="file-card hidden" id="fileCard">
+    <div class="file-icon" id="fileIcon"><span class="material-symbols-rounded" aria-hidden="true">description</span></div>
+    <div class="file-info">
+      <strong id="fileName">—</strong>
+      <div class="file-meta">
+        <span id="fileType">—</span>
+        <span id="fileSize">—</span>
+        <span id="fileDate">—</span>
+      </div>
+      <div class="file-desc" id="fileDesc">Arquivo selecionado para processamento.</div>
+    </div>
+    <button class="clear-file" id="clearFile" type="button"><span class="material-symbols-rounded" aria-hidden="true">delete</span> Limpar</button>
+  </div>
+
+  </div>
+  <div id="zebrinhaInputArea" class="hidden">
+    <label for="zebrinhaText"><strong>Cole aqui a tabela do e-mail da ZEBRINHA</strong></label>
+    <textarea id="zebrinhaText" rows="12" placeholder="Cole o cabeçalho e as linhas da tabela aqui. As colunas devem estar separadas por tabulações."></textarea>
+    <p class="drop-hint">Inclua o cabeçalho. O sistema reconhecerá as colunas pelo nome.</p>
+  </div>
+  <div class="toolbar">
+    <button class="primary" id="processBtn" disabled>Processar arquivo</button>
+    <button class="primary hidden" id="processQaBtn" disabled>Processar arquivo QA</button>
+    <a class="source-link" id="resultLink" href="http://gpradmin.gpabr.com/GPA.GPRCockpit/Indicadores/Execucao#" target="_blank" rel="noopener noreferrer">Acessar GPR Cockpit</a>
+    <a class="source-link hidden" id="pbiLink" href="https://app.powerbi.com/groups/me/reports/968d44b3-c17c-4d91-8bf6-6071f1e4b98b/ReportSection?ctid=1a53e6b6-7562-4b9f-83d0-e71a8891667e&amp;experience=power-bi" target="_blank" rel="noopener noreferrer">Acessar Power Bi Ofertas</a>
+    <a class="source-link hidden" id="outlookLink" href="https://outlook.office.com/" target="_blank" rel="noopener noreferrer">Acessar Outlook</a>
+  </div>
+  <div class="drop-hint" id="dropHint">Nenhum arquivo selecionado.</div>
+</section>
+
+<section id="tratamento" class="page">
+  <div class="section-head"><div><h2>Tratamento</h2><p>Dados resumidos para geração dos cartazes.</p></div>
+  <div class="stats" id="stats"></div></div>
+  <div class="filters">
+    <input id="search" placeholder="Pesquisar PLU ou descrição...">
+    
+  <select id="deptFilter" aria-label="Filtrar por departamento">
+    <option value="">Todos os Deptos.</option>
+    <option value="1">1 — MERCEARIA</option>
+    <option value="2">2 — PERECÍVEIS</option>
+    <option value="4">4 — ELETRO</option>
+    <option value="6">6 — TÊXTIL</option>
+    <option value="8">8 — PROJETOS ESPECIAIS</option>
+    <option value="11">11 — BAZAR</option>
+  </select><select id="dynFilter"><option value="">Todas as dinâmicas</option></select>
+    <button id="resetTreatmentFilters" class="secondary treatment-filter-reset" type="button"><span class="material-symbols-rounded" aria-hidden="true">refresh</span> LIMPAR</button>
+  </div>
+  <div class="table-wrap"><table id="dataTable"></table></div>
+  <div class="page-nav treatment-nav"><button class="secondary" data-prev="entrada"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> RETROCEDER</button><div class="treatment-actions"><button class="secondary treatment-clear" id="clearAllQty" type="button"><span class="material-symbols-rounded" aria-hidden="true">clear_all</span> ZERAR CARTAZ</button><button class="secondary treatment-clear" id="clearRegularQty" type="button"><span class="material-symbols-rounded" aria-hidden="true">clear_all</span> ZERAR REGULAR</button><button class="primary" data-next="cartazes"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span> AVANÇAR</button></div></div>
+</section>
+
+<section id="cartazes" class="page">
+  <div class="section-head"><div><h2>Cartazes</h2><p>Selecione o tipo de tratamento e revise a quantidade.</p></div></div>
+  <div class="mode-grid">
+    <button class="mode active" data-mode="padrao">Padrão</button>
+    <button class="mode" data-mode="percentual">Percentual</button>
+    <button class="mode" data-mode="pack">Pack</button>
+    <button class="mode" data-mode="parcela">Parcelamento</button>
+  </div>
+  <div class="control-row">
+    <label id="discountLabel">Desconto % <input type="number" id="discount" value="10" min="0" max="100"></label>
+    <fieldset id="percentOptions" class="percent-options hidden"><legend>Tipo de desconto</legend><label><input type="radio" name="percentType" value="cartao-extra"> EXCLUSIVO CARTÃO EXTRA</label><label><input type="radio" name="percentType" value="personalizado" checked> PERSONALIZADO</label></fieldset>
+    <label id="percentTextLabel" class="hidden">Texto promocional <input type="text" id="percentText" placeholder="Ex.: 10% DE DESCONTO"></label>
+    <label id="packQtyLabel" class="hidden">Unidades do pack <input type="number" id="packQty" value="2" min="1"></label>
+    <label id="installmentsLabel" class="hidden">Parcelas <input type="number" id="installments" value="2" min="1"></label>
+    <button class="primary" id="rebuild">Atualizar</button>
+  </div>
+  <div class="summary-card" id="cartSummary"></div>
+  <div class="page-nav"><button class="secondary" data-prev="tratamento"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> RETROCEDER</button><button class="primary" data-next="impressao"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span> AVANÇAR</button></div>
+</section>
+
+<section id="impressao" class="page">
+  <div class="section-head"><div><h2>Pré-visualização de impressão</h2><p id="printFormatDescription">A4 horizontal • 8 cartazes A7 por página.</p></div>
+  <button class="primary" id="printBtn"><span class="material-symbols-rounded" aria-hidden="true">print</span> Imprimir</button></div>
+  <div class="print-format-selector" role="group" aria-label="Formato do cartaz"><button type="button" class="format-choice active" data-format="A7" aria-pressed="true">A7</button><button type="button" class="format-choice" data-format="A6" aria-pressed="false">A6</button></div>
+  <div class="print-controls">
+    <button id="prevPage" type="button" aria-label="Página anterior"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span></button>
+    <label>Página <select id="pageSelect"></select></label>
+    <button id="nextPage" type="button" aria-label="Próxima página"><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span></button>
+    <span id="pageInfo"></span>
+    <div class="print-actions">
+      <button id="printAllBtn" type="button"><span class="material-symbols-rounded" aria-hidden="true">print</span> Imprimir todas as páginas</button>
+    </div>
+  </div>
+  <div id="printArea" class="a4"></div>
+  <div id="printAllArea" aria-hidden="true"></div>
+  <div class="page-nav"><button class="secondary" data-prev="cartazes"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> RETROCEDER</button><button class="primary" data-next="cod"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span> AVANÇAR</button></div>
+</section>
+
+<section id="cod" class="page">
+  <div class="section-head"><div><h2>COD • Código de barras</h2><p>PLU convertido para Code 39, pronto para impressão.</p></div>
+  <button class="primary" id="codPrint"><span class="material-symbols-rounded" aria-hidden="true">print</span> Imprimir COD</button></div>
+  <div class="table-wrap" hidden aria-hidden="true"><table id="codTable"></table></div>
+  <div id="codPrintArea" class="cod-print-area" aria-hidden="true"></div>
+  <div class="page-nav"><button class="secondary" data-prev="impressao"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> RETROCEDER</button></div>
+</section>
+</main>
+<footer>© 2026 By Thiago Teles</footer>
+<script src="app.js?v=112"></script>
+</body>
 </html>
