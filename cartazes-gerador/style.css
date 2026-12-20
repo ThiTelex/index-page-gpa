@@ -2014,3 +2014,89 @@ body.format-a6 #impressao .cart-pricing{
 @media print {
   .cod-preview-hint { display: none !important; }
 }
+
+
+/* v108 — COD: impressão fixa em A4 paisagem, com grade semelhante à prévia. */
+@media print {
+  @page { size: A4 landscape !important; margin: 5mm !important; }
+  html, body {
+    width: 287mm !important; min-width: 287mm !important;
+    min-height: 200mm !important; margin: 0 !important;
+    padding: 0 !important; background: #fff !important;
+  }
+  body.printing-cod > * { display: none !important; }
+  body.printing-cod main {
+    display: block !important; width: 287mm !important;
+    max-width: 287mm !important; margin: 0 !important; padding: 0 !important;
+  }
+  body.printing-cod main > section:not(#cod) { display: none !important; }
+  body.printing-cod main > #cod {
+    display: block !important; width: 287mm !important;
+    min-height: 0 !important; height: auto !important;
+    max-width: none !important; margin: 0 !important; padding: 0 !important;
+  }
+  body.printing-cod #cod .section-head,
+  body.printing-cod #cod .print-controls,
+  body.printing-cod #cod .table-wrap,
+  body.printing-cod #cod .cod-preview-hint { display: none !important; }
+  body.printing-cod #codPrintArea {
+    position: static !important; left: auto !important; top: auto !important;
+    display: block !important; visibility: visible !important;
+    width: 287mm !important; margin: 0 !important; padding: 0 !important;
+    background: #fff !important; overflow: visible !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-page {
+    display: block !important; box-sizing: border-box !important;
+    width: 287mm !important; height: 200mm !important;
+    min-height: 200mm !important; max-height: 200mm !important;
+    margin: 0 !important; padding: 1mm 0 0 !important;
+    overflow: hidden !important;
+    break-after: page !important; page-break-after: always !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-page:last-child {
+    break-after: auto !important; page-break-after: auto !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-grid {
+    display: grid !important; box-sizing: border-box !important;
+    width: 287mm !important; grid-template-columns: repeat(7,minmax(0,1fr)) !important;
+    grid-auto-rows: 36mm !important; column-gap: 2mm !important;
+    row-gap: 2mm !important; align-content: start !important;
+    margin: 0 !important; padding: 0 !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-category {
+    grid-column: 1 / -1 !important; box-sizing: border-box !important;
+    height: 6mm !important; min-height: 6mm !important;
+    margin: 0 !important; padding: 1mm 0 !important;
+    border-bottom: 1px solid #333 !important;
+    font-size: 9pt !important; line-height: 4mm !important;
+    font-weight: 800 !important; break-after: avoid !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-item {
+    display: flex !important; box-sizing: border-box !important;
+    width: auto !important; height: 36mm !important; min-height: 36mm !important;
+    max-height: 36mm !important; margin: 0 !important; padding: 2mm !important;
+    border: 1px solid #999 !important; background: #fff !important;
+    overflow: hidden !important; break-inside: avoid !important;
+    page-break-inside: avoid !important; justify-content: space-between !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-desc {
+    display: -webkit-box !important; -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important; white-space: normal !important;
+    overflow: hidden !important; text-overflow: clip !important;
+    width: 100% !important; min-height: 10mm !important; max-height: 10mm !important;
+    margin: 0 0 1mm !important; font-size: 8pt !important;
+    line-height: 3.2mm !important; font-weight: 700 !important;
+    text-align: center !important; overflow-wrap: anywhere !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-item .barcode-svg {
+    display: block !important; width: 100% !important;
+    height: 13mm !important; max-height: 13mm !important;
+    flex: 0 0 13mm !important; margin: 0 auto !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-plu {
+    width: 100% !important; margin: 1mm 0 0 !important;
+    font-size: 7pt !important; line-height: 3mm !important;
+    text-align: center !important;
+  }
+  body.printing-cod #codPrintArea .cod-print-page-number { display: none !important; }
+}

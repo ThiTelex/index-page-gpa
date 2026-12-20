@@ -655,20 +655,37 @@ function renderCOD(){
   const codTableEl=$("codTable");
   if(codTableEl) codTableEl.innerHTML=html;
 
-  // Impressão COD paginada em folhas A4 retrato, com margem segura.
-  // Cada página recebe até 35 códigos (7 linhas x 5 colunas), preservando a categoria.
-  const perPage=35;
+  // Impressão COD A4 paisagem: sete colunas, cartões inteiros e cabeçalho por categoria.
+  // Cada página comporta até cinco faixas de grade; cabeçalhos também consomem uma faixa.
+  const columns=7, maxGridRows=5;
   const pages=[];
-  let pageItems=[], pageCount=0, last=null;
+  let pageItems=[], usedRows=0;
+  const pushPage=()=>{ if(pageItems.length){pages.push(pageItems);pageItems=[];usedRows=0;} };
+  const groups=[];
   for(const r of a){
     const cat=String(r.category||"Sem categoria").trim()||"Sem categoria";
-    if(pageCount>=perPage){pages.push(pageItems);pageItems=[];pageCount=0;last=null;}
-    if(cat!==last){
-      pageItems.push(`<div class="cod-print-category">${esc(cat)}</div>`);
-      last=cat;
+    let group=groups[groups.length-1];
+    if(!group || group.category!==cat){group={category:cat,items:[]};groups.push(group);}
+    group.items.push(r);
+  }
+  for(const group of groups){
+    let offset=0;
+    while(offset<group.items.length){
+      if(usedRows>=maxGridRows) pushPage();
+      // Keep category heading with at least one product row; repeat it after a page break.
+      if(usedRows===maxGridRows) pushPage();
+      const availableRows=maxGridRows-usedRows-1;
+      if(availableRows<1) { pushPage(); continue; }
+      const take=Math.min(group.items.length-offset, availableRows*columns);
+      pageItems.push(`<div class="cod-print-category">${esc(group.category)}</div>`);
+      const batch=group.items.slice(offset,offset+take);
+      for(const r of batch){
+        pageItems.push(`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,34)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`);
+      }
+      usedRows += 1 + Math.ceil(batch.length/columns);
+      offset += take;
+      if(offset<group.items.length) pushPage();
     }
-    pageItems.push(`<div class="cod-print-item"><div class="cod-print-desc">${esc(r.desc||"")}</div>${code39SVG(String(r.plu),150,28)}<div class="cod-print-plu">PLU ${esc(r.plu)}</div></div>`);
-    pageCount++;
   }
   if(pageItems.length) pages.push(pageItems);
   const total=pages.length||1;
