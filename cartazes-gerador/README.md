@@ -1,4 +1,12 @@
-# Gerador de Cartazes — v112
+# Gerador de Cartazes — v115
+
+## v115
+- Rodapé dividido conforme solicitado: `© 2026 By Thiago Teles ` permanece fixo no HTML.
+- O elemento `#footerVersion` inicia vazio; o JavaScript carrega `version.json` e insere nele o texto `# Gerador de Cartazes — v115`.
+- Removido o separador `|` do rodapé.
+- Atualizados os parâmetros de cache de `style.css` e `app.js` para v115.
+- Mantidas as funcionalidades e correções da versão v114.
+
 
 - Base funcional: v107 estável.
 - Mantida a impressão COD v111, incluindo agrupamento por Nome Subcateg., quebra entre linhas completas e paginação.
@@ -20,8 +28,18 @@
 
 Validação automatizada: sintaxe JavaScript e integridade do ZIP.
 
+## v114
+- Removido o texto externo “Página” ao lado do seletor; o próprio dropdown continua exibindo “Página N”.
+- Mantido o nome acessível do seletor para leitores de tela.
+- Fundo do dropdown de paginação alterado para branco.
+- Rodapé passa a exibir a versão atual, carregada de `version.json`.
+- `version.json` mantém o mesmo texto da primeira linha deste README.
+- Demais recursos da v113 preservados.
 
-## v113
-- Adicionados botões flutuantes de rolagem para topo e fim, visíveis somente na etapa Tratamento.
-- “Imprimir todas as páginas” passou a ser a ação azul em destaque; “Imprimir” ficou cinza.
-- Dropdown de seleção de páginas padronizado com fundo cinza e bordas arredondadas.
+## Regra obrigatória para toda nova versão
+1. Atualizar o número da versão na primeira linha deste `README.md`.
+2. Atualizar `version.json`, mantendo `readmeTitle` exatamente igual à primeira linha do README.
+3. Atualizar o parâmetro de cache do script `app.js?v=...` no `index.html` para a mesma versão.
+4. Registrar no README as alterações da versão em uma nova seção, sem apagar o histórico anterior.
+5. Validar a sintaxe JavaScript, conferir a integridade do ZIP e testar os fluxos afetados antes de entregar.
+6. Não alterar recursos fora do escopo solicitado; preservar como referência a última versão estável.

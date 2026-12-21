@@ -41,6 +41,23 @@ const dynamics={10:"REGULAR",12:"OFERTA",13:"PRÓXIMO AO VENCIMENTO",15:"MARKDOW
 const descDyn={10:"APROVEITE",12:"OFERTA",13:"PRÓXIMO AO VENCIMENTO",15:"ÚLTIMAS UNIDADES",16:"APROVEITE",20:"EXCLUSIVO CLUBE EXTRA",25:"APROVEITE"};
 
 const $=id=>document.getElementById(id);
+
+// Versão exibida no rodapé: manter version.json sincronizado com a primeira linha do README.md.
+async function loadVersionMetadata(){
+  try{
+    const scriptEl=[...document.scripts].find(x=>(x.src||'').includes('/app.js'));
+    const versionUrl=scriptEl?.src ? new URL('version.json', scriptEl.src).href : new URL('version.json', document.baseURI).href;
+    const res=await fetch(versionUrl,{cache:'no-store'});
+    if(!res.ok) throw new Error(`version.json HTTP ${res.status}`);
+    const data=await res.json();
+    if(typeof data.readmeTitle!=='string' || !data.readmeTitle.trim()) throw new Error('version.json inválido');
+    const target=document.getElementById('footerVersion');
+    if(target) target.textContent=data.readmeTitle.trim();
+  }catch(err){
+    console.warn('Não foi possível carregar a versão do rodapé:',err);
+  }
+}
+loadVersionMetadata();
 initLogin();
 function canAccessPage(p){return p==="entrada" || workflowUnlocked}
 function syncStepLock(){
