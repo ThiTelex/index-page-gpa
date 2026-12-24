@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gerador de Cartazes</title>
 <link rel="icon" href="logo.ico">
-<link rel="stylesheet" href="style.css?v=115">
+<link rel="stylesheet" href="style.css?v=117">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
@@ -122,7 +122,7 @@
     <img class="brand-logo" src="logo-extra-mercado.png" alt="Extra Mercado">
     <div class="brand-copy">
       <div class="brand">GERADOR DE CARTAZES</div>
-      <div class="subtitle">Substituto do fluxo de planilhas • Result / PBi / Zebrinha / COD</div>
+      <div class="subtitle">Result / PBi / Zebrinha / Formulário / COD</div>
     </div>
   </div>
   <div class="status" id="status">Aguardando arquivo</div>
@@ -151,6 +151,9 @@
     </label>
     <label class="source-card"><input type="radio" name="source" value="Zebrinha">
       <strong>ZEBRINHA</strong><span>Tabela (ctrl+c) da solicitação de rebaixa automática via e-mail</span>
+    </label>
+    <label class="source-card"><input type="radio" name="source" value="Formulario">
+      <strong>FORMULÁRIO</strong><span>Cadastre produtos manualmente, um de cada vez.</span>
     </label>
   </div>
   <div id="fileInputArea">
@@ -195,6 +198,25 @@
 <section id="tratamento" class="page">
   <div class="section-head"><div><h2>Tratamento</h2><p>Dados resumidos para geração dos cartazes.</p></div>
   <div class="stats" id="stats"></div></div>
+  <div id="manualProductForm" class="manual-product-form hidden">
+    <h3>Preencher formulário</h3>
+    <div class="manual-form-grid">
+      <label>DESCRIÇÃO DO PRODUTO *<input id="manualDesc" type="text" maxlength="180" placeholder="Nome do produto"></label>
+      <label>PLU/EAN *<input id="manualCode" type="text" inputmode="numeric" maxlength="13" pattern="[0-9]{1,13}" placeholder="Somente números (até 13 dígitos)"></label>
+      <label>UNIDADE DE MEDIDA<select id="manualMeasureUnit"><option value="cada">cada</option><option value="a unidade">a unidade</option><option value="kg">kg</option><option value="100g">100g</option></select></label>
+      <label>PREÇO DE *<input id="manualDe" class="money-digit-input" type="text" inputmode="numeric" placeholder="0,00" autocomplete="off"></label>
+    </div>
+    <fieldset class="manual-offer-choice"><legend>OFERTA DE/POR?</legend>
+      <label><input type="radio" name="manualOffer" value="sim" checked> SIM</label>
+      <label><input type="radio" name="manualOffer" value="nao"> NÃO</label>
+    </fieldset>
+    <div id="manualOfferFields" class="manual-form-grid">
+      <label>DESCRIÇÃO DA DINÂMICA *<input id="manualDynamic" type="text" maxlength="120" placeholder="Ex.: Leve 3, pague 2"></label>
+      <label>PREÇO POR *<input id="manualPor" class="money-digit-input" type="text" inputmode="numeric" placeholder="0,00" autocomplete="off"></label>
+      <label>VALIDADE DA OFERTA *<input id="manualValidity" type="date"></label>
+    </div>
+    <div class="manual-form-actions"><button type="button" class="primary" id="manualInclude"><span class="material-symbols-rounded" aria-hidden="true">add</span> INCLUIR</button><span id="manualFormFeedback" role="status"></span></div>
+  </div>
   <div class="filters">
     <input id="search" placeholder="Pesquisar PLU ou descrição...">
     
@@ -260,7 +282,10 @@
   <div class="page-nav"><button class="secondary" data-prev="impressao"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> RETROCEDER</button></div>
 </section>
 </main>
+<div id="formDeleteModal" class="form-delete-modal hidden" role="dialog" aria-modal="true" aria-labelledby="formDeleteQuestion">
+  <div class="form-delete-dialog"><p id="formDeleteQuestion">Gostaria de excluir o registro do produto?</p><div><button type="button" class="secondary" id="formDeleteNo">NÃO</button><button type="button" class="primary" id="formDeleteYes">SIM</button></div></div>
+</div>
 <footer>© 2026 By Thiago Teles <span id="footerVersion"></span></footer>
-<script src="app.js?v=115"></script>
+<script src="app.js?v=117"></script>
 </body>
 </html>

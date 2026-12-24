@@ -1,4 +1,28 @@
-# Gerador de Cartazes — v115
+# Gerador de Cartazes — v117
+
+## v117 — melhorias no FORMULÁRIO e layout de entrada
+- Cards RESULT, PBi, ZEBRINHA e FORMULÁRIO alinhados em quatro colunas em telas maiores, com adaptação responsiva.
+- FORMULÁRIO: adicionada unidade de medida (cada, a unidade, kg, 100g), exibida na coluna UN.; adicionada coluna VAL na tabela.
+- Oferta SIM passa a ser a seleção inicial; campos de dinâmica, preço POR e validade são obrigatórios somente quando SIM está selecionado.
+- Botões ZERAR CARTAZ e ZERAR REGULAR ocultos exclusivamente no modo FORMULÁRIO.
+- Ao reduzir a quantidade do FORMULÁRIO a zero, é solicitada confirmação para excluir o produto; ao manter, a quantidade volta a 1.
+- Impressão de ofertas do FORMULÁRIO exibe validade com a data local atual, a data da coluna VAL e o complemento “, ou enquanto durar nossos estoques.”
+- Mantidos os fluxos anteriores RESULT, PBi e ZEBRINHA e as regras de impressão A6/A7.
+
+## v116 — Nova modalidade FORMULÁRIO
+- Adicionada modalidade independente FORMULÁRIO na entrada.
+- Formulário manual na aba Tratamento, com inclusão sucessiva de produtos na tabela padrão.
+- PLU/EAN aceita somente dígitos, limitado a 13 caracteres.
+- Campos de preço usam digitação bancária da direita para esquerda, com centavos automáticos; aplicado a Preço De e Preço Por.
+- Oferta De/Por exige descrição da dinâmica, preço por e validade; sem oferta, esses campos ficam opcionais/ocultos.
+- Registros manuais alimentam o mesmo motor de cartazes e etapas de impressão/COD; modalidade Formulário inicia no modelo regular e permite as opções de tratamento já existentes.
+- No cartaz do formulário, o código aparece sem prefixo PLU/EAN; o SVG é gerado pelo valor informado.
+- Mantidos os fluxos anteriores RESULT, PBi e ZEBRINHA.
+
+## Regra obrigatória para toda nova versão
+- Atualizar a primeira linha deste README, `version.json` (`readmeTitle`) e os parâmetros de cache CSS/JS no `index.html`.
+- Manter o campo de versão do rodapé vazio no HTML; o JavaScript consulta o JSON local.
+- Registrar as alterações sem apagar o histórico e validar sintaxe JavaScript, JSON e integridade do ZIP.
 
 ## v115
 - Rodapé dividido conforme solicitado: `© 2026 By Thiago Teles ` permanece fixo no HTML.

@@ -114,16 +114,19 @@ function updateModeAvailability(){
 updateModeAvailability();
 syncModeControls();
 function syncSourceUI(){
-  const isZebra=source==="Zebrinha";
-  $("fileInputArea").classList.toggle("hidden",isZebra);
+  const isZebra=source==="Zebrinha", isForm=source==="Formulario";
+  $("fileInputArea").classList.toggle("hidden",isZebra||isForm);
   $("zebrinhaInputArea").classList.toggle("hidden",!isZebra);
-  $("processBtn").textContent=isZebra?"Processar texto":"Processar arquivo";
-  $("processBtn").disabled=isZebra ? !$("zebrinhaText").value.trim() : !selectedFile;
+  $("processBtn").textContent=isForm?"Preencher formulário":(isZebra?"Processar texto":"Processar arquivo");
+  $("processBtn").disabled=isForm?false:(isZebra ? !$("zebrinhaText").value.trim() : !selectedFile);
+  $("manualProductForm").classList.toggle("hidden",!isForm);
   $("processQaBtn").classList.toggle("hidden",source!=="Result");
   $("processQaBtn").disabled=source!=="Result" || !selectedFile;
   $("resultLink").classList.toggle("hidden",source!=="Result");
   $("pbiLink").classList.toggle("hidden",source!=="PBi");
   $("outlookLink").classList.toggle("hidden",!isZebra);
+  $("clearAllQty").classList.toggle("hidden",isForm);
+  $("clearRegularQty").classList.toggle("hidden",isForm);
 }
 document.querySelectorAll(".source-card").forEach(c=>c.onclick=()=>{
   document.querySelectorAll(".source-card").forEach(x=>x.classList.remove("selected"));
@@ -185,8 +188,35 @@ function clearSelectedFile(){
   $("dropHint").textContent="Nenhum arquivo selecionado.";
   $("status").textContent="Aguardando arquivo";
 }
-$("processBtn").onclick=()=>processFile(false);
+$("processBtn").onclick=()=>{
+  if(source==="Formulario"){
+    rows=[];carts=[];mode="padrao";updateModeAvailability();
+    workflowUnlocked=true;syncStepLock();renderTable();populateDyn();updateStats();renderCOD();
+    $("manualProductForm").classList.remove("hidden");
+    showPage("tratamento");$("status").textContent="FORMULÁRIO • aguardando inclusão de produtos";
+    return;
+  }
+  processFile(false);
+};
 $("processQaBtn").onclick=()=>processFile(true);
+function centsMask(value){const digits=String(value||"").replace(/\D/g,"").slice(0,11);if(!digits)return "";return (Number(digits)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.querySelectorAll(".money-digit-input").forEach(input=>input.addEventListener("input",()=>{input.value=centsMask(input.value);input.setSelectionRange(input.value.length,input.value.length)}));
+document.querySelectorAll('input[name="manualOffer"]').forEach(r=>r.addEventListener("change",()=>$("manualOfferFields").classList.toggle("hidden",document.querySelector('input[name="manualOffer"]:checked')?.value!=="sim")));
+function parseMoneyMask(v){return Number(String(v||"").replace(/\./g,"").replace(",","."))||0}
+$("manualCode").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,13)});
+$("manualInclude").onclick=()=>{
+ const desc=$("manualDesc").value.trim(), code=$("manualCode").value.trim(), de=parseMoneyMask($("manualDe").value);
+ const offer=document.querySelector('input[name="manualOffer"]:checked')?.value==="sim";
+ const dynamic=$("manualDynamic").value.trim(), por=parseMoneyMask($("manualPor").value), validity=$("manualValidity").value, unit=$("manualMeasureUnit").value;
+ const errors=[];
+ if(!desc)errors.push("Descrição do produto");if(!/^\d{1,13}$/.test(code))errors.push("PLU/EAN (1 a 13 números)");if(!$("manualDe").value)errors.push("Preço de");
+ if(offer){if(!dynamic)errors.push("Descrição da dinâmica");if(!$("manualPor").value)errors.push("Preço por");if(!validity)errors.push("Validade da oferta")}
+ if(errors.length){$("manualFormFeedback").textContent="Preencha: "+errors.join(", ")+".";return}
+ rows.push({raw:{},category:"FORMULÁRIO",plu:code,desc,qtd:1,cartazQty:1,dyn:offer?12:10,dynName:offer?dynamic:"REGULAR",dynDesc:offer?dynamic:"REGULAR",formDynamicDescription:offer?dynamic:"",formValidity:offer?validity:"",de,por:offer?por:de,fide:0,ean:"",depto:"",measureUnit:unit});
+ buildCarts();renderTable();populateDyn();updateStats();renderCOD();
+ $("manualDesc").value="";$("manualCode").value="";$("manualDe").value="";$("manualMeasureUnit").value="cada";$("manualDynamic").value="";$("manualPor").value="";$("manualValidity").value="";
+ $("manualFormFeedback").textContent=`Produto incluído. ${rows.length} produto(s) cadastrado(s).`;
+};
 $("search").oninput=()=>{renderTable();refreshTreatmentSelection();};
 $("deptFilter").onchange=()=>{renderTable();refreshTreatmentSelection();};
 $("dynFilter").onchange=()=>{renderTable();refreshTreatmentSelection();};
@@ -388,6 +418,7 @@ function zebrinhaValidityPhrase(r){
   return `Oferta válida de ${today} a ${end} ou enquanto durar nossos estoques`;
 }
 function normalize(){
+ if(source==="Formulario"){ return; }
  if(source==="Result"){rows=rows.map(r=>{const dyn=Number(val(r,["Cod. Dinâmica","COD DINAMICA","Código Dinâmica"]))||10; const deResult=calcDeResult(r,dyn); const porResult=calcPorResult(r,dyn); return {raw:r,category:val(r,["Nome Subcateg.","Nome Subcategoria","NOME SUBCATEG.","NOM_SUBCATEG","Nome Subcateg","Subcategoria","SUBCATEGORIA"]),depto:val(r,["Depto.","Depto","DEPTO.","Departamento"]),deptName:val(r,["Nome Depto.","Nome Depto","NOME DEPTO.","Nome Departamento"]),plu:val(r,["PLU","Plu","plu"]),desc:val(r,["Descrição PLU","Descricao PLU","Descrição","DESCRIÇÃO"]),qtd:Number(val(r,["Quantidade Coletada","Quantidade","QTD"]))||1,cartazQty:Number(val(r,["Quantidade Coletada","Quantidade","QTD"]))||1,dyn,dynName:val(r,["Dinâmica","DINAMICA"]),de:deResult,por:porResult,fide:num(val(r,["Preço Fide/Promo","Preço Fidelidade","POR FIDE"])),ean:val(r,["EAN","Código EAN","CODIGO EAN"]),mensagemEtiqueta:val(r,["Mensagem Etiqueta","MENSAGEM ETIQUETA","Mensagem etiqueta"]),dataInicioFidePromo:val(r,["Data Inicio Fide/Promo","DATA INICIO FIDE/PROMO","Data Início Fide/Promo"]),dataFimFidePromo:val(r,["Data Fim Fide/Promo","DATA FIM FIDE/PROMO","Data Fim Fide/Promo"])} }).filter(r=>r.plu||r.desc)}
  else if(source==="PBi"){
    rows=rows.map(r=>{
@@ -466,6 +497,7 @@ function validityPhrase(r){
   return `Ofertas válidas de ${ini} a ${fim} ou enquanto durar nossos estoques.`;
 }
 function measureUnit(r){
+  if(source==="Formulario") return r.measureUnit||"cada";
   // ZEBRINHA: todos os produtos são vendidos por unidade.
   if(source==="Zebrinha") return "cada";
 
@@ -487,6 +519,7 @@ function measureUnit(r){
 function buildCarts(){let out=[];getTreatmentFilteredRows().forEach(r=>{r.measureUnit=measureUnit(r);let n=Math.max(0,Math.floor(Number(r.cartazQty)||0));for(let i=0;i<n;i++){
   let specialMsg="";
   if(r.dyn===19||r.dyn===24) specialMsg=String(r.mensagemEtiqueta||"").trim();
+  if(source==="Formulario" && r.formDynamicDescription) specialMsg=String(r.formDynamicDescription).trim();
   if(r.dyn===23){
     const msg1=String(val(r.raw||{},["Msg 1","MSG 1","Msg1","MSG1"])||"").trim();
     specialMsg=msg1 ? `A PARTIR DE ${msg1} UN.` : "A PARTIR DE UN.";
@@ -494,7 +527,7 @@ function buildCarts(){let out=[];getTreatmentFilteredRows().forEach(r=>{r.measur
   const packBasePrice=mode==="pack" ? packPriceBase(r) : 0;
   const parcelBasePrice=mode==="parcela" ? parcelPriceBase(r) : 0;
   const percentBasePrice=mode==="percentual" ? (percentType()==="cartao-extra" ? Number(r.por||0) : (Number(r.de)>0 ? Number(r.de) : Number(r.por||0))) : 0;
-  out.push({...r,price:priceFor(r),percentBasePrice,packBasePrice,parcelBasePrice,measureUnit:r.measureUnit||measureUnit(r),dynName:dynamics[r.dyn]||r.dynName||"OFERTA",dynDesc:specialMsg||descDyn[r.dyn]||r.dynName||"",validity:source==="PBi"?pbiValidityPhrase(r):source==="Zebrinha"?zebrinhaValidityPhrase(r):validityPhrase(r),packValidity:packValidityPhrase(r),parcelValidity:parcelValidityPhrase(r),pbiLine:r.pbiDynamicLine||"OFERTA",pbiType:r.pbiDynamicType||"normal",pbiExclusive:!!r.pbiExclusive})
+  out.push({...r,price:priceFor(r),percentBasePrice,packBasePrice,parcelBasePrice,measureUnit:r.measureUnit||measureUnit(r),dynName:dynamics[r.dyn]||r.dynName||"OFERTA",dynDesc:specialMsg||descDyn[r.dyn]||r.dynName||"",validity:source==="PBi"?pbiValidityPhrase(r):source==="Zebrinha"?zebrinhaValidityPhrase(r):source==="Formulario"?(r.formValidity?`Oferta válida de ${formatDateBR(new Date())} até ${formatDateBR(r.formValidity)}, ou enquanto durar nossos estoques.`:""):validityPhrase(r),packValidity:packValidityPhrase(r),parcelValidity:parcelValidityPhrase(r),pbiLine:r.pbiDynamicLine||"OFERTA",pbiType:r.pbiDynamicType||"normal",pbiExclusive:!!r.pbiExclusive})
 }});carts=out}
 function packPriceBase(r){
   // Pack normal usa sempre Preço Venda. Dinâmica 20 (Clube Extra) usa Preço Fide/Promo.
@@ -560,24 +593,47 @@ function clearCartazQuantities(predicate){
  renderTable();
  refreshTreatmentSelection();
 }
-function renderTable(){let a=getTreatmentFilteredRows();$("dataTable").innerHTML="<thead><tr><th>#</th><th>PLU</th><th>Descrição</th><th>Qtd. Cartaz</th><th>Dinâmica</th><th>De</th><th>Por</th></tr></thead><tbody>"+a.map((r,i)=>{const idx=rows.indexOf(r);const dynDisplay=source==="PBi"?String(r.dynName||""):String(dynamics[r.dyn]||r.dynName||"");return `<tr><td>${idx+1}</td><td>${r.plu}</td><td>${r.desc}</td><td><div class="qty-editor"><button type="button" class="qty-btn" data-qty="dec" data-row="${idx}" aria-label="Diminuir quantidade" title="Diminuir quantidade"><span class="material-symbols-rounded" aria-hidden="true">remove</span></button><input class="qty-cartaz-input" data-row="${idx}" type="number" min="0" step="1" value="${Math.max(0,Number(r.cartazQty)||0)}" aria-label="Quantidade de cartazes" title="0 = não imprimir este produto"><button type="button" class="qty-btn" data-qty="inc" data-row="${idx}" aria-label="Aumentar quantidade" title="Aumentar quantidade"><span class="material-symbols-rounded" aria-hidden="true">add</span></button></div></td><td>${esc(dynDisplay)}</td><td>${r.de?money(r.de):"—"}</td><td>${(r.por||r.fide)?money(r.por||r.fide):"—"}</td></tr>`}).join("")+"</tbody>";
-$("dataTable").querySelectorAll(".qty-cartaz-input").forEach(inp=>inp.onchange=()=>setCartazQty(Number(inp.dataset.row),inp.value));
-$("dataTable").querySelectorAll(".qty-btn").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.row);const cur=Math.max(0,Number(rows[i].cartazQty)||0);setCartazQty(i,btn.dataset.qty==="inc"?cur+1:cur-1)});
+function renderTable(){
+ let a=getTreatmentFilteredRows();
+ const isForm=source==="Formulario";
+ const headers=isForm?"<th>#</th><th>PLU</th><th>Descrição</th><th>UN.</th><th>Qtd. Cartaz</th><th>Dinâmica</th><th>De</th><th>Por</th><th>VAL</th>":"<th>#</th><th>PLU</th><th>Descrição</th><th>Qtd. Cartaz</th><th>Dinâmica</th><th>De</th><th>Por</th>";
+ $("dataTable").innerHTML="<thead><tr>"+headers+"</tr></thead><tbody>"+a.map((r,i)=>{
+  const idx=rows.indexOf(r), dynDisplay=(source==="PBi"||isForm)?String(r.dynName||""):String(dynamics[r.dyn]||r.dynName||"");
+  const qty=Math.max(isForm?1:0,Number(r.cartazQty)||0);
+  return `<tr><td>${idx+1}</td><td>${esc(r.plu||"")}</td><td>${esc(r.desc||"")}</td>${isForm?`<td>${esc(r.measureUnit||"cada")}</td>`:""}<td><div class="qty-editor"><button type="button" class="qty-btn" data-qty="dec" data-row="${idx}" aria-label="Diminuir quantidade" title="Diminuir quantidade"><span class="material-symbols-rounded" aria-hidden="true">remove</span></button><input class="qty-cartaz-input" data-row="${idx}" type="number" min="${isForm?1:0}" step="1" value="${qty}" aria-label="Quantidade de cartazes" title="Quantidade de cartazes"><button type="button" class="qty-btn" data-qty="inc" data-row="${idx}" aria-label="Aumentar quantidade" title="Aumentar quantidade"><span class="material-symbols-rounded" aria-hidden="true">add</span></button></div></td><td>${esc(dynDisplay)}</td><td>${r.de?money(r.de):"—"}</td><td>${(r.por||r.fide)?money(r.por||r.fide):"—"}</td>${isForm?`<td>${r.formValidity?formatDateBR(r.formValidity):"—"}</td>`:""}</tr>`
+ }).join("")+"</tbody>";
+ $("dataTable").querySelectorAll(".qty-cartaz-input").forEach(inp=>inp.onchange=()=>setCartazQty(Number(inp.dataset.row),inp.value));
+ $("dataTable").querySelectorAll(".qty-btn").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.row);const cur=Math.max(0,Number(rows[i].cartazQty)||0);setCartazQty(i,btn.dataset.qty==="inc"?cur+1:cur-1)});
 }
 function updateStats(){let pages=Math.ceil(carts.length/CARTS_PER_PAGE());$("stats").innerHTML=`<div><b>${rows.length}</b> produtos</div><div><b>${carts.length}</b> cartazes</div><div><b>${pages}</b> páginas A4</div>`;$("cartSummary").innerHTML=`<b>${carts.length}</b> cartazes gerados • <b>${pages}</b> páginas A4 • ${CARTS_PER_PAGE()} cartazes por página (${printFormat}).`} 
-function setCartazQty(index,value){const parsed=Number(value);const n=Number.isFinite(parsed)?Math.max(0,Math.floor(parsed)):0;if(!rows[index])return;rows[index].cartazQty=n;buildCarts();currentPage=Math.min(currentPage,Math.max(1,Math.ceil(carts.length/CARTS_PER_PAGE())));renderTable();updateStats();renderPrint();}
+let pendingFormDeleteIndex=null;
+$("formDeleteYes").onclick=()=>resolveFormDelete(true);
+$("formDeleteNo").onclick=()=>resolveFormDelete(false);
+function resolveFormDelete(remove){
+ if(pendingFormDeleteIndex===null)return;
+ const index=pendingFormDeleteIndex;pendingFormDeleteIndex=null;
+ if(remove)rows.splice(index,1);else if(rows[index])rows[index].cartazQty=1;
+ $("formDeleteModal").classList.add("hidden");
+ buildCarts();currentPage=Math.min(currentPage,Math.max(1,Math.ceil(carts.length/CARTS_PER_PAGE())));renderTable();updateStats();renderPrint();renderCOD();
+}
+function setCartazQty(index,value){const parsed=Number(value);let n=Number.isFinite(parsed)?Math.max(0,Math.floor(parsed)):0;if(!rows[index])return;
+ if(source==="Formulario" && n===0 && Number(rows[index].cartazQty||0)>=1){pendingFormDeleteIndex=index;$("formDeleteModal").classList.remove("hidden");return;}
+ rows[index].cartazQty=source==="Formulario"?Math.max(1,n):n;
+ buildCarts();currentPage=Math.min(currentPage,Math.max(1,Math.ceil(carts.length/CARTS_PER_PAGE())));renderTable();updateStats();renderPrint();renderCOD();}
 function money(v){return v?Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"—"}
 function changePage(delta){let pages=Math.max(1,Math.ceil(carts.length/CARTS_PER_PAGE()));currentPage=Math.min(pages,Math.max(1,currentPage+delta));renderPrint()}
 function renderPrint(){let pages=Math.max(1,Math.ceil(carts.length/CARTS_PER_PAGE()));$("prevPage").disabled=currentPage<=1;$("nextPage").disabled=currentPage>=pages;$("pageSelect").innerHTML=Array.from({length:pages},(_,i)=>`<option value="${i+1}">Página ${i+1}</option>`).join("");$("pageSelect").value=currentPage;$("pageSelect").onchange=()=>{currentPage=+$("pageSelect").value;drawPage()};drawPage()}
 function renderAllPrintPages(){let per=CARTS_PER_PAGE(),pages=Math.max(1,Math.ceil(carts.length/per));$("printAllArea").innerHTML=Array.from({length:pages},(_,i)=>`<div class="a4 print-page">${carts.slice(i*per,i*per+per).map(cartMarkup).join("")}</div>`).join("")}
 function cartCodeMarkup(r){
   const resultEan=source==="Result" ? String(r.ean??"").trim() : "";
+  if(source==="Formulario") return `<div class="cart-code"><div class="form-code-value">${esc(r.plu||"")}</div>${code39SVG(String(r.plu),190,34)}</div>`;
   return `<div class="cart-code">${resultEan?`<div class="ean">EAN ${esc(resultEan)}</div>`:""}<div class="plu">PLU ${esc(r.plu||"")}</div>${code39SVG(String(r.plu),190,34)}</div>`;
 }
 function cartMarkup(r){
   if(source==="PBi" && mode==="padrao") return pbiCartMarkup(r);
   if(mode==="pack") return packCartMarkup(r);
   if(mode==="parcela") return parcelCartMarkup(r);
+  const validityText=source==="Formulario" && r.formValidity ? `Oferta válida de ${formatDateBR(new Date())} até ${formatDateBR(r.formValidity)}, ou enquanto durar nossos estoques.` : r.validity;
   const percentMode=mode==="percentual";
   const isExtra=percentMode && percentType()==="cartao-extra";
   const percentLabel=isExtra ? "EXCLUSIVO CARTÃO EXTRA" : ((($("percentText")?.value||"").trim() || suggestedPercentText()).toUpperCase());
@@ -593,7 +649,7 @@ function cartMarkup(r){
       <div class="mode-note">${esc(r.dynDesc||'')}</div>
     </div>
     <div class="cart-desc">${esc(r.desc||'')}</div>
-    ${hasDePor?`<div class="cart-pricing"><div class="de-price"><span>DE:</span> <s class="price-value">${money(displayDe)}</s><small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div><div class="promo-box"><svg class="promo-box-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="#202124"></rect></svg><span class="promo-box-text ${longClass} ${wrappedExtra}">${esc(promoText)}</span></div><div class="promo-phrase">${promoPhrase}</div><div class="por-price"><span>POR:</span> <span class="price-value">${money(r.price)}</span><small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div>${r.validity?`<div class="validity-phrase">${esc(r.validity)}</div>`:""}</div>`:`<div class="cart-pricing"><div class="price">${money(r.price)}<small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div></div>`}
+    ${hasDePor?`<div class="cart-pricing"><div class="de-price"><span>DE:</span> <s class="price-value">${money(displayDe)}</s><small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div><div class="promo-box"><svg class="promo-box-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="#202124"></rect></svg><span class="promo-box-text ${longClass} ${wrappedExtra}">${esc(promoText)}</span></div><div class="promo-phrase">${promoPhrase}</div><div class="por-price"><span>POR:</span> <span class="price-value">${money(r.price)}</span><small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div>${validityText?`<div class="validity-phrase">${esc(validityText)}</div>`:""}</div>`:`<div class="cart-pricing"><div class="price">${money(r.price)}<small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div></div>`}
     ${cartCodeMarkup(r)}
   </article>`
 }
@@ -663,7 +719,7 @@ function renderCOD(){
     if(ca!==0)return ca;
     return String(x.desc||"").localeCompare(String(y.desc||""),"pt-BR",{sensitivity:"base"});
   });
-  let html='<thead><tr><th>DESCRIÇÃO</th><th>CÓDIGO DE BARRAS</th><th>PLU</th></tr></thead><tbody>';
+  let html=source==="Formulario"?'<thead><tr><th>DESCRIÇÃO</th><th>CÓDIGO DE BARRAS</th><th>PLU/EAN</th></tr></thead><tbody>':'<thead><tr><th>DESCRIÇÃO</th><th>CÓDIGO DE BARRAS</th><th>PLU</th></tr></thead><tbody>';
   let lastCat=null;
   for(const r of a.slice(0,1000)){
     const cat=String(r.category||"Sem categoria").trim()||"Sem categoria";
@@ -737,7 +793,7 @@ function renderCOD(){
         `<div class="cod-print-item">
           <div class="cod-print-desc">${esc(r.desc || "")}</div>
           ${code39SVG(String(r.plu), 150, 28)}
-          <div class="cod-print-plu">PLU ${esc(r.plu)}</div>
+          <div class="cod-print-plu">${source==="Formulario"?esc(r.plu):`PLU ${esc(r.plu)}`}</div>
         </div>`
       ).join("");
 
