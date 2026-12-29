@@ -283,7 +283,7 @@ header{gap:16px}
 .refresh-panel-btn.is-refreshing .material-symbols-rounded{animation:panelRefreshSpin .8s linear infinite}
 @keyframes panelRefreshSpin{to{transform:rotate(360deg)}}
 .barcode-info{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:9px 0 7px;color:#332b3b}
-.ean-barcode{width:94px;height:23px;display:block;opacity:.82}
+.ean-barcode{width:150px;max-width:100%;height:36px;display:block;opacity:.9}
 .barcode-info strong{font-size:13px;font-weight:600;letter-spacing:.7px;line-height:1.25}
 .item-main{min-width:0}
 .item-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}

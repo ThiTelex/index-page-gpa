@@ -38,18 +38,24 @@ function openEditRecord(id){
  const form=$("editForm");
  form.elements.id.value=item.id;form.elements.descricao.value=item.descricao||"";form.elements.plu_ean.value=item.plu_ean||"";
  form.elements.validade.value=String(item.validade||"").slice(0,10);form.elements.quantidade.value=item.quantidade??0;
- form.elements.responsavel.value=item.responsavel||"";form.elements.setor.value=item.setor||"MERCEARIA";
+ form.elements.responsavel.value=item.responsavel||"";
+ const setorRaw=String(item.setor||"MERCEARIA").trim().toLocaleUpperCase("pt-BR");
+ form.elements.setor.value=(setorRaw==="PERECIVEIS"||setorRaw==="PERECÍVEIS")?"PERECÍVEIS":"MERCEARIA";
  $("editNotice").textContent="";$("editDialog").showModal();
 }
 window.openEditRecord=openEditRecord;
 $("closeEditDialog").onclick=$("cancelEditBtn").onclick=()=>$("editDialog").close();
+$("continueEditSuccessBtn").onclick=()=>$("editSuccessDialog").close();
 $("editForm").addEventListener("submit",async e=>{
  e.preventDefault();const form=e.currentTarget,button=$("saveEditBtn"),raw=Object.fromEntries(new FormData(form));
  const body={descricao:String(raw.descricao||"").trim().toLocaleUpperCase("pt-BR"),plu_ean:String(raw.plu_ean||"").trim(),validade:String(raw.validade||"").trim(),quantidade:raw.quantidade===""?0:Number(raw.quantidade),responsavel:String(raw.responsavel||"").trim().toLocaleUpperCase("pt-BR"),setor:String(raw.setor||"").trim().toLocaleUpperCase("pt-BR")};
  if(!body.descricao||!body.plu_ean||!body.validade||!body.responsavel||!body.setor||!Number.isSafeInteger(body.quantidade)||body.quantidade<0){$("editNotice").textContent="Confira os campos preenchidos antes de salvar.";return;}
  button.disabled=true;button.innerHTML='<span class="material-symbols-rounded">progress_activity</span> Salvando…';$("editNotice").textContent="Atualizando registro…";
  try{const r=await fetch(`${API}/api/vencimentos/${Number(raw.id)}`,{method:"PUT",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.sucesso)throw Error(j.mensagem||`HTTP ${r.status}`);
- $("editDialog").close();notice("Registro atualizado com sucesso.");await load(true);if($("expiredDialog").open)renderExpired();
+ $("editDialog").close();
+ await load(true);
+ if($("expiredDialog").open)renderExpired();
+ $("editSuccessDialog").showModal();
  }catch(err){$("editNotice").textContent=err.message||"Não foi possível atualizar o registro."}
  finally{button.disabled=false;button.innerHTML='<span class="material-symbols-rounded">save</span> Salvar alterações';}
 });
@@ -249,9 +255,26 @@ render=function(){
  const pages=Math.max(1,Math.ceil(data.length/PAGE_SIZE));currentPage=Math.min(currentPage,pages);
  const shown=data.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
  if(!shown.length){$v('list').innerHTML='<div class="empty">Nenhum registro encontrado no período selecionado.</div>';$v('pagination').innerHTML='';return}
- $v('list').innerHTML=shown.map(x=>`<article class="item"><div class="item-main"><h3>${esc(x.descricao)}</h3><div class="barcode-info"><svg class="ean-barcode" viewBox="0 0 120 28" role="img" aria-label="Código de barras EAN/PLU" xmlns="http://www.w3.org/2000/svg"><path d="M3 2v24M7 2v24M12 2v24M18 2v24M22 2v24M29 2v24M34 2v24M39 2v24M43 2v24M50 2v24M55 2v24M61 2v24M66 2v24M71 2v24M77 2v24M82 2v24M88 2v24M93 2v24M99 2v24M104 2v24M110 2v24M115 2v24" stroke="currentColor" stroke-width="2"/></svg><strong>${esc(x.plu_ean)}</strong></div><div class="meta">${esc(x.setor)} · Qtd.: ${x.quantidade}</div><div class="meta">Validade: ${String(x.validade).split('-').reverse().join('/')} · Responsável: ${esc(x.responsavel)}</div></div><div class="right"><span class="pill ${urgencyClass(x)}">${x.tratado?'TRATADO':urgencyLabel(x)}</span><div class="item-actions"><button class="ghost edit-record-btn" type="button" onclick="openEditRecord(${x.id})" aria-label="Editar registro" title="Editar registro"><span class="material-symbols-rounded">edit</span></button>${Number(x.tratado)===1?`<button class="ghost" onclick="undoTreated(${x.id})">Desfazer</button>`:`<button class="primary" onclick="markTreated(${x.id})">Marcar tratado</button>`}</div></div></article>`).join('');
+ $v('list').innerHTML=shown.map(x=>`<article class="item"><div class="item-main"><h3>${esc(x.descricao)}</h3><div class="barcode-info">${barcodeSvg(x.plu_ean)}<strong>${esc(x.plu_ean)}</strong></div><div class="meta">${esc(x.setor)} · Qtd.: ${x.quantidade}</div><div class="meta">Validade: ${String(x.validade).split('-').reverse().join('/')} · Responsável: ${esc(x.responsavel)}</div></div><div class="right"><span class="pill ${urgencyClass(x)}">${x.tratado?'TRATADO':urgencyLabel(x)}</span><div class="item-actions"><button class="ghost edit-record-btn" type="button" onclick="openEditRecord(${x.id})" aria-label="Editar registro" title="Editar registro"><span class="material-symbols-rounded">edit</span></button>${Number(x.tratado)===1?`<button class="ghost" onclick="undoTreated(${x.id})">Desfazer</button>`:`<button class="primary" onclick="markTreated(${x.id})">Marcar tratado</button>`}</div></div></article>`).join('');
  $v('pagination').innerHTML=`<span>${data.length} registro(s) · Página ${currentPage}/${pages}</span><div class="page-actions"><button class="ghost" ${currentPage===1?'disabled':''} onclick="goPage(${currentPage-1})">Anterior</button>${Array.from({length:pages},(_,i)=>i+1).slice(Math.max(0,currentPage-3),currentPage+2).map(n=>`<button class="page-number ${n===currentPage?'active':''}" onclick="goPage(${n})">${n}</button>`).join('')}<button class="ghost" ${currentPage===pages?'disabled':''} onclick="goPage(${currentPage+1})">Próxima</button></div>`;
 };
+function barcodeSvg(value){
+ const raw=String(value??'').trim();
+ if(!raw)return '';
+ // Code 128: C para sequências numéricas pares; B para PLU/texto e números ímpares.
+ const numeric=/^\d+$/.test(raw);
+ const useC=numeric&&raw.length>=2&&raw.length%2===0;
+ const patterns=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+ let values=[];
+ if(useC){values=[105];for(let i=0;i<raw.length;i+=2)values.push(Number(raw.slice(i,i+2)));}
+ else{values=[104];for(const ch of raw){const code=ch.charCodeAt(0);values.push(code>=32&&code<=126?code-32:31);}}
+ let checksum=values[0];for(let i=1;i<values.length;i++)checksum+=values[i]*i;
+ values.push(checksum%103,106);
+ let x=10;const rects=[];const height=36;
+ for(const v of values){const pattern=patterns[v];for(let j=0;j<pattern.length;j++){const w=Number(pattern[j]);if(j%2===0)rects.push(`<rect x="${x}" y="0" width="${w}" height="${height}"/>`);x+=w;}}
+ const width=x+10;
+ return `<svg class="ean-barcode" viewBox="0 0 ${width} ${height}" role="img" aria-label="Código de barras ${esc(raw)}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMid meet"><g fill="currentColor">${rects.join('')}</g></svg>`;
+}
 function urgencyClass(x){
  const d=Number(x.dias_restantes);
  if(d<=3)return 'urgency-red';

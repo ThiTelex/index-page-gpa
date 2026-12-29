@@ -24,10 +24,20 @@
 <label>PLU / EAN<input name="plu_ean" required inputmode="numeric" autocomplete="off"></label>
 <div class="two"><label>Validade<input name="validade" type="date" required></label><label>Quantidade<input name="quantidade" type="number" min="0" step="1" inputmode="numeric"></label></div>
 <label>Responsável<input name="responsavel" required autocomplete="off"></label>
-<label>Setor<select name="setor" required><option>Mercearia</option><option>Perecíveis</option></select></label>
+<label>Setor<select name="setor" required><option value="MERCEARIA">Mercearia</option><option value="PERECÍVEIS">Perecíveis</option></select></label>
 <div class="dialog-actions"><button type="button" id="cancelEditBtn" class="ghost">Voltar</button><button type="submit" id="saveEditBtn" class="primary"><span class="material-symbols-rounded">save</span> Salvar alterações</button></div>
 <div id="editNotice" class="edit-notice" aria-live="polite"></div>
 </form></dialog>
+<dialog id="editSuccessDialog" class="feedback-dialog" aria-labelledby="editSuccessTitle" aria-describedby="editSuccessDescription">
+  <div class="feedback-content">
+    <span class="material-symbols-rounded feedback-icon success">check_circle</span>
+    <h2 id="editSuccessTitle">ATUALIZADO COM SUCESSO!</h2>
+    <p id="editSuccessDescription">As alterações do vencimento foram salvas com sucesso.</p>
+    <div class="feedback-actions single">
+      <button type="button" id="continueEditSuccessBtn" class="primary">Continuar</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="expiredDialog" class="expired-dialog"><div class="expired-content"><div class="dialog-head"><div><h2><span class="material-symbols-rounded">history</span> Produtos expirados</h2><p>Registros com validade anterior à data de hoje, do vencimento mais recente ao mais antigo.</p></div><button type="button" id="closeExpired" class="ghost" aria-label="Fechar">✕</button></div><section class="filters expired-search-row"><input id="expiredSearch" type="search" placeholder="Pesquisar descrição ou PLU/EAN" aria-label="Pesquisar expirados"><button id="expiredScannerBtn" class="ghost search-scan-btn" type="button" aria-label="Buscar com código de barras" title="Buscar com código de barras"><span class="material-symbols-rounded">barcode_scanner</span></button></section><div class="expired-toolbar"><span class="expired-live-note">Lista carregada na abertura do sistema</span><button id="expiredPrintBtn" class="ghost print-button" type="button"><span class="material-symbols-rounded">print</span><span>Imprimir relatório</span></button></div><div id="expiredNotice" class="expired-notice" aria-live="polite"></div><section id="expiredList" class="list"></section><nav id="expiredPagination" class="pagination"></nav></div></dialog>
 <dialog id="formDialog"><form id="entryForm"><div class="dialog-head"><h2>Novo vencimento</h2><button type="button" id="closeDialog" class="ghost">✕</button></div>
 <label>Descrição<input name="descricao" required maxlength="180" autocomplete="off"></label><label>PLU / EAN<div class="ean-row"><input id="eanInput" name="plu_ean" required inputmode="numeric" placeholder="Digite ou leia o código"><button type="button" id="openScanner" class="scan-btn"><span class="material-symbols-rounded">barcode_scanner</span><span>Ler código</span></button></div></label>
