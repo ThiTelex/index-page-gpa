@@ -2253,3 +2253,24 @@ body.format-a6 #impressao .cart-pricing{
  body.printing-a4 #impressao #printAllArea{display:block!important}
  body.printing-a4.printing-all #impressao #printArea{display:none!important}
 }
+
+
+/* v121 — ajustes finais do cartaz A4 conforme referência visual aprovada. */
+.a4-poster{background:transparent!important;color:#202124!important}
+.a4-poster-head{background:transparent!important;color:#202124!important}
+.a4-poster-head h1{color:#202124!important;background:transparent!important}
+.a4-dynamic-svg{padding:3mm!important;box-sizing:border-box!important}
+.a4-dynamic-svg svg{overflow:visible}
+.a4-dynamic-svg text{font-family:Montserrat,Arial,sans-serif!important;font-weight:900!important;font-size:46px!important}
+.a4-poster-price{align-items:flex-start!important}
+.a4-poster-price small{align-self:flex-end!important;text-align:right!important;margin-top:1mm!important;line-height:1.05!important}
+.a4-poster-prices-single{display:flex!important;justify-content:center!important;align-items:center!important;margin-top:5mm!important}
+.a4-poster-prices-single .a4-poster-price{width:72%!important;min-height:86mm!important;align-items:center!important;text-align:center!important;border-top:1.5mm solid #202124!important;border-bottom:1.5mm solid #202124!important}
+.a4-poster-prices-single .a4-poster-price>span{align-self:center!important}
+.a4-poster-prices-single .a4-poster-price strong{font-size:88pt!important}
+.a4-poster-prices-single .a4-poster-price small{align-self:flex-end!important;margin-right:18%!important}
+.a4-poster-prices:not(.a4-poster-prices-single) .a4-poster-price small{margin-left:auto!important;margin-right:0!important}
+@media print{
+ .a4-poster{background:transparent!important}
+ .a4-poster-head,.a4-poster-head h1{background:transparent!important;color:#202124!important}
+}

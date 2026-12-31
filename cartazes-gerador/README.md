@@ -1,4 +1,12 @@
-# Gerador de Cartazes — v120
+# Gerador de Cartazes — v121
+
+## v121 — correções visuais e de composição do cartaz A4
+- Removida a faixa vermelha do cabeçalho; a descrição do produto fica preta sobre fundo transparente, respeitando a cor amarela do papel físico.
+- Texto da dinâmica centralizado no SVG preto com espaçamento interno e alinhamento vertical aprimorados.
+- Unidade de medida alinhada abaixo da parte decimal do preço.
+- Cartaz regular exibe somente DE:, com preço ampliado e centralizado; o bloco POR: aparece somente quando há oferta real DE/POR.
+- Mantidas as regras de validade, identificação e código de barras, sem alterar os modelos A6 e A7.
+
 
 ## v120 — refinamento visual do cartaz A4
 - Removidos os fundos amarelo e vermelho do layout A4; o modelo fica sem impressão de fundo colorido, considerando o papel físico amarelo.

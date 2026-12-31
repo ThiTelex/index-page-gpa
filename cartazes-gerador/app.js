@@ -673,9 +673,11 @@ function a4PosterMarkup(r){
   const lineHeight=lines.length>2?48:58;
   const firstY=75-(lines.length-1)*lineHeight/2;
   const promoSvgLines=lines.map((part,i)=>`<tspan x="260" y="${firstY+i*lineHeight}">${esc(part)}</tspan>`).join("");
-  return `<article class="a4-poster">
+  return `<article class="a4-poster ${hasDePor?'a4-has-de-por':'a4-regular'}">
     <header class="a4-poster-head"><h1>${esc(r.desc||"")}</h1><div class="a4-dynamic-svg"><svg viewBox="0 0 520 190" role="img" aria-label="${esc(promo)}"><rect x="2" y="2" width="516" height="186" rx="5" fill="#111"/><text text-anchor="middle">${promoSvgLines}</text></svg></div></header>
-    <section class="a4-poster-prices"><div class="a4-poster-price"><span>DE:</span><strong class="${hasDePor?'a4-price-strike':''}">${money(hasDePor?de:por)}</strong><small>${esc(r.measureUnit||"cada")}</small></div><div class="a4-poster-price a4-poster-price-main"><span>POR:</span><strong>${money(por)}</strong><small>${esc(r.measureUnit||"cada")}</small></div></section>
+    ${hasDePor
+      ? `<section class="a4-poster-prices"><div class="a4-poster-price"><span>DE:</span><strong class="a4-price-strike">${money(de)}</strong><small>${esc(r.measureUnit||"cada")}</small></div><div class="a4-poster-price a4-poster-price-main"><span>POR:</span><strong>${money(por)}</strong><small>${esc(r.measureUnit||"cada")}</small></div></section>`
+      : `<section class="a4-poster-prices a4-poster-prices-single"><div class="a4-poster-price"><span>DE:</span><strong>${money(por)}</strong><small>${esc(r.measureUnit||"cada")}</small></div></section>`}
     ${validity?`<p class="a4-poster-validity">${esc(validity)}</p>`:""}
     <footer class="a4-poster-code"><div>${esc(codeLabel)}</div>${code39SVG(codeValue,520,34)}</footer>
   </article>`;
