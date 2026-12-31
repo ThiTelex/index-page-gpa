@@ -2480,3 +2480,45 @@ body.format-a6 #impressao .cart-pricing{
     font-size:68pt!important;
   }
 }
+
+
+/* v128 — equilíbrio da tipografia da dinâmica no A4.
+   Mantém o SVG alinhado à coluna do preço POR e evita palavras longas em uma linha. */
+.a4-poster-head-offer{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:8mm!important;
+  align-items:center!important;
+}
+.a4-poster-head-offer .a4-dynamic-svg{
+  grid-column:2!important;
+  justify-self:stretch!important;
+  align-self:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:52mm!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+.a4-poster-head-offer .a4-dynamic-svg svg{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+}
+@media print{
+  body.printing-a4 .a4-poster-head-offer{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:8mm!important;
+  }
+  body.printing-a4 .a4-poster-head-offer .a4-dynamic-svg{
+    grid-column:2!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:52mm!important;
+  }
+}

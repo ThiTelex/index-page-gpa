@@ -668,14 +668,14 @@ function a4PosterMarkup(r){
   const codeLabel=source==="Formulario" ? `PLU/EAN ${codeValue}` : `EAN ${String(r.ean||"")}  |  PLU ${String(r.plu||"")}`;
   const words=promo.toUpperCase().split(/\s+/);
   const lines=[]; let line="";
-  for(const word of words){const next=line?`${line} ${word}`:word;if(next.length>18 && line){lines.push(line);line=word}else line=next;}
+  for(const word of words){const next=line?`${line} ${word}`:word;if(next.length>12 && line){lines.push(line);line=word}else line=next;}
   if(line)lines.push(line);
   const lineHeight=lines.length>2?48:58;
   const firstY=95-(lines.length-1)*lineHeight/2;
   // Dinâmicas curtas em uma linha recebem fonte maior; textos compostos
   // dimensionam pela linha mais longa para ocupar o quadro sem transbordar.
   const longestLine=Math.max(1,...lines.map(part=>part.length));
-  const promoFontSize=lines.length===1?Math.max(72,Math.min(112,Math.floor(620/(longestLine*.58)))):Math.max(38,Math.min(48,Math.floor(430/(longestLine*.58))));
+  const promoFontSize=lines.length===1?Math.max(68,Math.min(88,Math.floor(500/(longestLine*.58)))):Math.max(36,Math.min(46,Math.floor(390/(longestLine*.58))));
   const promoSvgLines=lines.map((part,i)=>`<tspan x="260" y="${firstY+i*lineHeight}">${esc(part)}</tspan>`).join("");
   return `<article class="a4-poster ${hasDePor?'a4-has-de-por':'a4-regular'}">
     <header class="a4-poster-head ${hasDePor?'a4-poster-head-offer':'a4-poster-head-regular'}"><h1>${esc(r.desc||"")}</h1>${hasDePor?`<div class="a4-dynamic-svg"><svg viewBox="0 0 520 190" role="img" aria-label="${esc(promo)}"><rect x="0" y="0" width="520" height="190" rx="5" fill="#111"/><text text-anchor="middle" dominant-baseline="middle" style="font-size:${promoFontSize}px!important">${promoSvgLines}</text></svg></div>`:""}</header>
