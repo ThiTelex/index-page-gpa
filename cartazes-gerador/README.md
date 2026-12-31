@@ -1,4 +1,13 @@
-# Gerador de Cartazes — v123
+# Gerador de Cartazes — v124
+
+## v124 — correção da impressão e das margens do A4
+- Corrigida a impressão individual A4 para usar somente a página atualmente selecionada, sem exibir a área auxiliar de impressão de todas as páginas.
+- Removida a quebra de página final da impressão individual, evitando folha adicional em branco.
+- Impressão de todas as páginas A4 permanece isolada na área auxiliar, com quebra entre cartazes e sem página extra no final.
+- Blocos DE e POR passam a dividir a largura disponível em duas colunas iguais, com margens externas simétricas e sem ultrapassar a área útil.
+- Limitada a largura interna dos preços e ajustada a tipografia para evitar que valores longos alarguem o quadro.
+- Mantidos os conteúdos, SVGs, validade e demais regras dos modelos A4, A6 e A7.
+
 
 ## v123 — refinamentos finais do cartaz A4
 - Dinâmicas curtas em uma linha recebem fonte maior, com dimensionamento proporcional ao comprimento do texto; dinâmicas compostas mantêm quebra de linha e centralização.
