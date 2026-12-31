@@ -2274,3 +2274,13 @@ body.format-a6 #impressao .cart-pricing{
  .a4-poster{background:transparent!important}
  .a4-poster-head,.a4-poster-head h1{background:transparent!important;color:#202124!important}
 }
+
+
+/* v122 — refinamento do cabeçalho e do quadro de dinâmica no A4. */
+.a4-poster-head-offer{grid-template-columns:1fr 1fr!important;gap:8mm!important;}
+.a4-poster-head-offer .a4-dynamic-svg{width:100%!important;height:52mm!important;padding:4mm 5mm!important;box-sizing:border-box!important;}
+.a4-poster-head-offer .a4-dynamic-svg svg{width:100%!important;height:100%!important;overflow:hidden!important;}
+.a4-poster-head-offer .a4-dynamic-svg text{font-family:Montserrat,Arial,sans-serif!important;font-size:46px!important;font-weight:900!important;}
+.a4-poster-head-regular{display:block!important;min-height:53mm!important;width:100%!important;}
+.a4-poster-head-regular h1{width:100%!important;max-width:none!important;font-size:36pt!important;line-height:1.04!important;text-align:left!important;}
+.a4-poster-prices-single .a4-poster-price>span{display:none!important;}

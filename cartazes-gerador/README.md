@@ -1,4 +1,12 @@
-# Gerador de Cartazes — v121
+# Gerador de Cartazes — v122
+
+## v122 — ajustes finais de composição do cartaz A4
+- Texto da dinâmica centralizado verticalmente dentro do SVG preto, com maior respiro interno.
+- SVG preto alinhado à mesma largura da coluna do preço POR.
+- Na dinâmica 10 (Regular), removido o SVG da dinâmica e ampliada a descrição do produto em toda a largura do cabeçalho.
+- Na dinâmica 10 (Regular), removido o rótulo DE: acima do preço único.
+- Preservadas as regras dos modelos A6 e A7.
+
 
 ## v121 — correções visuais e de composição do cartaz A4
 - Removida a faixa vermelha do cabeçalho; a descrição do produto fica preta sobre fundo transparente, respeitando a cor amarela do papel físico.
