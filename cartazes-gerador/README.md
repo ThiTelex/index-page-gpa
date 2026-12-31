@@ -1,4 +1,12 @@
-# Gerador de Cartazes — v126
+# Gerador de Cartazes — v127
+
+## v127 — alinhamento final do quadro de dinâmica A4
+- SVG preto da dinâmica permanece na segunda coluna e usa exatamente a mesma grade, largura útil e espaçamento horizontal do card POR abaixo, reforçando o alinhamento vertical entre os dois elementos na prévia e na impressão.
+- Removidos deslocamentos e margens internas que poderiam alterar o alinhamento do SVG em relação ao card POR.
+- Valores com cinco ou mais algarismos no preço DE/POR recebem redução tipográfica moderada para caber no quadro sem alterar a fonte dos demais preços.
+- Preservadas as regras de quebra de linha e dimensionamento das dinâmicas curtas e compostas.
+- Mantidas as demais configurações de impressão A4, A6 e A7 da v126.
+
 
 ## v126 — refinamento do cartaz A4
 - SVG preto da dinâmica alinhado em largura com a coluna do preço POR e com a largura dos quadros de preço, removendo a pequena margem interna do retângulo SVG.

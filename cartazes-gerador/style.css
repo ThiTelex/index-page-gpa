@@ -2407,3 +2407,76 @@ body.format-a6 #impressao .cart-pricing{
  body.printing-a4 .a4-poster-prices:not(.a4-poster-prices-single){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:8mm!important;}
  body.printing-a4 .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price strong{font-size:76pt!important;}
 }
+
+
+/* v127 — alinhamento geométrico do SVG com o card POR e ajuste de valores longos. */
+.a4-poster-head-offer{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:8mm!important;
+  width:100%!important;
+  margin-inline:0!important;
+  padding-inline:0!important;
+  box-sizing:border-box!important;
+}
+.a4-poster-head-offer .a4-dynamic-svg{
+  grid-column:2!important;
+  justify-self:stretch!important;
+  align-self:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
+.a4-poster-head-offer .a4-dynamic-svg svg{
+  display:block!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+  margin:0!important;
+}
+.a4-poster-prices:not(.a4-poster-prices-single){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:8mm!important;
+  width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-inline:0!important;
+  box-sizing:border-box!important;
+}
+.a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price-main{
+  grid-column:2!important;
+}
+.a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price strong.a4-price-compact{
+  font-size:68pt!important;
+  letter-spacing:-.06em!important;
+}
+@media print{
+  body.printing-a4 .a4-poster-head-offer{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:8mm!important;
+    margin-inline:0!important;
+    padding-inline:0!important;
+  }
+  body.printing-a4 .a4-poster-head-offer .a4-dynamic-svg{
+    grid-column:2!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    max-width:100%!important;
+    transform:none!important;
+  }
+  body.printing-a4 .a4-poster-prices:not(.a4-poster-prices-single){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:8mm!important;
+  }
+  body.printing-a4 .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price strong.a4-price-compact{
+    font-size:68pt!important;
+  }
+}
