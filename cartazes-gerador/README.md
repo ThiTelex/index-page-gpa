@@ -1,4 +1,15 @@
-# Gerador de Cartazes — v118
+# Gerador de Cartazes — v120
+
+## v120 — refinamento visual do cartaz A4
+- Removidos os fundos amarelo e vermelho do layout A4; o modelo fica sem impressão de fundo colorido, considerando o papel físico amarelo.
+- Tipografia do A4 alinhada à família Montserrat utilizada no projeto e aos modelos A6/A7.
+- Quadro SVG preto da dinâmica ampliado em altura, com quebra automática em múltiplas linhas para textos longos.
+- Rótulos dos preços simplificados para DE: e POR:.
+- Preço DE riscado quando há preço POR, seguindo o padrão A6/A7.
+- Unidade de medida mantida abaixo do valor de cada preço.
+- Código de barras reduzido para dimensão compacta de consulta por coletor, semelhante ao A7.
+- Preservadas as regras e estruturas dos modelos A6 e A7.
+
 
 ## v118 — novo modelo de cartaz A4
 - Adicionado formato A4 horizontal, com um cartaz por folha.
