@@ -1,6 +1,6 @@
-# Gerador de Cartazes — v125
+# Gerador de Cartazes — v126
 
-## v125 — refinamento do cartaz A4
+## v126 — refinamento do cartaz A4
 - SVG preto da dinâmica alinhado em largura com a coluna do preço POR e com a largura dos quadros de preço, removendo a pequena margem interna do retângulo SVG.
 - Fonte da dinâmica dimensionada pelo JavaScript passa a prevalecer sobre a regra CSS fixa; textos curtos como “OFERTA” ficam visivelmente maiores.
 - Fontes dos preços DE e POR ampliadas para 72 pt no A4, mantendo a proporção e a regra de preço DE riscado.
