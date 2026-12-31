@@ -1,4 +1,12 @@
-# Gerador de Cartazes — v122
+# Gerador de Cartazes — v123
+
+## v123 — refinamentos finais do cartaz A4
+- Dinâmicas curtas em uma linha recebem fonte maior, com dimensionamento proporcional ao comprimento do texto; dinâmicas compostas mantêm quebra de linha e centralização.
+- SVG preto da dinâmica ocupa a largura integral da coluna correspondente ao quadro preto do preço POR.
+- Em ofertas DE/POR, o preço DE passa a usar cinza, seguindo a referência visual dos modelos A6 e A7.
+- Mantida a apresentação preta do preço único na dinâmica 10 (Regular).
+- Preservadas as demais regras de impressão e os modelos A6 e A7.
+
 
 ## v122 — ajustes finais de composição do cartaz A4
 - Texto da dinâmica centralizado verticalmente dentro do SVG preto, com maior respiro interno.

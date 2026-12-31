@@ -2284,3 +2284,12 @@ body.format-a6 #impressao .cart-pricing{
 .a4-poster-head-regular{display:block!important;min-height:53mm!important;width:100%!important;}
 .a4-poster-head-regular h1{width:100%!important;max-width:none!important;font-size:36pt!important;line-height:1.04!important;text-align:left!important;}
 .a4-poster-prices-single .a4-poster-price>span{display:none!important;}
+
+
+/* v123 — refinamento de largura, escala tipográfica e contraste do A4. */
+.a4-poster-head-offer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8mm!important;}
+.a4-poster-head-offer .a4-dynamic-svg{width:100%!important;height:52mm!important;padding:0!important;box-sizing:border-box!important;}
+.a4-poster-head-offer .a4-dynamic-svg svg{width:100%!important;height:100%!important;display:block!important;overflow:hidden!important;}
+.a4-poster-head-offer .a4-dynamic-svg text{font-family:Montserrat,Arial,sans-serif!important;font-weight:900!important;}
+.a4-has-de-por .a4-poster-prices>.a4-poster-price:first-child{color:#777!important;}
+.a4-has-de-por .a4-poster-prices>.a4-poster-price:first-child strong.a4-price-strike{color:#777!important;text-decoration-color:#777!important;}
