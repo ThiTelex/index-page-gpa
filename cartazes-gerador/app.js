@@ -36,7 +36,7 @@ function initLogin(){
   });
 }
 let rows=[], carts=[], mode="padrao", currentPage=1, source="Result", selectedFile=null, printMode="current", workflowUnlocked=false, printFormat="A7";
-const CARTS_PER_PAGE=()=>printFormat==="A6"?4:8;
+const CARTS_PER_PAGE=()=>printFormat==="A6"?4:printFormat==="A4"?1:8;
 const dynamics={10:"REGULAR",12:"OFERTA",13:"PRÓXIMO AO VENCIMENTO",15:"MARKDOWN",16:"FORA DE LINHA SEM PROMOÇÃO",19:"OFERTA 2 UNID",20:"FIDELIDADE CLUBE EXTRA",23:"A PARTIR DE",24:"LEVE / PAGUE",25:"OFERTA SEM PROMOÇÃO DE"};
 const descDyn={10:"APROVEITE",12:"OFERTA",13:"PRÓXIMO AO VENCIMENTO",15:"ÚLTIMAS UNIDADES",16:"APROVEITE",20:"EXCLUSIVO CLUBE EXTRA",25:"APROVEITE"};
 
@@ -239,15 +239,17 @@ $("printBtn").onclick=()=>printSection("impressao");
 $("printAllBtn").onclick=printAllSections;
 $("prevPage").onclick=()=>changePage(-1);
 $("nextPage").onclick=()=>changePage(1);
-document.querySelectorAll(".format-choice").forEach(btn=>btn.onclick=()=>{printFormat=btn.dataset.format;currentPage=1;document.body.classList.toggle("format-a6",printFormat==="A6");document.querySelectorAll(".format-choice").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});$("printFormatDescription").textContent=printFormat==="A6"?"A4 vertical • 4 cartazes A6 por página.":"A4 horizontal • 8 cartazes A7 por página.";renderPrint();updateStats()});
+document.querySelectorAll(".format-choice").forEach(btn=>btn.onclick=()=>{printFormat=btn.dataset.format;currentPage=1;document.body.classList.toggle("format-a6",printFormat==="A6");document.body.classList.toggle("format-a4",printFormat==="A4");document.querySelectorAll(".format-choice").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});$("printFormatDescription").textContent=printFormat==="A4"?"Cartaz A4 • 1 cartaz por folha, orientação horizontal.":printFormat==="A6"?"A4 vertical • 4 cartazes A6 por página.":"A4 horizontal • 8 cartazes A7 por página.";renderPrint();updateStats()});
 $("codPrint").onclick=()=>printSection("cod");
-window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6","printing-a7");document.documentElement.classList.remove("printing-cod","printing-a6","printing-a7");$("printAllArea").innerHTML="";$("printArea").style.removeProperty("display");$("printAllArea").style.removeProperty("display");printMode="current"});
+window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6","printing-a7","printing-a4");document.documentElement.classList.remove("printing-cod","printing-a6","printing-a7","printing-a4");$("printAllArea").innerHTML="";printMode="current"});
 function applyPrintPageRule(){
   let style=document.getElementById("dynamicPrintPageRule");
   if(!style){style=document.createElement("style");style.id="dynamicPrintPageRule";document.head.appendChild(style)}
   style.textContent=`@media print{
     @page a6 { size: 210mm 297mm; margin: 0 }
     @page a7 { size: 297mm 210mm; margin: 0 }
+    @page a4poster { size: 297mm 210mm; margin: 0 }
+    body.printing-a4 { page: a4poster }
     body.printing-a6 { page: a6 }
     body.printing-a7 { page: a7 }
   }`;
@@ -259,8 +261,10 @@ function printSection(section){
   document.documentElement.classList.toggle("printing-cod",section==="cod");
   document.body.classList.toggle("printing-a6",section==="impressao" && printFormat==="A6");
   document.body.classList.toggle("printing-a7",section==="impressao" && printFormat==="A7");
+  document.body.classList.toggle("printing-a4",section==="impressao" && printFormat==="A4");
   document.documentElement.classList.toggle("printing-a6",section==="impressao" && printFormat==="A6");
   document.documentElement.classList.toggle("printing-a7",section==="impressao" && printFormat==="A7");
+  document.documentElement.classList.toggle("printing-a4",section==="impressao" && printFormat==="A4");
   window.print();
 }
 async function processFile(qaOnly=false){
@@ -630,6 +634,7 @@ function cartCodeMarkup(r){
   return `<div class="cart-code">${resultEan?`<div class="ean">EAN ${esc(resultEan)}</div>`:""}<div class="plu">PLU ${esc(r.plu||"")}</div>${code39SVG(String(r.plu),190,34)}</div>`;
 }
 function cartMarkup(r){
+  if(printFormat==="A4") return a4PosterMarkup(r);
   if(source==="PBi" && mode==="padrao") return pbiCartMarkup(r);
   if(mode==="pack") return packCartMarkup(r);
   if(mode==="parcela") return parcelCartMarkup(r);
@@ -652,6 +657,21 @@ function cartMarkup(r){
     ${hasDePor?`<div class="cart-pricing"><div class="de-price"><span>DE:</span> <s class="price-value">${money(displayDe)}</s><small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div><div class="promo-box"><svg class="promo-box-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="100" fill="#202124"></rect></svg><span class="promo-box-text ${longClass} ${wrappedExtra}">${esc(promoText)}</span></div><div class="promo-phrase">${promoPhrase}</div><div class="por-price"><span>POR:</span> <span class="price-value">${money(r.price)}</span><small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div>${validityText?`<div class="validity-phrase">${esc(validityText)}</div>`:""}</div>`:`<div class="cart-pricing"><div class="price">${money(r.price)}<small class="measure-unit">${esc(r.measureUnit||"cada")}</small></div></div>`}
     ${cartCodeMarkup(r)}
   </article>`
+}
+
+function a4PosterMarkup(r){
+  const promo=String(r.dynDesc||r.dynName||"OFERTA").trim() || "OFERTA";
+  const validity=source==="Formulario" && r.formValidity ? `Oferta válida de ${formatDateBR(new Date())} até ${formatDateBR(r.formValidity)}, ou enquanto durar nossos estoques.` : (r.validity||"");
+  const de=Number(r.de||0), por=Number(r.price||r.por||0);
+  const hasDePor=de>0 && por>0 && Math.abs(de-por)>.004;
+  const codeValue=source==="Formulario" ? String(r.plu||"") : String(r.ean||r.plu||"");
+  const codeLabel=source==="Formulario" ? `PLU/EAN ${codeValue}` : `EAN ${String(r.ean||"")}  |  PLU ${String(r.plu||"")}`;
+  return `<article class="a4-poster">
+    <header class="a4-poster-head"><h1>${esc(r.desc||"")}</h1><div class="a4-dynamic-svg"><svg viewBox="0 0 520 150" role="img" aria-label="${esc(promo)}"><rect x="2" y="2" width="516" height="146" rx="5" fill="#111"/><text x="260" y="82" text-anchor="middle" dominant-baseline="middle">${esc(promo.toUpperCase())}</text></svg></div></header>
+    <section class="a4-poster-prices"><div class="a4-poster-price"><span>PREÇO DE</span><strong>${hasDePor?money(de):money(por)}</strong><small>${esc(r.measureUnit||"cada")}</small></div><div class="a4-poster-price a4-poster-price-main"><span>PREÇO POR</span><strong>${money(por)}</strong><small>${esc(r.measureUnit||"cada")}</small></div></section>
+    ${validity?`<p class="a4-poster-validity">${esc(validity)}</p>`:""}
+    <footer class="a4-poster-code"><div>${esc(codeLabel)}</div>${code39SVG(codeValue,760,82)}</footer>
+  </article>`;
 }
 function pbiCartMarkup(r){
   const special=["a_partir","leve_pague","percentual"].includes(r.pbiType);
@@ -835,17 +855,14 @@ function renderCOD(){
 function printAllSections(){
   applyPrintPageRule();
   if(!carts.length){alert("Gere os cartazes primeiro.");return}
-  // A impressão em lote deve conter exclusivamente as páginas montadas em printAllArea.
-  // Oculte printArea via estilo inline !important para impedir que regras antigas
-  // de A6/A7 voltem a exibir a página corrente e a imprimam uma segunda vez.
   renderAllPrintPages();
-  $("printArea").style.setProperty("display","none","important");
-  $("printAllArea").style.setProperty("display","block","important");
   document.body.classList.add("printing-all");
   document.body.classList.toggle("printing-a6",printFormat==="A6");
   document.body.classList.toggle("printing-a7",printFormat==="A7");
+  document.body.classList.toggle("printing-a4",printFormat==="A4");
   document.documentElement.classList.toggle("printing-a6",printFormat==="A6");
   document.documentElement.classList.toggle("printing-a7",printFormat==="A7");
+  document.documentElement.classList.toggle("printing-a4",printFormat==="A4");
   window.print();
 }
 

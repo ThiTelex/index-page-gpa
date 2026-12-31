@@ -1,10 +1,11 @@
 # Gerador de Cartazes — v118
 
-## v118 — correção de impressão em lote A6/A7
-- Corrigida a impressão de todas as páginas para ocultar explicitamente a área de pré-visualização da página atual (`#printArea`) durante a impressão.
-- A impressão em lote utiliza exclusivamente as páginas geradas em `#printAllArea`, evitando uma página adicional duplicada.
-- A área de pré-visualização e a área temporária de impressão são restauradas após o evento `afterprint`.
-- Correção aplicada ao fluxo compartilhado de impressão A6 e A7; demais modos e layouts preservados.
+## v118 — novo modelo de cartaz A4
+- Adicionado formato A4 horizontal, com um cartaz por folha.
+- Layout A4 com descrição, SVG preto da dinâmica/operação, preços DE/POR, unidade de medida, validade da oferta e código de barras SVG.
+- No fluxo RESULT, o código usa o EAN (com PLU identificado); no FORMULÁRIO, usa o PLU/EAN informado.
+- Os modelos A6 e A7 permanecem disponíveis com as regras anteriores.
+
 
 ## v117 — melhorias no FORMULÁRIO e layout de entrada
 - Cards RESULT, PBi, ZEBRINHA e FORMULÁRIO alinhados em quatro colunas em telas maiores, com adaptação responsiva.
