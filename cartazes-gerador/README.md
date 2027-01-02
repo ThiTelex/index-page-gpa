@@ -1,4 +1,10 @@
-# Gerador de Cartazes — v128
+# Gerador de Cartazes — v129
+
+## v129 — quebra equilibrada das dinâmicas e impressão sem duplicidade
+- Ajustada a quebra de linha das dinâmicas A4 para equilibrar os blocos por palavra e evitar números ou palavras curtas isolados. Exemplo: “LEVE 6 PAGUE 5” passa a ser distribuído como “LEVE 6” / “PAGUE 5”. Mantidas as dinâmicas curtas em uma linha e as quebras equilibradas de “ÚLTIMAS UNIDADES” e “PRÓXIMO AO VENCIMENTO”.
+- Corrigida a impressão de todas as páginas nos formatos A4, A6 e A7: ao imprimir o conjunto completo, a página atualmente exibida na prévia é ocultada e somente a lista completa de páginas é impressa. Na impressão individual, a área de impressão completa fica oculta.
+- Preservados os ajustes visuais e funcionais anteriores, incluindo alinhamento do SVG A4, dimensionamento dos preços e layouts A6/A7.
+
 
 ## v128 — alinhamento final do quadro de dinâmica A4
 - SVG preto da dinâmica permanece na segunda coluna e usa exatamente a mesma grade, largura útil e espaçamento horizontal do card POR abaixo, reforçando o alinhamento vertical entre os dois elementos na prévia e na impressão.
