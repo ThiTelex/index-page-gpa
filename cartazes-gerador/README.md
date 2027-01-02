@@ -1,12 +1,6 @@
-# Gerador de Cartazes — v129
+# Gerador de Cartazes — v130
 
-## v129 — quebra equilibrada das dinâmicas e impressão sem duplicidade
-- Ajustada a quebra de linha das dinâmicas A4 para equilibrar os blocos por palavra e evitar números ou palavras curtas isolados. Exemplo: “LEVE 6 PAGUE 5” passa a ser distribuído como “LEVE 6” / “PAGUE 5”. Mantidas as dinâmicas curtas em uma linha e as quebras equilibradas de “ÚLTIMAS UNIDADES” e “PRÓXIMO AO VENCIMENTO”.
-- Corrigida a impressão de todas as páginas nos formatos A4, A6 e A7: ao imprimir o conjunto completo, a página atualmente exibida na prévia é ocultada e somente a lista completa de páginas é impressa. Na impressão individual, a área de impressão completa fica oculta.
-- Preservados os ajustes visuais e funcionais anteriores, incluindo alinhamento do SVG A4, dimensionamento dos preços e layouts A6/A7.
-
-
-## v128 — alinhamento final do quadro de dinâmica A4
+## v130 — alinhamento final do quadro de dinâmica A4
 - SVG preto da dinâmica permanece na segunda coluna e usa exatamente a mesma grade, largura útil e espaçamento horizontal do card POR abaixo, reforçando o alinhamento vertical entre os dois elementos na prévia e na impressão.
 - Removidos deslocamentos e margens internas que poderiam alterar o alinhamento do SVG em relação ao card POR.
 - Valores com cinco ou mais algarismos no preço DE/POR recebem redução tipográfica moderada para caber no quadro sem alterar a fonte dos demais preços.
@@ -141,8 +135,16 @@ Validação automatizada: sintaxe JavaScript e integridade do ZIP.
 6. Não alterar recursos fora do escopo solicitado; preservar como referência a última versão estável.
 
 
-## v128 — ajustes A4
+## v130 — ajustes A4
 - Quebra do texto da dinâmica em linhas quando ultrapassa 12 caracteres por linha (respeitando palavras).
 - Redução do limite máximo da fonte de uma única linha para evitar que “OFERTA” ocupe excessivamente o quadro.
 - Manutenção do SVG na segunda coluna, alinhado horizontalmente com o card de preço POR, inclusive na impressão.
 - Mantida a redução tipográfica dos preços longos DE/POR já existente na v127.
+
+
+## v130 — correção da primeira página na impressão em lote
+- A impressão em lote agora isola explicitamente `#printAllArea` como única origem de páginas.
+- `#printArea` (pré-visualização da página selecionada) é ocultado com estilo inline prioritário durante a impressão de todas as páginas.
+- Na impressão individual, a situação é invertida: somente `#printArea` fica visível.
+- A restauração dos estilos ocorre no evento `afterprint`, preservando a pré-visualização na tela.
+- Regra final de CSS impede que seletores antigos de A4/A6/A7 reexibam a página de pré-visualização ou acrescentem uma folha antes da sequência.

@@ -241,7 +241,7 @@ $("prevPage").onclick=()=>changePage(-1);
 $("nextPage").onclick=()=>changePage(1);
 document.querySelectorAll(".format-choice").forEach(btn=>btn.onclick=()=>{printFormat=btn.dataset.format;currentPage=1;document.body.classList.toggle("format-a6",printFormat==="A6");document.body.classList.toggle("format-a4",printFormat==="A4");document.querySelectorAll(".format-choice").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});$("printFormatDescription").textContent=printFormat==="A4"?"Cartaz A4 • 1 cartaz por folha, orientação horizontal.":printFormat==="A6"?"A4 vertical • 4 cartazes A6 por página.":"A4 horizontal • 8 cartazes A7 por página.";renderPrint();updateStats()});
 $("codPrint").onclick=()=>printSection("cod");
-window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6","printing-a7","printing-a4");document.documentElement.classList.remove("printing-cod","printing-a6","printing-a7","printing-a4");$("printAllArea").innerHTML="";printMode="current"});
+window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6","printing-a7","printing-a4");document.documentElement.classList.remove("printing-cod","printing-a6","printing-a7","printing-a4");["printArea","printAllArea"].forEach(id=>$(id).style.removeProperty("display"));$("printAllArea").innerHTML="";printMode="current"});
 function applyPrintPageRule(){
   let style=document.getElementById("dynamicPrintPageRule");
   if(!style){style=document.createElement("style");style.id="dynamicPrintPageRule";document.head.appendChild(style)}
@@ -252,16 +252,16 @@ function applyPrintPageRule(){
     body.printing-a4 { page: a4poster }
     body.printing-a6 { page: a6 }
     body.printing-a7 { page: a7 }
-    /* Imprimir todas: somente a lista completa; nunca somar a página da prévia. */
-    body.printing-all #impressao #printArea { display:none!important; visibility:hidden!important; }
-    body.printing-all #impressao #printAllArea { display:block!important; visibility:visible!important; }
-    body:not(.printing-all) #impressao #printAllArea { display:none!important; visibility:hidden!important; }
-    body:not(.printing-all) #impressao #printArea { display:block!important; visibility:visible!important; }
   }`;
 }
 function printSection(section){
   applyPrintPageRule();
   printMode="current";
+  // Isola explicitamente a origem da impressão. Regras antigas de formato
+  // podiam voltar a exibir #printArea mesmo durante a impressão em lote.
+  $("printArea").style.setProperty("display",section==="impressao"?"block":"none","important");
+  $("printAllArea").style.setProperty("display","none","important");
+  document.body.classList.remove("printing-all");
   document.body.classList.toggle("printing-cod",section==="cod");
   document.documentElement.classList.toggle("printing-cod",section==="cod");
   document.body.classList.toggle("printing-a6",section==="impressao" && printFormat==="A6");
@@ -671,32 +671,10 @@ function a4PosterMarkup(r){
   const hasDePor=de>0 && por>0 && Math.abs(de-por)>.004;
   const codeValue=source==="Formulario" ? String(r.plu||"") : String(r.ean||r.plu||"");
   const codeLabel=source==="Formulario" ? `PLU/EAN ${codeValue}` : `EAN ${String(r.ean||"")}  |  PLU ${String(r.plu||"")}`;
-  const words=promo.toUpperCase().split(/\s+/).filter(Boolean);
-  // Quebra equilibrada por palavras: evita deixar números ou palavras curtas
-  // isolados no fim (ex.: "LEVE 6 PAGUE" / "5").
-  function choosePromoLines(parts){
-    let best=null;
-    function visit(index, built){
-      if(index===parts.length){
-        const lengths=built.map(x=>x.length), max=Math.max(...lengths), min=Math.min(...lengths);
-        const avg=lengths.reduce((a,b)=>a+b,0)/lengths.length;
-        const orphan=built.reduce((n,x)=>n+(x.length<=2?1:0),0);
-        const score=[built.length,max,orphan,Math.round(lengths.reduce((n,x)=>n+(x-avg)**2,0))];
-        if(!best || score.some((v,i)=>v<best.score[i] && score.slice(0,i).every((z,j)=>z===best.score[j]))) best={lines:built.slice(),score};
-        return;
-      }
-      let line="";
-      for(let end=index;end<parts.length;end++){
-        line=line?`${line} ${parts[end]}`:parts[end];
-        if(line.length>12 && end>index) break;
-        if(line.length>18) break;
-        visit(end+1,[...built,line]);
-      }
-    }
-    visit(0,[]);
-    return best?.lines || [parts.join(" ")];
-  }
-  const lines=choosePromoLines(words);
+  const words=promo.toUpperCase().split(/\s+/);
+  const lines=[]; let line="";
+  for(const word of words){const next=line?`${line} ${word}`:word;if(next.length>12 && line){lines.push(line);line=word}else line=next;}
+  if(line)lines.push(line);
   const lineHeight=lines.length>2?48:58;
   const firstY=95-(lines.length-1)*lineHeight/2;
   // Dinâmicas curtas em uma linha recebem fonte maior; textos compostos
@@ -896,6 +874,10 @@ function printAllSections(){
   applyPrintPageRule();
   if(!carts.length){alert("Gere os cartazes primeiro.");return}
   renderAllPrintPages();
+  // Durante "Imprimir todas", somente #printAllArea pode participar do fluxo
+  // de impressão. display inline !important vence regras legadas por formato.
+  $("printArea").style.setProperty("display","none","important");
+  $("printAllArea").style.setProperty("display","block","important");
   document.body.classList.add("printing-all");
   document.body.classList.toggle("printing-a6",printFormat==="A6");
   document.body.classList.toggle("printing-a7",printFormat==="A7");
