@@ -2720,3 +2720,119 @@ body.format-bolsa #printArea .a4-poster-code .barcode-svg{
   body.printing-bolsa .a4-poster-code{font-size:8pt!important;margin:0!important}
   body.printing-bolsa .a4-poster-code .barcode-svg{height:9mm!important;max-width:180mm!important}
 }
+
+
+/* v133 — refinamentos BOLSÃO + hierarquia DE/POR.
+   SVG ocupa exatamente a coluna do card POR; dinâmica 10 usa toda a largura.
+   O preço DE fica discretamente menor que o preço promocional. */
+.a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price:first-child strong{
+  font-size:64pt!important;
+  letter-spacing:-.055em!important;
+}
+@media print{
+  body.printing-a4 .a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price:first-child strong{
+    font-size:64pt!important;
+  }
+}
+body.format-bolsa #printArea .a4-poster-head-offer{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:4%!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg{
+  grid-column:2!important;
+  justify-self:stretch!important;
+  align-self:stretch!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:82%!important;
+  padding:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg svg{
+  display:block!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg svg rect{
+  width:520px!important;
+  height:190px!important;
+}
+/* Dinâmica 10 regular: descrição e linhas de preço atravessam a largura útil. */
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-head-regular,
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-head-regular h1{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-column:1/-1!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-prices-single{
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  align-items:stretch!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-prices-single .a4-poster-price{
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  align-items:flex-start!important;
+  text-align:left!important;
+  border-top:1.5mm solid #202124!important;
+  border-bottom:1.5mm solid #202124!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-prices-single .a4-poster-price strong{
+  align-self:flex-start!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-prices-single .a4-poster-price small{
+  align-self:flex-end!important;
+  margin-right:0!important;
+}
+@media print{
+  body.printing-bolsa .a4-poster-head-offer{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:12mm!important;
+    width:100%!important;
+  }
+  body.printing-bolsa .a4-poster-head-offer .a4-dynamic-svg{
+    grid-column:2!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    height:82%!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  body.printing-bolsa .a4-poster-head-offer .a4-dynamic-svg svg{
+    display:block!important;width:100%!important;min-width:100%!important;max-width:100%!important;height:100%!important;
+  }
+  body.printing-bolsa .a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price:first-child strong{
+    font-size:64pt!important;
+  }
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-head-regular,
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-head-regular h1{
+    display:block!important;width:100%!important;max-width:none!important;
+  }
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-prices-single{
+    display:flex!important;width:100%!important;max-width:none!important;margin:0!important;align-items:stretch!important;
+  }
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-prices-single .a4-poster-price{
+    width:100%!important;max-width:none!important;min-height:0!important;align-items:flex-start!important;text-align:left!important;
+  }
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-prices-single .a4-poster-price small{
+    align-self:flex-end!important;margin-right:0!important;
+  }
+}
