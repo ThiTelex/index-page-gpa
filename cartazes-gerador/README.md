@@ -165,7 +165,7 @@ Validação automatizada: sintaxe JavaScript e integridade do ZIP.
 - Mantidos os formatos A4, A6 e A7 sem alterações.
 
 
-## v133 — refinamentos de layout BOLSÃO e hierarquia DE/POR
+## v134 — refinamentos de layout BOLSÃO e hierarquia DE/POR
 - SVG da dinâmica alinhado à coluna do card POR no BOLSÃO, tanto na pré-visualização quanto na impressão.
 - Dinâmica 10 regular: descrição e linhas do preço único ocupam toda a largura útil.
 - Preço DE ligeiramente menor que o preço POR em cartazes com oferta DE/POR, no A4 e no BOLSÃO.
