@@ -155,3 +155,11 @@ Validação automatizada: sintaxe JavaScript e integridade do ZIP.
 - Reutiliza o modelo visual A4 e adapta o layout ao formato horizontal alongado.
 - Uma unidade por página; impressão em tamanho personalizado de 529,167 × 211,667 mm.
 - A4, A6 e A7 permanecem com seus fluxos e dimensões existentes.
+
+
+## v132 — correção da pré-visualização BOLSÃO
+- Corrigida a herança da grade 4×2 do A4/A7 que limitava o cartaz BOLSÃO a uma pequena célula no canto superior esquerdo.
+- O contêiner BOLSÃO passa a usar uma única área contínua na proporção 2,5:1 (2000 × 800 px).
+- Reorganizada a composição interna em faixas proporcionais para descrição/dinâmica, preços, validade e código de barras.
+- Aplicadas regras equivalentes na impressão no tamanho personalizado 529,167 × 211,667 mm.
+- Mantidos os formatos A4, A6 e A7 sem alterações.

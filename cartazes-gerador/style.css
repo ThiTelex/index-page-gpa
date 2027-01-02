@@ -2593,3 +2593,130 @@ body.format-bolsa #printArea .a4-poster-code .barcode-svg{height:4.5%!important;
   body.printing-bolsa #impressao #printAllArea{display:block!important;width:529.167mm!important;height:auto!important;overflow:visible!important}
   body.printing-bolsa.printing-all #impressao #printArea{display:none!important}
 }
+
+/* v132 — corrige a composição do BOLSÃO na pré-visualização e impressão.
+   O contêiner herdava a grade 4x2 do A4/A7 e confinava o cartaz a uma célula. */
+body.format-bolsa #printArea.a4{
+  display:block!important;
+  grid-template:none!important;
+  grid-auto-flow:initial!important;
+  width:min(2000px,calc(100vw - 32px))!important;
+  height:auto!important;
+  aspect-ratio:2.5!important;
+  padding:0!important;
+  overflow:hidden!important;
+  transform:none!important;
+}
+body.format-bolsa #printArea .a4-poster{
+  display:grid!important;
+  grid-template-rows:28% 43% 8% 21%!important;
+  align-content:stretch!important;
+  gap:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  padding:5% 5.5%!important;
+  margin:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+body.format-bolsa #printArea .a4-poster-head{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:4%!important;
+  width:100%!important;
+  min-height:0!important;
+  height:100%!important;
+}
+body.format-bolsa #printArea .a4-poster-head h1{
+  min-width:0!important;
+  font-size:clamp(18px,3vw,64px)!important;
+  line-height:1.04!important;
+  overflow-wrap:anywhere!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg{
+  grid-column:2!important;
+  width:100%!important;
+  height:82%!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg svg{
+  display:block!important;width:100%!important;height:100%!important;
+}
+body.format-bolsa #printArea .a4-poster-prices{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:4%!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+}
+body.format-bolsa #printArea .a4-poster-price{
+  min-width:0!important;
+  min-height:0!important;
+  height:100%!important;
+  padding:2.5% 4%!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+body.format-bolsa #printArea .a4-poster-price strong{
+  max-width:100%!important;
+  font-size:clamp(28px,5.2vw,100px)!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+body.format-bolsa #printArea .a4-poster-price>span,
+body.format-bolsa #printArea .a4-poster-price small{
+  font-size:clamp(11px,1.35vw,26px)!important;
+}
+body.format-bolsa #printArea .a4-poster-validity{
+  align-self:center!important;
+  width:100%!important;
+  margin:0!important;
+  font-size:clamp(9px,.9vw,18px)!important;
+  line-height:1.15!important;
+}
+body.format-bolsa #printArea .a4-poster-code{
+  align-self:end!important;
+  width:100%!important;
+  margin:0!important;
+  font-size:clamp(8px,.75vw,15px)!important;
+  gap:1mm!important;
+}
+body.format-bolsa #printArea .a4-poster-code .barcode-svg{
+  width:48%!important;max-width:none!important;height:42%!important;
+}
+@media(max-width:800px){
+  body.format-bolsa #printArea.a4{transform:none!important;margin:12px auto!important}
+}
+@media print{
+  body.printing-bolsa #impressao #printArea.a4,
+  body.printing-bolsa.printing-all #impressao #printAllArea .a4{
+    display:block!important;grid-template:none!important;padding:0!important;
+    width:529.167mm!important;height:211.667mm!important;
+    min-width:529.167mm!important;min-height:211.667mm!important;
+  }
+  body.printing-bolsa .a4-poster{
+    display:grid!important;grid-template-rows:28% 43% 8% 21%!important;
+    width:529.167mm!important;height:211.667mm!important;
+    min-height:211.667mm!important;padding:10mm 18mm!important;margin:0!important;
+    gap:0!important;box-sizing:border-box!important;
+  }
+  body.printing-bolsa .a4-poster-head{height:100%!important;min-height:0!important;gap:12mm!important}
+  body.printing-bolsa .a4-poster-head h1{font-size:34pt!important;line-height:1.04!important}
+  body.printing-bolsa .a4-poster-head-offer .a4-dynamic-svg{height:82%!important;width:100%!important}
+  body.printing-bolsa .a4-poster-prices{height:100%!important;min-height:0!important;gap:12mm!important;margin:0!important}
+  body.printing-bolsa .a4-poster-price{height:100%!important;min-height:0!important;padding:5mm 8mm!important}
+  body.printing-bolsa .a4-poster-price strong{font-size:76pt!important}
+  body.printing-bolsa .a4-poster-price strong.a4-price-compact{font-size:64pt!important}
+  body.printing-bolsa .a4-poster-price>span,body.printing-bolsa .a4-poster-price small{font-size:16pt!important}
+  body.printing-bolsa .a4-poster-validity{font-size:10pt!important;margin:0!important}
+  body.printing-bolsa .a4-poster-code{font-size:8pt!important;margin:0!important}
+  body.printing-bolsa .a4-poster-code .barcode-svg{height:9mm!important;max-width:180mm!important}
+}
