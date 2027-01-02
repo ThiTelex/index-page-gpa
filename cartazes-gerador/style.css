@@ -2918,3 +2918,177 @@ body.format-bolsa #printArea .a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-
     font-size:88pt!important;
   }
 }
+
+
+/* v135 — refinamento BOLSÃO após validação visual da v134.
+   Restaura a escala original do POR, reduz somente o DE e faz o fundo do SVG
+   ocupar a coluna inteira, sem depender da proporção interna do retângulo SVG. */
+body.format-bolsa #printArea .a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price:first-child strong{
+  font-size:clamp(24px,4.2vw,80px)!important;
+  letter-spacing:-.055em!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price-main strong{
+  font-size:clamp(28px,5.2vw,100px)!important;
+  letter-spacing:-.05em!important;
+}
+/* O SVG e os cards de preço compartilham a mesma grade e o mesmo vão. */
+body.format-bolsa #printArea .a4-poster-head-offer,
+body.format-bolsa #printArea .a4-poster-prices:not(.a4-poster-prices-single){
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:4%!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg{
+  grid-column:2!important;
+  justify-self:stretch!important;
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:82%!important;
+  padding:0!important;
+  margin:0!important;
+  background:#111!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg svg{
+  display:block!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  height:100%!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg svg rect{
+  opacity:0!important;
+}
+/* Dinâmica 10: descrição e traços do preço ocupam toda a largura útil. */
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-head-regular{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  grid-column:1/-1!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-head-regular h1{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  white-space:normal!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-prices-single{
+  display:flex!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  justify-content:stretch!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-dyn10 .a4-poster-prices-single .a4-poster-price{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  border-top:1.5mm solid #202124!important;
+  border-bottom:1.5mm solid #202124!important;
+}
+@media print{
+  body.printing-bolsa .a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price:first-child strong{
+    font-size:64pt!important;
+    letter-spacing:-.055em!important;
+  }
+  /* POR volta ao valor original da v132/v133: 76 pt. */
+  body.printing-bolsa .a4-poster.a4-has-de-por .a4-poster-prices:not(.a4-poster-prices-single)>.a4-poster-price-main strong{
+    font-size:76pt!important;
+    letter-spacing:-.05em!important;
+  }
+  body.printing-bolsa .a4-poster-head-offer,
+  body.printing-bolsa .a4-poster-prices:not(.a4-poster-prices-single){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    column-gap:12mm!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  body.printing-bolsa .a4-poster-head-offer .a4-dynamic-svg{
+    grid-column:2!important;
+    width:100%!important;
+    max-width:none!important;
+    height:82%!important;
+    padding:0!important;
+    margin:0!important;
+    background:#111!important;
+    overflow:hidden!important;
+  }
+  body.printing-bolsa .a4-poster-head-offer .a4-dynamic-svg svg{
+    display:block!important;width:100%!important;min-width:100%!important;max-width:100%!important;height:100%!important;
+  }
+  body.printing-bolsa .a4-poster-head-offer .a4-dynamic-svg svg rect{opacity:0!important}
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-head-regular,
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-head-regular h1{
+    display:block!important;width:100%!important;max-width:none!important;white-space:normal!important;
+  }
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-prices-single,
+  body.printing-bolsa .a4-poster.a4-dyn10 .a4-poster-prices-single .a4-poster-price{
+    display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+  }
+}
+
+
+/* v136 — BOLSÃO: dinâmica em uma linha e REGULAR usando toda a largura. */
+body.format-bolsa #printArea .a4-poster-head-regular,
+body.format-bolsa #printArea .a4-poster.a4-regular .a4-poster-head{
+  display:block!important; width:100%!important; min-width:0!important; max-width:none!important;
+  grid-column:1/-1!important;
+}
+body.format-bolsa #printArea .a4-poster-head-regular h1{
+  display:block!important; width:100%!important; max-width:none!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-regular .a4-poster-prices-single{
+  display:flex!important; width:100%!important; max-width:none!important; min-width:0!important;
+  margin:0!important; justify-content:stretch!important;
+}
+body.format-bolsa #printArea .a4-poster.a4-regular .a4-poster-prices-single .a4-poster-price{
+  display:flex!important; width:100%!important; max-width:none!important; min-width:0!important;
+  min-height:100%!important; box-sizing:border-box!important;
+  border-top:1.5mm solid #202124!important; border-bottom:1.5mm solid #202124!important;
+}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg text{
+  white-space:pre!important;
+}
+@media print{
+  body.printing-bolsa .a4-poster-head-regular,
+  body.printing-bolsa .a4-poster.a4-regular .a4-poster-head{
+    display:block!important; width:100%!important; min-width:0!important; max-width:none!important;
+    grid-column:1/-1!important;
+  }
+  body.printing-bolsa .a4-poster-head-regular h1{display:block!important;width:100%!important;max-width:none!important}
+  body.printing-bolsa .a4-poster.a4-regular .a4-poster-prices-single{
+    display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;
+    margin:0!important;justify-content:stretch!important;
+  }
+  body.printing-bolsa .a4-poster.a4-regular .a4-poster-prices-single .a4-poster-price{
+    display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;
+    min-height:100%!important;box-sizing:border-box!important;
+    border-top:1.5mm solid #202124!important;border-bottom:1.5mm solid #202124!important;
+  }
+}
+
+
+/* v137 — refinamento tipográfico e leitura do código no BOLSÃO. */
+body.format-bolsa #printArea .a4-poster.a4-dyn10.a4-regular .a4-poster-prices-single .a4-poster-price strong{
+  font-size:clamp(32px,5.8vw,110px)!important;
+}
+body.format-bolsa #printArea .a4-poster-code .barcode-svg{
+  width:40%!important;max-width:40%!important;height:34%!important;
+}
+@media print{
+  body.printing-bolsa .a4-poster.a4-dyn10.a4-regular .a4-poster-prices-single .a4-poster-price strong{
+    font-size:84pt!important;
+  }
+  body.printing-bolsa .a4-poster-code .barcode-svg{
+    width:40%!important;max-width:140mm!important;height:7mm!important;
+  }
+}

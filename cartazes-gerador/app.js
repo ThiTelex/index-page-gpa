@@ -675,16 +675,23 @@ function a4PosterMarkup(r){
   const hasDePor=de>0 && por>0 && Math.abs(de-por)>.004;
   const codeValue=source==="Formulario" ? String(r.plu||"") : String(r.ean||r.plu||"");
   const codeLabel=source==="Formulario" ? `PLU/EAN ${codeValue}` : `EAN ${String(r.ean||"")}  |  PLU ${String(r.plu||"")}`;
+  const isBolsaFormat=printFormat==="BOLSA";
   const words=promo.toUpperCase().split(/\s+/);
   const lines=[]; let line="";
-  for(const word of words){const next=line?`${line} ${word}`:word;if(next.length>12 && line){lines.push(line);line=word}else line=next;}
-  if(line)lines.push(line);
+  if(isBolsaFormat){
+    // No BOLSÃO o SVG é largo: manter a dinâmica em uma única linha.
+    lines.push(promo.toUpperCase());
+  }else{
+    for(const word of words){const next=line?`${line} ${word}`:word;if(next.length>12 && line){lines.push(line);line=word}else line=next;}
+    if(line)lines.push(line);
+  }
   const lineHeight=lines.length>2?48:58;
   const firstY=95-(lines.length-1)*lineHeight/2;
-  // Dinâmicas curtas em uma linha recebem fonte maior; textos compostos
-  // dimensionam pela linha mais longa para ocupar o quadro sem transbordar.
+  // No BOLSÃO, até 18 caracteres usam a mesma escala de OFERTA (88px).
+  // Acima disso, a fonte diminui progressivamente sem quebrar a linha.
   const longestLine=Math.max(1,...lines.map(part=>part.length));
-  const promoFontSize=lines.length===1?Math.max(68,Math.min(88,Math.floor(500/(longestLine*.58)))):Math.max(36,Math.min(46,Math.floor(390/(longestLine*.58))));
+  const bolsaFontSize=longestLine<=18?88:Math.max(42,Math.floor(88*Math.pow(18/longestLine,0.72)));
+  const promoFontSize=isBolsaFormat?bolsaFontSize:(lines.length===1?Math.max(68,Math.min(88,Math.floor(500/(longestLine*.58)))):Math.max(36,Math.min(46,Math.floor(390/(longestLine*.58)))));
   const promoSvgLines=lines.map((part,i)=>`<tspan x="260" y="${firstY+i*lineHeight}">${esc(part)}</tspan>`).join("");
   return `<article class="a4-poster ${hasDePor?'a4-has-de-por':'a4-regular'} ${Number(r.dyn)===10?'a4-dyn10':''}">
     <header class="a4-poster-head ${hasDePor?'a4-poster-head-offer':'a4-poster-head-regular'}"><h1>${esc(r.desc||"")}</h1>${hasDePor?`<div class="a4-dynamic-svg"><svg viewBox="0 0 520 190" role="img" aria-label="${esc(promo)}"><rect x="0" y="0" width="520" height="190" rx="5" fill="#111"/><text text-anchor="middle" dominant-baseline="middle" style="font-size:${promoFontSize}px!important">${promoSvgLines}</text></svg></div>`:""}</header>

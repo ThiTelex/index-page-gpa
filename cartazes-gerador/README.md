@@ -1,3 +1,29 @@
+# Gerador de Cartazes — v137
+
+## v137 — refinamentos finais do BOLSÃO
+- REGULAR (dinâmica 10) com preço único recebe aumento moderado de fonte, sem alterar cartazes DE/POR.
+- Código de barras do BOLSÃO reduzido moderadamente em largura e altura para facilitar a leitura pelo coletor.
+- Preservadas as correções aprovadas da v136 e as regras dos formatos A4, A6 e A7.
+
+# Gerador de Cartazes — v136
+
+## v136 — ajustes específicos do BOLSÃO
+- Dinâmicas no SVG do BOLSÃO permanecem em uma única linha, sem quebra automática.
+- Até 18 caracteres usam a mesma escala de fonte de OFERTA; acima disso a fonte diminui progressivamente para caber no retângulo.
+- REGULAR (dinâmica 10): descrição ocupa toda a largura útil do cartaz.
+- Preço único e seus tracejados ocupam toda a largura útil, em vez de ficarem limitados à metade esquerda.
+- Mantidos os ajustes aprovados do SVG e dos preços DE/POR da v135.
+- Preservadas as regras dos formatos A4, A6 e A7.
+
+# Gerador de Cartazes — v135
+
+## v135 — ajustes BOLSÃO após teste visual
+- Preço POR restaurado à proporção anterior à v134 (76 pt na impressão).
+- Preço DE reduzido também no BOLSÃO, somente em cartazes com DE/POR.
+- Fundo preto do SVG passa a preencher o wrapper alinhado à coluna do preço POR, sem depender da proporção interna do retângulo SVG.
+- Dinâmica REGULAR 10 passa a usar toda a largura útil para descrição e linhas do preço.
+- Preservadas as demais regras dos formatos A4, A6 e A7.
+
 # Gerador de Cartazes — v130
 
 ## v130 — alinhamento final do quadro de dinâmica A4
