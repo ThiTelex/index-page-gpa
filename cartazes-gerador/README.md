@@ -148,3 +148,10 @@ Validação automatizada: sintaxe JavaScript e integridade do ZIP.
 - Na impressão individual, a situação é invertida: somente `#printArea` fica visível.
 - A restauração dos estilos ocorre no evento `afterprint`, preservando a pré-visualização na tela.
 - Regra final de CSS impede que seletores antigos de A4/A6/A7 reexibam a página de pré-visualização ou acrescentem uma folha antes da sequência.
+
+
+## v131 — Formato BOLSÃO
+- Adicionado o formato BOLSÃO após A4, com proporção 2000 × 800 px (2,5:1).
+- Reutiliza o modelo visual A4 e adapta o layout ao formato horizontal alongado.
+- Uma unidade por página; impressão em tamanho personalizado de 529,167 × 211,667 mm.
+- A4, A6 e A7 permanecem com seus fluxos e dimensões existentes.

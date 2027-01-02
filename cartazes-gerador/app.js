@@ -36,7 +36,7 @@ function initLogin(){
   });
 }
 let rows=[], carts=[], mode="padrao", currentPage=1, source="Result", selectedFile=null, printMode="current", workflowUnlocked=false, printFormat="A7";
-const CARTS_PER_PAGE=()=>printFormat==="A6"?4:printFormat==="A4"?1:8;
+const CARTS_PER_PAGE=()=>printFormat==="A6"?4:(printFormat==="A4"||printFormat==="BOLSA")?1:8;
 const dynamics={10:"REGULAR",12:"OFERTA",13:"PRÓXIMO AO VENCIMENTO",15:"MARKDOWN",16:"FORA DE LINHA SEM PROMOÇÃO",19:"OFERTA 2 UNID",20:"FIDELIDADE CLUBE EXTRA",23:"A PARTIR DE",24:"LEVE / PAGUE",25:"OFERTA SEM PROMOÇÃO DE"};
 const descDyn={10:"APROVEITE",12:"OFERTA",13:"PRÓXIMO AO VENCIMENTO",15:"ÚLTIMAS UNIDADES",16:"APROVEITE",20:"EXCLUSIVO CLUBE EXTRA",25:"APROVEITE"};
 
@@ -239,9 +239,9 @@ $("printBtn").onclick=()=>printSection("impressao");
 $("printAllBtn").onclick=printAllSections;
 $("prevPage").onclick=()=>changePage(-1);
 $("nextPage").onclick=()=>changePage(1);
-document.querySelectorAll(".format-choice").forEach(btn=>btn.onclick=()=>{printFormat=btn.dataset.format;currentPage=1;document.body.classList.toggle("format-a6",printFormat==="A6");document.body.classList.toggle("format-a4",printFormat==="A4");document.querySelectorAll(".format-choice").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});$("printFormatDescription").textContent=printFormat==="A4"?"Cartaz A4 • 1 cartaz por folha, orientação horizontal.":printFormat==="A6"?"A4 vertical • 4 cartazes A6 por página.":"A4 horizontal • 8 cartazes A7 por página.";renderPrint();updateStats()});
+document.querySelectorAll(".format-choice").forEach(btn=>btn.onclick=()=>{printFormat=btn.dataset.format;currentPage=1;document.body.classList.toggle("format-a6",printFormat==="A6");document.body.classList.toggle("format-a4",printFormat==="A4");document.body.classList.toggle("format-bolsa",printFormat==="BOLSA");document.querySelectorAll(".format-choice").forEach(b=>{const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});$("printFormatDescription").textContent=printFormat==="BOLSA"?"BOLSÃO personalizado • 2000 × 800 px • 1 cartaz por folha.":printFormat==="A4"?"Cartaz A4 • 1 cartaz por folha, orientação horizontal.":printFormat==="A6"?"A4 vertical • 4 cartazes A6 por página.":"A4 horizontal • 8 cartazes A7 por página.";renderPrint();updateStats()});
 $("codPrint").onclick=()=>printSection("cod");
-window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6","printing-a7","printing-a4");document.documentElement.classList.remove("printing-cod","printing-a6","printing-a7","printing-a4");["printArea","printAllArea"].forEach(id=>$(id).style.removeProperty("display"));$("printAllArea").innerHTML="";printMode="current"});
+window.addEventListener("afterprint",()=>{document.body.classList.remove("printing-cod","printing-all","printing-a6","printing-a7","printing-a4","printing-bolsa");document.documentElement.classList.remove("printing-cod","printing-a6","printing-a7","printing-a4","printing-bolsa");["printArea","printAllArea"].forEach(id=>$(id).style.removeProperty("display"));$("printAllArea").innerHTML="";printMode="current"});
 function applyPrintPageRule(){
   let style=document.getElementById("dynamicPrintPageRule");
   if(!style){style=document.createElement("style");style.id="dynamicPrintPageRule";document.head.appendChild(style)}
@@ -249,9 +249,11 @@ function applyPrintPageRule(){
     @page a6 { size: 210mm 297mm; margin: 0 }
     @page a7 { size: 297mm 210mm; margin: 0 }
     @page a4poster { size: 297mm 210mm; margin: 0 }
+    @page bolsa { size: 529.167mm 211.667mm; margin: 0 }
     body.printing-a4 { page: a4poster }
     body.printing-a6 { page: a6 }
     body.printing-a7 { page: a7 }
+    body.printing-bolsa { page: bolsa }
   }`;
 }
 function printSection(section){
@@ -267,9 +269,11 @@ function printSection(section){
   document.body.classList.toggle("printing-a6",section==="impressao" && printFormat==="A6");
   document.body.classList.toggle("printing-a7",section==="impressao" && printFormat==="A7");
   document.body.classList.toggle("printing-a4",section==="impressao" && printFormat==="A4");
+  document.body.classList.toggle("printing-bolsa",section==="impressao" && printFormat==="BOLSA");
   document.documentElement.classList.toggle("printing-a6",section==="impressao" && printFormat==="A6");
   document.documentElement.classList.toggle("printing-a7",section==="impressao" && printFormat==="A7");
   document.documentElement.classList.toggle("printing-a4",section==="impressao" && printFormat==="A4");
+  document.documentElement.classList.toggle("printing-bolsa",section==="impressao" && printFormat==="BOLSA");
   window.print();
 }
 async function processFile(qaOnly=false){
@@ -614,7 +618,7 @@ function renderTable(){
  $("dataTable").querySelectorAll(".qty-cartaz-input").forEach(inp=>inp.onchange=()=>setCartazQty(Number(inp.dataset.row),inp.value));
  $("dataTable").querySelectorAll(".qty-btn").forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.row);const cur=Math.max(0,Number(rows[i].cartazQty)||0);setCartazQty(i,btn.dataset.qty==="inc"?cur+1:cur-1)});
 }
-function updateStats(){let pages=Math.ceil(carts.length/CARTS_PER_PAGE());$("stats").innerHTML=`<div><b>${rows.length}</b> produtos</div><div><b>${carts.length}</b> cartazes</div><div><b>${pages}</b> páginas A4</div>`;$("cartSummary").innerHTML=`<b>${carts.length}</b> cartazes gerados • <b>${pages}</b> páginas A4 • ${CARTS_PER_PAGE()} cartazes por página (${printFormat}).`} 
+function updateStats(){let pages=Math.ceil(carts.length/CARTS_PER_PAGE()),pageLabel=printFormat==="BOLSA"?"páginas BOLSÃO":"páginas A4";$("stats").innerHTML=`<div><b>${rows.length}</b> produtos</div><div><b>${carts.length}</b> cartazes</div><div><b>${pages}</b> ${pageLabel}</div>`;$("cartSummary").innerHTML=`<b>${carts.length}</b> cartazes gerados • <b>${pages}</b> ${pageLabel} • ${CARTS_PER_PAGE()} cartazes por página (${printFormat}).`} 
 let pendingFormDeleteIndex=null;
 $("formDeleteYes").onclick=()=>resolveFormDelete(true);
 $("formDeleteNo").onclick=()=>resolveFormDelete(false);
@@ -639,7 +643,7 @@ function cartCodeMarkup(r){
   return `<div class="cart-code">${resultEan?`<div class="ean">EAN ${esc(resultEan)}</div>`:""}<div class="plu">PLU ${esc(r.plu||"")}</div>${code39SVG(String(r.plu),190,34)}</div>`;
 }
 function cartMarkup(r){
-  if(printFormat==="A4") return a4PosterMarkup(r);
+  if(printFormat==="A4"||printFormat==="BOLSA") return a4PosterMarkup(r);
   if(source==="PBi" && mode==="padrao") return pbiCartMarkup(r);
   if(mode==="pack") return packCartMarkup(r);
   if(mode==="parcela") return parcelCartMarkup(r);
@@ -882,9 +886,11 @@ function printAllSections(){
   document.body.classList.toggle("printing-a6",printFormat==="A6");
   document.body.classList.toggle("printing-a7",printFormat==="A7");
   document.body.classList.toggle("printing-a4",printFormat==="A4");
+  document.body.classList.toggle("printing-bolsa",printFormat==="BOLSA");
   document.documentElement.classList.toggle("printing-a6",printFormat==="A6");
   document.documentElement.classList.toggle("printing-a7",printFormat==="A7");
   document.documentElement.classList.toggle("printing-a4",printFormat==="A4");
+  document.documentElement.classList.toggle("printing-bolsa",printFormat==="BOLSA");
   window.print();
 }
 

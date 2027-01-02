@@ -2552,3 +2552,44 @@ body.format-a6 #impressao .cart-pricing{
     break-after:auto!important; page-break-after:auto!important;
   }
 }
+
+
+/* v131 — formato BOLSÃO personalizado 2000 × 800 px (2,5:1).
+   Reutiliza o mesmo modelo visual A4, adaptado à folha longa. */
+body.format-bolsa #printArea.a4{
+  width:min(2000px,calc(100vw - 32px));height:auto;aspect-ratio:2.5;min-height:0;
+  margin:16px auto;background:#fff;box-shadow:0 2px 14px #0002;overflow:hidden;
+}
+body.format-bolsa #printArea .a4-poster{
+  width:100%;height:100%;min-height:0;aspect-ratio:2.5;padding:4.5% 5.5%;
+}
+body.format-bolsa #printArea .a4-poster-head{min-height:28%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%;}
+body.format-bolsa #printArea .a4-poster-head h1{font-size:clamp(22px,2.1vw,44px);}
+body.format-bolsa #printArea .a4-poster-head-offer .a4-dynamic-svg{height:100%;min-height:0;}
+body.format-bolsa #printArea .a4-poster-prices{margin-top:2%;gap:4%;}
+body.format-bolsa #printArea .a4-poster-price{min-height:36%;padding:2.5% 4%;}
+body.format-bolsa #printArea .a4-poster-price strong{font-size:clamp(36px,5vw,92px);}
+body.format-bolsa #printArea .a4-poster-price>span,body.format-bolsa #printArea .a4-poster-price small{font-size:clamp(12px,1.25vw,24px);}
+body.format-bolsa #printArea .a4-poster-validity{font-size:clamp(10px,1vw,19px);margin:1.5% 0;}
+body.format-bolsa #printArea .a4-poster-code{font-size:clamp(9px,.8vw,16px);}
+body.format-bolsa #printArea .a4-poster-code .barcode-svg{height:4.5%!important;max-width:48%!important;}
+@media print{
+  html.printing-bolsa,html.printing-bolsa body,body.printing-bolsa{width:529.167mm!important;min-width:529.167mm!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+  body.printing-bolsa #impressao{display:block!important;width:529.167mm!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+  body.printing-bolsa #impressao .section-head,body.printing-bolsa #impressao .print-format-selector,body.printing-bolsa #impressao .print-controls,body.printing-bolsa #impressao>.page-nav{display:none!important}
+  body.printing-bolsa #impressao #printArea.a4,body.printing-bolsa.printing-all #impressao #printAllArea .a4{display:block!important;width:529.167mm!important;height:211.667mm!important;min-width:529.167mm!important;min-height:211.667mm!important;max-width:529.167mm!important;max-height:211.667mm!important;margin:0!important;padding:0!important;box-shadow:none!important;overflow:hidden!important;page-break-after:always!important;break-after:page!important}
+  body.printing-bolsa #impressao #printArea.a4:last-child,body.printing-bolsa.printing-all #impressao #printAllArea .a4:last-child{page-break-after:auto!important;break-after:auto!important}
+  body.printing-bolsa .a4-poster{box-sizing:border-box!important;width:529.167mm!important;height:211.667mm!important;min-height:211.667mm!important;padding:9mm 15mm!important;margin:0!important;page-break-inside:avoid!important;break-inside:avoid!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body.printing-bolsa .a4-poster-head{min-height:58mm!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:12mm!important}
+  body.printing-bolsa .a4-poster-head h1{font-size:30pt!important;line-height:1.04!important}
+  body.printing-bolsa .a4-poster-head-offer .a4-dynamic-svg{width:100%!important;height:55mm!important}
+  body.printing-bolsa .a4-poster-prices{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:12mm!important;margin-top:4mm!important}
+  body.printing-bolsa .a4-poster-price{min-height:78mm!important;padding:5mm 8mm!important}
+  body.printing-bolsa .a4-poster-price strong{font-size:76pt!important}
+  body.printing-bolsa .a4-poster-price strong.a4-price-compact{font-size:64pt!important}
+  body.printing-bolsa .a4-poster-validity{font-size:11pt!important;margin:3mm 0 1mm!important}
+  body.printing-bolsa .a4-poster-code{font-size:8pt!important}
+  body.printing-bolsa .a4-poster-code .barcode-svg{height:8mm!important;max-width:150mm!important}
+  body.printing-bolsa #impressao #printAllArea{display:block!important;width:529.167mm!important;height:auto!important;overflow:visible!important}
+  body.printing-bolsa.printing-all #impressao #printArea{display:none!important}
+}
